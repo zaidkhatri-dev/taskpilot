@@ -40,8 +40,7 @@ export const descriptionSchema = z
   .string("Invalid description format")
   .trim()
   .transform((v) => (v === "" ? null : v))
-  .nullable()
-  .optional();
+  .nullable();
 
 export const emptyToUndefined = (value: unknown) =>
   typeof value === "string" && value.trim() === "" ? undefined : value;

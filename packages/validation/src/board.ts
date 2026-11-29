@@ -19,7 +19,7 @@ export const boardParamsSchema = z.object({
 
 export const updateBoardSchema = boardParamsSchema.extend({
   name: z.preprocess(emptyToUndefined, nameSchema100.optional()),
-  description: descriptionSchema,
+  description: descriptionSchema.optional(),
 });
 
 export const deleteBoardSchema = boardParamsSchema;

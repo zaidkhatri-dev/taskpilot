@@ -68,10 +68,16 @@ function CreateWorkspaceFormBody({ onSuccess }: { onSuccess: () => void }) {
   const router = useRouter();
   const [state, formAction, isPending] = useActionState(createWorkspace, null);
   const nameError = getFieldError(state?.errors ?? null, "name");
+  const handled = useRef<number | undefined>(state?.submissionId);
 
   useEffect(() => {
-    if (!state) return;
-    if (state.errors?.length) return;
+    if (
+      !state ||
+      state.errors?.length ||
+      state.submissionId === handled.current
+    )
+      return;
+    handled.current = state.submissionId;
 
     if (state.success) {
       onSuccess();
@@ -92,7 +98,7 @@ function CreateWorkspaceFormBody({ onSuccess }: { onSuccess: () => void }) {
         priority: "high",
       });
     }
-  }, [state?.submissionId]);
+  }, [state?.submissionId, onSuccess, queryClient, router]);
 
   return (
     <form noValidate action={formAction} className="flex flex-col gap-6">
