@@ -29,6 +29,7 @@
     "drizzle-orm": "^1.0.0-rc.4",
     "express": "^5.2.1",
     "express-session": "^1.19.0",
+    "fractional-indexing": "^4.0.0",
     "multer": "^2.4.0",
     "pg": "^8.23.1",
     "ws": "^8.22.0",

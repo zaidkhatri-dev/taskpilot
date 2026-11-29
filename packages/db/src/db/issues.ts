@@ -1,10 +1,14 @@
-import { index, pgTable, check } from "drizzle-orm/pg-core";
+import { uniqueIndex, pgTable, check } from "drizzle-orm/pg-core";
 import { timestamp } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import { text, uuid } from "drizzle-orm/pg-core";
 import { sections } from "./sections.js";
 import { users } from "./users.js";
-import { TITLE_LENGTH_CHECK } from "../constraints.js";
+import {
+  TITLE_LENGTH_CHECK,
+  ISSUE_SECTION_ID_POSITION_IDX,
+} from "../constraints.js";
+import { fractionalKey } from "../types.js";
 
 export const issues = pgTable(
   "issues",
@@ -20,12 +24,15 @@ export const issues = pgTable(
     assignedToId: uuid("assigned_to_id").references(() => users.id, {
       onDelete: "set null",
     }),
-    position: text("position").notNull(),
+    position: fractionalKey("position").notNull(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
     check(TITLE_LENGTH_CHECK, sql`length(${table.title}) between 1 and 200`),
-    index("section_id_position_idx").on(table.sectionId, table.position),
+    uniqueIndex(ISSUE_SECTION_ID_POSITION_IDX).on(
+      table.sectionId,
+      table.position,
+    ),
   ],
 );
