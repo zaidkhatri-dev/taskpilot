@@ -1,7 +1,10 @@
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@repo/config/server";
 import { boards } from "@repo/db/boards";
-import { and, eq } from "drizzle-orm";
+import { and, eq, asc } from "drizzle-orm";
+import { sections } from "@repo/db/sections";
+import { issues } from "@repo/db/issues";
+import type { Board } from "@repo/contracts/response/board";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,
@@ -54,13 +57,55 @@ export const getBoard = async (boardId: string, workspaceId: string) => {
   const [board] = await dbClient
     .select({
       id: boards.id,
-      workspaceId: boards.workspaceId,
       name: boards.name,
       description: boards.description,
     })
     .from(boards)
     .where(and(eq(boards.id, boardId), eq(boards.workspaceId, workspaceId)));
   return board;
+};
+
+export const getBoardWithSectionsAndIssues = async (
+  boardId: string,
+  workspaceId: string,
+) => {
+  return dbClient.transaction(
+    async (tx) => {
+      const [board] = await tx
+        .select({ id: boards.id, name: boards.name })
+        .from(boards)
+        .where(
+          and(eq(boards.id, boardId), eq(boards.workspaceId, workspaceId)),
+        );
+
+      if (!board) return null;
+
+      const boardSections = await tx
+        .select({ id: sections.id, title: sections.title })
+        .from(sections)
+        .where(eq(sections.boardId, boardId))
+        .orderBy(asc(sections.position));
+
+      const boardIssues = await tx
+        .select({
+          id: issues.id,
+          title: issues.title,
+          description: issues.description,
+          sectionId: issues.sectionId,
+        })
+        .from(issues)
+        .innerJoin(sections, eq(issues.sectionId, sections.id))
+        .where(eq(sections.boardId, boardId))
+        .orderBy(asc(issues.position));
+
+      return {
+        board,
+        sections: boardSections,
+        issues: boardIssues,
+      };
+    },
+    { isolationLevel: "repeatable read", accessMode: "read only" },
+  );
 };
 
 export const updateBoard = async (

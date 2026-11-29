@@ -6,6 +6,23 @@ export interface BoardItem {
   description: string | null;
 }
 
+export interface Board {
+  board: {
+    id: string;
+    name: string;
+  };
+  sections: {
+    id: string;
+    title: string;
+    issues: {
+      id: string;
+      title: string;
+      description: string | null;
+    }[];
+  }[];
+}
+
 export type GetBoardsResponse = ApiResponse<BoardItem[]>;
+export type GetBoardResponse = ApiResponse<Board>;
 export type CreateBoardResponse = ApiResponse<BoardItem>;
 export type UpdateBoardResponse = ApiResponse<BoardItem>;

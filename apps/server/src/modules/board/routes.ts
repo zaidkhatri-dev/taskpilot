@@ -4,15 +4,14 @@ import {
   createBoardController,
   updateBoardController,
   deleteBoardController,
+  getBoardController,
 } from "./controller.js";
 import { inputValidator } from "@/middlewares/input-validator.js";
 import {
   boardParamsSchema,
   createBoardSchema,
   updateBoardSchema,
-  deleteBoardSchema,
 } from "@repo/validation/board";
-import { idSchema } from "@repo/validation/shared";
 
 const router: Router = Router({ mergeParams: true });
 
@@ -22,6 +21,14 @@ router.get(
     params: boardParamsSchema.pick({ workspaceId: true }),
   }),
   getBoardsController,
+);
+
+router.get(
+  "/:boardId",
+  inputValidator({
+    params: boardParamsSchema,
+  }),
+  getBoardController,
 );
 
 router.post(

@@ -3,6 +3,7 @@ import {
   GetBoardsResponse,
   CreateBoardResponse,
   UpdateBoardResponse,
+  GetBoardResponse,
 } from "@repo/contracts/response/board";
 import { EmptyResponse } from "@repo/contracts/response/common";
 import {
@@ -15,6 +16,7 @@ import {
   createBoardService,
   updateBoardService,
   deleteBoardService,
+  getBoardService,
 } from "./services.js";
 import { GetTypeFromSchema } from "@/types/validation.js";
 
@@ -34,6 +36,31 @@ export const getBoardsController = async (
     const response: GetBoardsResponse = {
       success: true,
       message: "Boards fetched successfully",
+      data,
+    };
+
+    res.status(200).json(response);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getBoardController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { workspaceId, boardId } = req.params as GetTypeFromSchema<
+      typeof boardParamsSchema
+    >;
+    const userId = req.session.userId!;
+
+    const data = await getBoardService(boardId, workspaceId, userId);
+
+    const response: GetBoardResponse = {
+      success: true,
+      message: "Board fetched successfully",
       data,
     };
 
