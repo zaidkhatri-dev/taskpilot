@@ -28,6 +28,8 @@ export const queryKeys = {
   boards: {
     all: (workspaceId: string) =>
       ["workspaces", workspaceId, "boards"] as const,
+    scope: (workspaceId: string, boardId: string) =>
+      ["workspaces", workspaceId, "boards", boardId] as const,
   },
 
   users: {

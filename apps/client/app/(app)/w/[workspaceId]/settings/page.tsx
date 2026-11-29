@@ -12,15 +12,15 @@ import { useDeleteWorkspace, useWorkspacePermission, useWorkspaces } from "@/hoo
 import { formatName } from "@/lib/utils/formatting";
 
 interface SettingsPageProps {
-  params: Promise<{ id: string }>;
+  params: Promise<{ workspaceId: string }>;
 }
 
 export default function RoutePage({ params }: SettingsPageProps) {
-  const { id } = use(params);
+  const { workspaceId } = use(params);
   const { data: workspaces } = useWorkspaces();
-  const workspace = workspaces?.find((item) => item.id === id);
+  const workspace = workspaces?.find((item) => item.id === workspaceId);
   const { mutate, isPending } = useDeleteWorkspace();
-  const canDeleteWorkspace = useWorkspacePermission(id, "workspace:delete");
+  const canDeleteWorkspace = useWorkspacePermission(workspaceId, "workspace:delete");
   const router = useRouter();
   const name = workspace ? formatName(workspace.name) : null;
 
@@ -33,7 +33,7 @@ export default function RoutePage({ params }: SettingsPageProps) {
               {name}
             </h1>
             <div className="flex items-center gap-0.5 shrink-0">
-              <UpdateWorkspaceForm workspaceId={id} />
+              <UpdateWorkspaceForm workspaceId={workspaceId} />
               {canDeleteWorkspace && (
                 <ConfirmationDialog
                   title="Delete workspace"
@@ -54,7 +54,7 @@ export default function RoutePage({ params }: SettingsPageProps) {
                   confirmVariant="destructive"
                   isPending={isPending}
                   onConfirm={(close) =>
-                    mutate(id, {
+                    mutate(workspaceId, {
                       onSuccess: () => {
                         close();
                         router.replace("/w");
@@ -76,9 +76,9 @@ export default function RoutePage({ params }: SettingsPageProps) {
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-medium text-foreground">Users</h2>
-              <InvitationDialog workspaceId={id} />
+              <InvitationDialog workspaceId={workspaceId} />
             </div>
-            <UsersList workspaceId={id} />
+            <UsersList workspaceId={workspaceId} />
           </div>
         </div>
       )}

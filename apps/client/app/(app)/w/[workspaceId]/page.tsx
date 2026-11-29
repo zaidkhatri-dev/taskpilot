@@ -11,10 +11,10 @@ import { CreateBoardForm } from "@/components/board/CreateBoardForm";
 import { Card } from "@/components/ui/card";
 
 export default function RoutePage() {
-  const { id } = useParams<{ id: string }>();
-  const canCreateBoard = useWorkspacePermission(id, "board:create");
+  const { workspaceId } = useParams<{ workspaceId: string }>();
+  const canCreateBoard = useWorkspacePermission(workspaceId, "board:create");
 
-  const { data: boards, isPending, isError, error } = useWorkspaceBoards(id);
+  const { data: boards, isPending, isError, error } = useWorkspaceBoards(workspaceId);
 
   if (isError && !boards) throw error;
 
@@ -38,7 +38,7 @@ export default function RoutePage() {
             {boards.map((board) => (
               <Link
                 key={board.id}
-                href={`/w/${id}/b/${board.id}`}
+                href={`/w/${workspaceId}/b/${board.id}`}
                 className="cursor-default block rounded-4xl transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <BoardCard board={board} />
@@ -47,7 +47,7 @@ export default function RoutePage() {
 
             {canCreateBoard && (
               <CreateBoardForm
-                workspaceId={id}
+                workspaceId={workspaceId}
                 triggerIsNativeButton={false}
                 trigger={
                   <Card className="flex h-full min-h-60 cursor-default flex-col items-center justify-center gap-3 border-2 border-dashed border-muted-foreground/25 bg-transparent p-6 shadow-none ring-0 transition-all duration-200 hover:-translate-y-1 hover:border-muted-foreground/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -68,7 +68,7 @@ export default function RoutePage() {
               <h3 className="text-lg font-semibold text-foreground">
                 No boards yet
               </h3>
-              {canCreateBoard && <CreateBoardForm workspaceId={id} />}
+              {canCreateBoard && <CreateBoardForm workspaceId={workspaceId} />}
             </div>
           </div>
         )}

@@ -10,20 +10,20 @@ export default async function WorkspaceIdLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ id: string }>;
+  params: Promise<{ workspaceId: string }>;
 }) {
-  const { id } = await params;
-  if (!validateParams(id)) {
+  const { workspaceId } = await params;
+  if (!validateParams(workspaceId)) {
     redirect("/w");
   }
 
   return (
     <SidebarProvider>
-      <UpdateLastWorkspace workspaceId={id} />
+      <UpdateLastWorkspace workspaceId={workspaceId} />
 
       <CloseSidebarOnNavigate />
 
-      <AppSidebar workspaceId={id} />
+      <AppSidebar workspaceId={workspaceId} />
 
       <main className="flex min-h-screen w-full flex-1 flex-col">
         <header className="flex h-12 items-center border-b px-4 md:hidden">

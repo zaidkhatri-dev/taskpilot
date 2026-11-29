@@ -1,10 +1,5 @@
 import { z } from "zod";
-import {
-  nameSchema100,
-  idSchema,
-  emptyToUndefined,
-  descriptionSchema,
-} from "./shared.js";
+import { nameSchema100, idSchema, descriptionSchema } from "./shared.js";
 
 export const createBoardSchema = z.object({
   workspaceId: idSchema.shape.id,
@@ -18,7 +13,7 @@ export const boardParamsSchema = z.object({
 });
 
 export const updateBoardSchema = boardParamsSchema.extend({
-  name: z.preprocess(emptyToUndefined, nameSchema100.optional()),
+  name: nameSchema100.optional(),
   description: descriptionSchema.optional(),
 });
 

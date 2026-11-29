@@ -154,7 +154,11 @@ function UpdateWorkspaceFormBody({
         </Field>
       </FieldGroup>
       <DialogFooter>
-        <Button type="submit" className="w-full" disabled={pending || !isDirty}>
+        <Button
+          type="submit"
+          className="w-full"
+          disabled={pending || !isDirty || !name.trim()}
+        >
           {pending && <Spinner data-icon="inline-start" />}
           {pending ? "Saving..." : "Save"}
         </Button>

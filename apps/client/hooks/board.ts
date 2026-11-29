@@ -2,9 +2,27 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { deleteBoard, getBoards } from "@/lib/services/board";
+import { deleteBoard, getBoard, getBoards } from "@/lib/services/board";
 import { queryKeys } from "@/hooks/keys";
 import { toast } from "@/components/ui/toast";
+
+export const useBoard = (workspaceId: string, boardId: string) => {
+  return useQuery({
+    queryKey: queryKeys.boards.scope(workspaceId, boardId),
+
+    queryFn: async () => {
+      const result = await getBoard(workspaceId, boardId);
+
+      if (!result.success) {
+        throw new Error(result.message);
+      }
+
+      return result.data;
+    },
+
+    enabled: Boolean(workspaceId) && Boolean(boardId),
+  });
+};
 
 export const useWorkspaceBoards = (workspaceId: string) => {
   return useQuery({
