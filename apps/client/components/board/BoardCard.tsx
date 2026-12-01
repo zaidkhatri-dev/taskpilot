@@ -35,8 +35,8 @@ export const BoardCard = ({
   className,
   workspaceId: propWorkspaceId,
 }: BoardCardProps) => {
-  const params = useParams<{ id: string }>();
-  const workspaceId = propWorkspaceId ?? params?.id ?? "";
+  const params = useParams<{ workspaceId: string }>();
+  const workspaceId = propWorkspaceId ?? params?.workspaceId ?? "";
 
   const boardId = board?.id ?? propId ?? "";
   const name = formatName(board?.name ?? propName ?? "");

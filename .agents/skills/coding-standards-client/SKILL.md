@@ -54,7 +54,6 @@ description: >-
 - **Update forms**: Send only the fields the user changed (PATCH semantics).
   - Track dirty state with `isUnchanged` from `@/lib/utils/miscellaneous`. Disable submit when the form is unchanged, `isPending`, or a required field is empty after trimming.
   - Give each editable input a conditional `name`. It is the field name only when the trimmed value differs from the initial value, otherwise `undefined`. Inputs without a `name` are left out of `FormData`, so unchanged fields never reach the action. Hidden identifier inputs (`workspaceId`, `boardId`) always keep their `name`.
-  - The update schema makes every editable field optional. Required text fields use `z.preprocess(emptyToUndefined, <schema>.optional())`. Nullable text fields use `descriptionSchema`, where `""` becomes `null`.
   - Missing key means "leave unchanged". `null` means "clear the value". The server must treat the two differently.
   - Reference implementation: `UpdateBoardForm` (conditional `name` on inputs, `isClean` and empty-name check on the submit button), `updateBoardSchema` (optional fields) and the `updateBoard` action in `lib/actions/board.ts`.
 
