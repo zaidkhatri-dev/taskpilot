@@ -21,6 +21,7 @@ export const PERMISSIONS: Readonly<Record<string, WorkspaceMembershipRoles[]>> =
     "user:change-role": ["owner"],
     "section:create": ["admin", "owner"],
     "section:update": ["admin", "owner"],
+    "section:delete": ["admin", "owner"],
   };
 
 export type TargetedAction = "user:view" | "user:invite" | "user:remove";

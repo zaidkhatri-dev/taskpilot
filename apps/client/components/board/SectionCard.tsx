@@ -1,7 +1,12 @@
 "use client";
 
 import type { Board } from "@repo/contracts/response/board";
+import { Trash } from "lucide-react";
 import { IssueCard } from "./IssueCard";
+import { Button } from "@/components/ui/button";
+import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
+import { useDeleteSection } from "@/hooks/section";
+import { useWorkspacePermission } from "@/hooks/workspace";
 import { formatName } from "@/lib/utils/formatting";
 import { UpdateSectionForm } from "@/components/section/UpdateSectionForm";
 
@@ -13,24 +18,78 @@ export interface SectionCardProps {
   boardId: string;
 }
 
-export const SectionCard = ({ section, workspaceId, boardId }: SectionCardProps) => {
+export const SectionCard = ({
+  section,
+  workspaceId,
+  boardId,
+}: SectionCardProps) => {
+  const canDeleteSection = useWorkspacePermission(
+    workspaceId,
+    "section:delete",
+  );
+  const { mutate: deleteSectionMutation, isPending: isDeleting } =
+    useDeleteSection();
+  const formattedTitle = formatName(section.title);
+
   return (
     <div className="flex w-72 shrink-0 flex-col gap-3 rounded-2xl border bg-muted/40 p-3">
       {/* Section header */}
       <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
           <span className="rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
-            {formatName(section.title)}
+            {formattedTitle}
           </span>
           <span className="text-xs text-muted-foreground">
             {section.issues.length}
           </span>
         </div>
-        <UpdateSectionForm
-          workspaceId={workspaceId}
-          boardId={boardId}
-          section={{ id: section.id, title: section.title }}
-        />
+        <div className="flex items-center gap-1">
+          <UpdateSectionForm
+            workspaceId={workspaceId}
+            boardId={boardId}
+            section={{ id: section.id, title: section.title }}
+          />
+          {canDeleteSection && (
+            <ConfirmationDialog
+              title="Delete section"
+              confirmLabel="Delete Section"
+              confirmingLabel="Deleting..."
+              confirmVariant="destructive"
+              isPending={isDeleting}
+              onConfirm={(close) =>
+                deleteSectionMutation(
+                  { workspaceId, boardId, sectionId: section.id },
+                  {
+                    onSuccess: () => {
+                      close();
+                    },
+                  },
+                )
+              }
+              trigger={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  aria-label="Delete section"
+                  disabled={isDeleting}
+                >
+                  <Trash />
+                </Button>
+              }
+            >
+              Are you sure you want to delete{" "}
+              {formattedTitle && (
+                <span className="font-semibold text-foreground">
+                  {formattedTitle}
+                </span>
+              )}
+              ? This action cannot be undone and will permanently remove all
+              associated issues.
+            </ConfirmationDialog>
+          )}
+        </div>
       </div>
 
       {/* Issue cards */}
