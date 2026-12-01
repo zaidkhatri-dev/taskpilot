@@ -19,11 +19,18 @@ export const PERMISSIONS: Readonly<Record<string, WorkspaceMembershipRoles[]>> =
     "user:invite": ["admin", "owner"],
     "user:remove": ["admin", "owner"],
     "user:change-role": ["owner"],
+    "section:create": ["admin", "owner"],
+    "section:update": ["admin", "owner"],
   };
 
 export type TargetedAction = "user:view" | "user:invite" | "user:remove";
 export const TARGET_PERMISSIONS: Readonly<
-  Record<TargetedAction, Partial<Record<WorkspaceMembershipRoles, readonly WorkspaceMembershipRoles[]>>>
+  Record<
+    TargetedAction,
+    Partial<
+      Record<WorkspaceMembershipRoles, readonly WorkspaceMembershipRoles[]>
+    >
+  >
 > = {
   "user:view": { owner: ["admin", "member"], admin: ["member"] },
   "user:remove": { owner: ["admin", "member"], admin: ["member"] },

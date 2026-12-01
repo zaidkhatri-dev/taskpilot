@@ -30,6 +30,13 @@ export const nameSchema100 = z
   .min(1, "Name must be at least 1 character long")
   .max(100, "Name must be at most 100 characters long");
 
+export const nameSchema200 = z
+  .string("Invalid name format")
+  .trim()
+  .toLowerCase()
+  .min(1, "Name must be at least 1 character long")
+  .max(200, "Name must be at most 200 characters long");
+
 export const idSchema = z.object({
   id: z.uuid("Invalid ID format"),
 });

@@ -12,6 +12,8 @@ import {
   FIRST_NAME_LENGTH_CHECK,
   LAST_NAME_LENGTH_CHECK,
   WORKSPACE_OWNER_IDX,
+  SECTION_BOARD_ID_POSITION_IDX,
+  ISSUE_SECTION_ID_POSITION_IDX,
 } from "@repo/db/constraints";
 
 // ─── Unique Constraint Messages (PG error code: 23505) ───────────────────────
@@ -26,9 +28,15 @@ const UNIQUE_CONSTRAINT_MESSAGES: Readonly<Record<string, string>> = {
   // workspace membership (schema-defined uniqueIndex)
   [USER_WORKSPACE_IDX]: "User is already a member or invited to this workspace",
   [WORKSPACE_OWNER_IDX]: "This workspace already has an owner",
-  
+
   [BOARD_NAME_WORKSPACE_IDX]:
     "A board with this name already exists in this workspace.",
+
+  [SECTION_BOARD_ID_POSITION_IDX]:
+    "A section with this position already exists in this board.",
+
+  [ISSUE_SECTION_ID_POSITION_IDX]:
+    "An issue with this position already exists in this section.",
 };
 
 // ─── Foreign Key Constraint Messages (PG error code: 23503) ──────────────────

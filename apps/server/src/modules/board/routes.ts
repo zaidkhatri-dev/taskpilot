@@ -44,7 +44,7 @@ router.patch(
   "/:boardId",
   inputValidator({
     params: boardParamsSchema,
-    body: updateBoardSchema.omit({ boardId: true, workspaceId: true }),
+    body: updateBoardSchema.pick({ name: true, description: true }),
   }),
   updateBoardController,
 );

@@ -1,0 +1,125 @@
+import { generateKeyBetween } from "fractional-indexing";
+import { sections } from "@repo/db/sections";
+import { boards } from "@repo/db/boards";
+import { eq, desc, and, inArray } from "drizzle-orm";
+import { initDb } from "@repo/db/client";
+import { serverConfig } from "@repo/config/server";
+
+const dbClient = initDb({
+  DATABASE_URL: serverConfig.DATABASE_URL,
+  DB_MAX_POOL_SIZE: serverConfig.DB_MAX_POOL_SIZE,
+  DB_CONNECTION_TIMEOUT: serverConfig.DB_CONNECTION_TIMEOUT,
+  DB_IDLE_TIMEOUT: serverConfig.DB_IDLE_TIMEOUT,
+  DB_SSL: serverConfig.DB_SSL,
+});
+
+export const createSection = async (
+  boardId: string,
+  title: string,
+  workspaceId: string,
+) => {
+  return dbClient.transaction(async (tx) => {
+    const [board] = await tx
+      .select({ id: boards.id })
+      .from(boards)
+      .where(and(eq(boards.id, boardId), eq(boards.workspaceId, workspaceId)))
+      .for("no key update");
+
+    if (!board) {
+      return null;
+    }
+
+    const [last] = await tx
+      .select({ position: sections.position })
+      .from(sections)
+      .where(eq(sections.boardId, boardId))
+      .orderBy(desc(sections.position))
+      .limit(1);
+
+    const position = generateKeyBetween(last?.position ?? null, null);
+
+    const [section] = await tx
+      .insert(sections)
+      .values({
+        boardId,
+        title,
+        position,
+      })
+      .returning({
+        id: sections.id,
+        title: sections.title,
+        position: sections.position,
+      });
+
+    if (!section) {
+      throw new Error("Section insert returned no row");
+    }
+
+    return section;
+  });
+};
+
+export const getSection = async (sectionId: string, workspaceId: string) => {
+  const [section] = await dbClient
+    .select({
+      id: sections.id,
+      title: sections.title,
+      position: sections.position,
+    })
+    .from(sections)
+    .innerJoin(boards, eq(sections.boardId, boards.id))
+    .where(
+      and(eq(sections.id, sectionId), eq(boards.workspaceId, workspaceId)),
+    );
+
+  return section;
+};
+
+export const updateSection = async (
+  sectionId: string,
+  title: string,
+  workspaceId: string,
+) => {
+  const [section] = await dbClient
+    .update(sections)
+    .set({ title })
+    .where(
+      and(
+        eq(sections.id, sectionId),
+        inArray(
+          sections.boardId,
+          dbClient
+            .select({ id: boards.id })
+            .from(boards)
+            .where(eq(boards.workspaceId, workspaceId)),
+        ),
+      ),
+    )
+    .returning({
+      id: sections.id,
+      title: sections.title,
+      position: sections.position,
+    });
+
+  return section;
+};
+
+export const deleteSection = async (sectionId: string, workspaceId: string) => {
+  const [deleted] = await dbClient
+    .delete(sections)
+    .where(
+      and(
+        eq(sections.id, sectionId),
+        inArray(
+          sections.boardId,
+          dbClient
+            .select({ id: boards.id })
+            .from(boards)
+            .where(eq(boards.workspaceId, workspaceId)),
+        ),
+      ),
+    )
+    .returning({ id: sections.id });
+
+  return deleted;
+};

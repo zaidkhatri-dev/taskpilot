@@ -70,7 +70,8 @@ export const updateBoardService = async (
   await assertWorkspacePermission(userId, workspaceId, "board:update");
 
   const existing = await getBoard(boardId, workspaceId);
-  if (!existing) throw new AppError("Board not found", 404);
+  if (!existing)
+    throw new AppError("Board you are trying to update does not exist", 404);
 
   if (isUnchanged(values, existing)) return existing;
 
