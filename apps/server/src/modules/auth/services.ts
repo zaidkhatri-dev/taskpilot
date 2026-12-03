@@ -13,7 +13,7 @@ import { getMagicLinkKey } from "@/utils/redis.js";
 import { generateMagicLink, getLinkEmailBody } from "@/utils/auth.js";
 import { EmailJobData } from "@repo/contracts/miscellaneous/auth";
 import { MagicLinkPayload } from "@/types/redis.js";
-import { AppError } from "@repo/errors/app-error";
+import { AppError } from "@/errors/app-error.js";
 
 export const generateMagicLinkService = async (email: string) => {
   const rawToken = generateRandomToken();

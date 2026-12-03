@@ -20,7 +20,6 @@
     "@repo/contracts": "workspace:*",
     "@repo/db": "workspace:*",
     "@repo/email": "workspace:*",
-    "@repo/errors": "workspace:*",
     "@repo/redis": "workspace:*",
     "@repo/validation": "workspace:*",
     "connect-redis": "^10.0.0",

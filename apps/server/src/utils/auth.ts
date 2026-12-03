@@ -7,7 +7,7 @@ import {
 } from "@repo/contracts/miscellaneous/auth";
 import { getUserWorkspaceMembershipFromIds } from "@/modules/membership/repository.js";
 import { serverConfig } from "@repo/config/server";
-import { AppError } from "@repo/errors/app-error";
+import { AppError } from "@/errors/app-error.js";
 import { getLogoUrl } from "./logo.js";
 
 export const generateMagicLink = (token: string) => {

@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { AppError } from "@repo/errors/app-error";
+import { AppError } from "@/errors/app-error.js";
 
 export const requireAuth = (
   req: Request,
@@ -35,5 +35,3 @@ export const requireGuest = (
   }
   next();
 };
-
-

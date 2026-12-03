@@ -1,4 +1,4 @@
-import { AppError } from "@repo/errors/app-error";
+import { AppError } from "@/errors/app-error.js";
 import {
   createWorkspace,
   getMyWorkspaces,
@@ -7,7 +7,10 @@ import {
   getWorkspaceById,
   getUserByEmail,
 } from "./repository.js";
-import { assertWorkspacePermission, checkTargetPermission } from "@/utils/auth.js";
+import {
+  assertWorkspacePermission,
+  checkTargetPermission,
+} from "@/utils/auth.js";
 import {
   removeUserFromWorkspace,
   getWorkspaceUsers,
@@ -17,8 +20,15 @@ import {
   changeUserRole,
   transferOwnership,
 } from "@/modules/membership/repository.js";
-import { getRoleChangeType, getWorkspaceInvitationEmailBody, isRoleChangeValid } from "@/utils/workspace.js";
-import { EmailJobData, TARGET_PERMISSIONS } from "@repo/contracts/miscellaneous/auth";
+import {
+  getRoleChangeType,
+  getWorkspaceInvitationEmailBody,
+  isRoleChangeValid,
+} from "@/utils/workspace.js";
+import {
+  EmailJobData,
+  TARGET_PERMISSIONS,
+} from "@repo/contracts/miscellaneous/auth";
 import { serverConfig } from "@repo/config/server";
 import { getEmailQueue } from "@repo/email/queue";
 
@@ -64,15 +74,25 @@ export const removeUserFromWorkspaceService = async (
   workspaceId: string,
   targetUserId: string,
 ) => {
-  const { role } = await assertWorkspacePermission(userId, workspaceId, "user:remove");
-  
-  const targetMembership = await getUserWorkspaceMembershipFromIds(workspaceId, targetUserId);
+  const { role } = await assertWorkspacePermission(
+    userId,
+    workspaceId,
+    "user:remove",
+  );
+
+  const targetMembership = await getUserWorkspaceMembershipFromIds(
+    workspaceId,
+    targetUserId,
+  );
   if (!targetMembership) {
     throw new AppError("User not found in workspace", 404);
   }
 
   if (!checkTargetPermission("user:remove", role, targetMembership.role)) {
-    throw new AppError("You do not have permission to perform this action", 403);
+    throw new AppError(
+      "You do not have permission to perform this action",
+      403,
+    );
   }
 
   await removeUserFromWorkspace(workspaceId, targetUserId);
@@ -90,7 +110,11 @@ export const getWorkspaceUsersService = async (
   workspaceId: string,
   options: GetWorkspaceUsersServiceOptions,
 ) => {
-  const { role } = await assertWorkspacePermission(userId, workspaceId, "user:view");
+  const { role } = await assertWorkspacePermission(
+    userId,
+    workspaceId,
+    "user:view",
+  );
 
   const allowedRoles = TARGET_PERMISSIONS["user:view"][role]!;
 
@@ -108,7 +132,11 @@ export const workspaceInvitationService = async (
   workspaceId: string,
   accepted: boolean,
 ) => {
-  const invitation = await processWorkspaceInvitation(workspaceId, userId, accepted);
+  const invitation = await processWorkspaceInvitation(
+    workspaceId,
+    userId,
+    accepted,
+  );
 
   if (!invitation) {
     throw new AppError("Workspace invitation not found", 404);
@@ -183,13 +211,12 @@ export const changeUserRoleService = async (
   targetUserId: string,
   role: "admin" | "member",
 ) => {
-  await assertWorkspacePermission(
-    userId,
-    workspaceId,
-    "user:change-role",
-  );
+  await assertWorkspacePermission(userId, workspaceId, "user:change-role");
 
-  const targetMembership = await getUserWorkspaceMembershipFromIds(workspaceId, targetUserId);
+  const targetMembership = await getUserWorkspaceMembershipFromIds(
+    workspaceId,
+    targetUserId,
+  );
   if (!targetMembership) {
     throw new AppError("User not found in workspace", 404);
   }
@@ -209,13 +236,11 @@ export const transferOwnershipService = async (
   workspaceId: string,
   targetUserId: string,
 ) => {
-  await assertWorkspacePermission(
-    userId,
-    workspaceId,
-    "workspace:transfer",
-  );
+  await assertWorkspacePermission(userId, workspaceId, "workspace:transfer");
 
-  const targetMembership = await getUserWorkspaceMembershipFromIds(workspaceId, targetUserId
+  const targetMembership = await getUserWorkspaceMembershipFromIds(
+    workspaceId,
+    targetUserId,
   );
   if (!targetMembership) {
     throw new AppError("User not found in workspace", 404);
@@ -227,4 +252,3 @@ export const transferOwnershipService = async (
 
   await transferOwnership(workspaceId, userId, targetUserId);
 };
-

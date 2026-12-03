@@ -5,7 +5,7 @@ import {
   getSection,
   updateSection,
 } from "./repository.js";
-import { AppError } from "@repo/errors/app-error";
+import { AppError } from "@/errors/app-error.js";
 import { isUnchanged } from "@/utils/miscellaneous.js";
 
 export const createSectionService = async (

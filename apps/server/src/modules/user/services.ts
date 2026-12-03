@@ -1,5 +1,5 @@
 import { getUserById, onboardUser, updateUser } from "./repository.js";
-import { AppError } from "@repo/errors/app-error";
+import { AppError } from "@/errors/app-error.js";
 import type { AvatarId } from "@repo/contracts/miscellaneous/user";
 import { isUnchanged } from "@/utils/miscellaneous.js";
 import { getWorkspaceInvitations } from "../membership/repository.js";

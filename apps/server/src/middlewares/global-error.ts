@@ -2,7 +2,7 @@ import { appErrorMapper } from "@/errors/app-mapper.js";
 import { dbErrorMapper } from "@/errors/db-mapper.js";
 import { validationErrorMapper } from "@/errors/validation-mapper.js";
 import type { ErrorMapper } from "@/types/error.js";
-import { AppError } from "@repo/errors/app-error";
+import { AppError } from "@/errors/app-error.js";
 import type { NextFunction, Request, Response } from "express";
 import { DatabaseError } from "pg";
 import { ZodError } from "zod";
