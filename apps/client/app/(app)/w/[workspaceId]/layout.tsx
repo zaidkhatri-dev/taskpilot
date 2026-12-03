@@ -1,5 +1,5 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/navigation/AppSidebar";
+import { AppSidebar } from "@/components/navigation/appsidebar/AppSidebar";
 import { UpdateLastWorkspace } from "@/components/workspace/UpdateLastWorkspace";
 import { validateParams } from "@/lib/utils/params";
 import { redirect } from "next/navigation";

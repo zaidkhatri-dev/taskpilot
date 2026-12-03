@@ -21,7 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-import { CreateWorkspaceForm } from "@/components/workspace/CreateWorkspaceForm";
+import { CreateWorkspaceForm } from "@/components/workspace/forms/CreateWorkspaceForm";
 import { RoleBadge } from "@/components/workspace/RoleBadge";
 import { useWorkspaces } from "@/hooks/workspace";
 import { formatName } from "@/lib/utils/formatting";
@@ -82,7 +82,7 @@ export function WorkspaceSwitcher({ workspaceId }: WorkspaceSwitcherProps) {
                 <span className="w-full truncate text-left text-sm font-medium">
                   {activeName}
                 </span>
-                <RoleBadge role={activeWorkspace.role}/>
+                <RoleBadge role={activeWorkspace.role} />
               </div>
               <EllipsisIcon className="group-data-[collapsible=icon]:hidden" />
             </DropdownMenuTrigger>

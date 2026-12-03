@@ -1,4 +1,4 @@
-import { UpdateUserForm } from "@/components/user/UpdateUserForm";
+import { UpdateUserForm } from "@/components/user/forms/UpdateUserForm";
 
 export default function RoutePage() {
   return (

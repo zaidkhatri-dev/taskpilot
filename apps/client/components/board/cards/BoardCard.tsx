@@ -16,7 +16,7 @@ import { useDeleteBoard } from "@/hooks/board";
 import { useWorkspacePermission } from "@/hooks/workspace";
 import { formatName } from "@/lib/utils/formatting";
 import { getBoardCoverImage } from "@/lib/utils/image";
-import { UpdateBoardForm } from "./UpdateBoardForm";
+import { UpdateBoardForm } from "../forms/UpdateBoardForm";
 
 export interface BoardCardProps {
   board?: BoardItem;

@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/sidebar";
 
 import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
-import { WorkspaceBoards } from "./WorkspaceBoard";
+import { WorkspaceBoards } from "../WorkspaceBoard";
 import { UserProfileMenu } from "@/components/user/UserProfileMenu";
 import { LogoNameTrigger } from "./LogoNameTrigger";
 import { useWorkspacePermission } from "@/hooks/workspace";
@@ -24,10 +24,7 @@ interface AppSidebarProps {
 }
 
 export const AppSidebar = ({ workspaceId }: AppSidebarProps) => {
-  const canViewWorkspace = useWorkspacePermission(
-    workspaceId,
-    "user:view",
-  );
+  const canViewWorkspace = useWorkspacePermission(workspaceId, "user:view");
 
   const pathname = usePathname();
 

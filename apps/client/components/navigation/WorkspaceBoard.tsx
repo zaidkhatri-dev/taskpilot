@@ -16,7 +16,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspaceBoards } from "@/hooks/board";
 import { useWorkspacePermission } from "@/hooks/workspace";
-import { CreateBoardForm } from "@/components/board/CreateBoardForm";
+import { CreateBoardForm } from "@/components/board/forms/CreateBoardForm";
 import { formatName } from "@/lib/utils/formatting";
 
 const SKELETON_WIDTHS = ["w-3/5", "w-4/5", "w-2/3"];
@@ -74,9 +74,7 @@ export const WorkspaceBoards = ({ workspaceId }: WorkspaceBoardsProps) => {
               return (
                 <SidebarMenuItem key={board.id}>
                   <SidebarMenuButton
-                    render={
-                      <Link href={boardUrl} className="cursor-default" />
-                    }
+                    render={<Link href={boardUrl} className="cursor-default" />}
                     isActive={
                       pathname === boardUrl ||
                       pathname.startsWith(`${boardUrl}/`)

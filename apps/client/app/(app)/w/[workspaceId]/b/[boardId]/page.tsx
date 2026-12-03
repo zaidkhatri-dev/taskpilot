@@ -4,8 +4,8 @@ import { useParams } from "next/navigation";
 import { Plus } from "lucide-react";
 import { useBoard } from "@/hooks/board";
 import { useWorkspacePermission } from "@/hooks/workspace";
-import { SectionCard } from "@/components/board/SectionCard";
-import { CreateSectionForm } from "@/components/section/CreateSectionForm";
+import { SectionCard } from "@/components/board/cards/SectionCard";
+import { CreateSectionForm } from "@/components/section/forms/CreateSectionForm";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatName } from "@/lib/utils/formatting";
 import { Card } from "@/components/ui/card";
@@ -64,7 +64,12 @@ export default function RoutePage() {
         ) : board && board.sections.length > 0 ? (
           <div className="flex items-start gap-4 p-6">
             {board.sections.map((section) => (
-              <SectionCard key={section.id} section={section} workspaceId={workspaceId} boardId={boardId} />
+              <SectionCard
+                key={section.id}
+                section={section}
+                workspaceId={workspaceId}
+                boardId={boardId}
+              />
             ))}
 
             {canCreateSection && (

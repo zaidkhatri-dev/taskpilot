@@ -1,5 +1,5 @@
-import SignInForm from "@/components/auth/SignInForm";
-import GuestRoute from "@/components/auth/GuestRoute";
+import SignInForm from "@/components/auth/forms/SignInForm";
+import GuestRoute from "@/components/auth/guards/GuestRoute";
 import Image from "next/image";
 
 export default function SigninPage() {

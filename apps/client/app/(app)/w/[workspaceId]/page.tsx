@@ -5,16 +5,21 @@ import { useParams } from "next/navigation";
 import { Plus } from "lucide-react";
 import { useWorkspaceBoards } from "@/hooks/board";
 import { useWorkspacePermission } from "@/hooks/workspace";
-import { BoardCard } from "@/components/board/BoardCard";
-import { BoardCardSkeleton } from "@/components/board/BoardCardSkeleton";
-import { CreateBoardForm } from "@/components/board/CreateBoardForm";
+import { BoardCard } from "@/components/board/cards/BoardCard";
+import { BoardCardSkeleton } from "@/components/board/skeletons/BoardCardSkeleton";
+import { CreateBoardForm } from "@/components/board/forms/CreateBoardForm";
 import { Card } from "@/components/ui/card";
 
 export default function RoutePage() {
   const { workspaceId } = useParams<{ workspaceId: string }>();
   const canCreateBoard = useWorkspacePermission(workspaceId, "board:create");
 
-  const { data: boards, isPending, isError, error } = useWorkspaceBoards(workspaceId);
+  const {
+    data: boards,
+    isPending,
+    isError,
+    error,
+  } = useWorkspaceBoards(workspaceId);
 
   if (isError && !boards) throw error;
 

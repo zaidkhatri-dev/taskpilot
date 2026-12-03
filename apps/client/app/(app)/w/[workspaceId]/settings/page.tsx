@@ -5,10 +5,14 @@ import { useRouter } from "next/navigation";
 import { Trash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
-import { UpdateWorkspaceForm } from "@/components/workspace/UpdateWorkspaceForm";
+import { UpdateWorkspaceForm } from "@/components/workspace/forms/UpdateWorkspaceForm";
 import { InvitationDialog } from "@/components/workspace/InvitationDialog";
 import { UsersList } from "@/components/workspace/UsersList";
-import { useDeleteWorkspace, useWorkspacePermission, useWorkspaces } from "@/hooks/workspace";
+import {
+  useDeleteWorkspace,
+  useWorkspacePermission,
+  useWorkspaces,
+} from "@/hooks/workspace";
 import { formatName } from "@/lib/utils/formatting";
 
 interface SettingsPageProps {
@@ -20,7 +24,10 @@ export default function RoutePage({ params }: SettingsPageProps) {
   const { data: workspaces } = useWorkspaces();
   const workspace = workspaces?.find((item) => item.id === workspaceId);
   const { mutate, isPending } = useDeleteWorkspace();
-  const canDeleteWorkspace = useWorkspacePermission(workspaceId, "workspace:delete");
+  const canDeleteWorkspace = useWorkspacePermission(
+    workspaceId,
+    "workspace:delete",
+  );
   const router = useRouter();
   const name = workspace ? formatName(workspace.name) : null;
 
@@ -64,7 +71,9 @@ export default function RoutePage({ params }: SettingsPageProps) {
                 >
                   Are you sure you want to delete{" "}
                   {name && (
-                    <span className="font-semibold text-foreground">{name}</span>
+                    <span className="font-semibold text-foreground">
+                      {name}
+                    </span>
                   )}
                   ? This action cannot be undone and will permanently remove all
                   associated boards, tasks, and data.

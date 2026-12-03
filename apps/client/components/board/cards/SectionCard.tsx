@@ -8,7 +8,7 @@ import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { useDeleteSection } from "@/hooks/section";
 import { useWorkspacePermission } from "@/hooks/workspace";
 import { formatName } from "@/lib/utils/formatting";
-import { UpdateSectionForm } from "@/components/section/UpdateSectionForm";
+import { UpdateSectionForm } from "@/components/section/forms/UpdateSectionForm";
 
 type Section = Board["sections"][number];
 
