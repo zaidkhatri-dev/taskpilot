@@ -1,4 +1,3 @@
-import { assertWorkspacePermission } from "@/utils/auth.js";
 import {
   createSection,
   deleteSection,
@@ -11,11 +10,8 @@ import { isUnchanged } from "@/utils/miscellaneous.js";
 export const createSectionService = async (
   boardId: string,
   title: string,
-  userId: string,
   workspaceId: string,
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "section:create");
-
   const section = await createSection(boardId, title, workspaceId);
 
   if (!section) {
@@ -28,11 +24,8 @@ export const createSectionService = async (
 export const updateSectionService = async (
   sectionId: string,
   title: string,
-  userId: string,
   workspaceId: string,
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "section:update");
-
   const existing = await getSection(sectionId, workspaceId);
   if (!existing)
     throw new AppError("Section you are trying to update does not exist", 404);
@@ -48,11 +41,8 @@ export const updateSectionService = async (
 
 export const deleteSectionService = async (
   sectionId: string,
-  userId: string,
   workspaceId: string,
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "section:delete");
-
   const deleted = await deleteSection(sectionId, workspaceId);
   if (!deleted)
     throw new AppError("Section you are trying to delete does not exist", 404);

@@ -24,6 +24,7 @@ import {
   transferOwnershipSchema,
 } from "@repo/validation/workspace";
 import { idSchema } from "@repo/validation/shared";
+import { requireWorkspacePermission } from "@/middlewares/auth.js";
 
 const router: Router = Router();
 
@@ -43,6 +44,7 @@ router.patch(
     params: idSchema,
     body: updateWorkspaceSchema.omit({ workspaceId: true }),
   }),
+  requireWorkspacePermission("workspace:update"),
   updateWorkspaceController,
 );
 
@@ -52,12 +54,14 @@ router.get(
     params: idSchema,
     query: getWorkspaceUsersSchema.omit({ workspaceId: true }),
   }),
+  requireWorkspacePermission("user:view"),
   getWorkspaceUsersController,
 );
 
 router.post(
   "/:id/leave",
   inputValidator({ params: idSchema }),
+  requireWorkspacePermission("workspace:leave"),
   leaveWorkspaceController,
 );
 
@@ -67,6 +71,7 @@ router.post(
     params: idSchema,
     body: removeUserFromWorkspaceSchema.omit({ workspaceId: true }),
   }),
+  requireWorkspacePermission("user:remove"),
   removeUserFromWorkspaceController,
 );
 
@@ -76,6 +81,7 @@ router.post(
     params: idSchema,
     body: inviteUserSchema.omit({ workspaceId: true }),
   }),
+  requireWorkspacePermission("user:invite"),
   inviteUserController,
 );
 
@@ -94,6 +100,7 @@ router.post(
     params: idSchema,
     body: changeUserRoleSchema.omit({ workspaceId: true }),
   }),
+  requireWorkspacePermission("user:change-role"),
   changeUserRoleController,
 );
 
@@ -103,12 +110,14 @@ router.post(
     params: idSchema,
     body: transferOwnershipSchema.omit({ workspaceId: true }),
   }),
+  requireWorkspacePermission("workspace:transfer"),
   transferOwnershipController,
 );
 
 router.delete(
   "/:id",
   inputValidator({ params: idSchema }),
+  requireWorkspacePermission("workspace:delete"),
   deleteWorkspaceController,
 );
 

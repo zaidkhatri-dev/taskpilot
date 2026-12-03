@@ -1,4 +1,3 @@
-import { assertWorkspacePermission } from "@/utils/auth.js";
 import { AppError } from "@/errors/app-error.js";
 import { isUnchanged } from "@/utils/miscellaneous.js";
 import {
@@ -11,9 +10,7 @@ import {
 } from "./repository.js";
 import { Board } from "@repo/contracts/response/board";
 
-export const getBoardsService = async (workspaceId: string, userId: string) => {
-  await assertWorkspacePermission(userId, workspaceId, "board:view");
-
+export const getBoardsService = async (workspaceId: string) => {
   const boards = await getBoards(workspaceId);
   return boards;
 };
@@ -21,10 +18,7 @@ export const getBoardsService = async (workspaceId: string, userId: string) => {
 export const getBoardService = async (
   boardId: string,
   workspaceId: string,
-  userId: string,
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "board:view");
-
   const result = await getBoardWithSectionsAndIssues(boardId, workspaceId);
   if (!result) throw new AppError("Board not found", 404);
 
@@ -51,12 +45,9 @@ export const getBoardService = async (
 
 export const createBoardService = async (
   workspaceId: string,
-  userId: string,
   name: string,
   description: string | null,
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "board:create");
-
   const board = await createBoard(workspaceId, name, description);
   return board;
 };
@@ -64,11 +55,8 @@ export const createBoardService = async (
 export const updateBoardService = async (
   boardId: string,
   workspaceId: string,
-  userId: string,
   values: { name?: string; description?: string | null },
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "board:update");
-
   const existing = await getBoard(boardId, workspaceId);
   if (!existing)
     throw new AppError("Board you are trying to update does not exist", 404);
@@ -85,10 +73,7 @@ export const updateBoardService = async (
 export const deleteBoardService = async (
   boardId: string,
   workspaceId: string,
-  userId: string,
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "board:delete");
-
   const board = await deleteBoard(boardId, workspaceId);
   if (!board)
     throw new AppError("Board you are trying to delete does not exist", 404);

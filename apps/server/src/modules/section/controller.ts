@@ -28,14 +28,8 @@ export const createSectionController = async (
     const { title, boardId } = req.body as GetTypeFromSchema<
       typeof createSectionSchema
     >;
-    const userId = req.session.userId!;
 
-    const data = await createSectionService(
-      boardId,
-      title,
-      userId,
-      workspaceId,
-    );
+    const data = await createSectionService(boardId, title, workspaceId);
 
     const response: CreateSectionResponse = {
       success: true,
@@ -58,14 +52,8 @@ export const updateSectionController = async (
       typeof sectionParamsSchema
     >;
     const { title } = req.body as GetTypeFromSchema<typeof updateSectionSchema>;
-    const userId = req.session.userId!;
 
-    const data = await updateSectionService(
-      sectionId,
-      title,
-      userId,
-      workspaceId,
-    );
+    const data = await updateSectionService(sectionId, title, workspaceId);
 
     const response: UpdateSectionResponse = {
       success: true,
@@ -87,9 +75,8 @@ export const deleteSectionController = async (
     const { workspaceId, sectionId } = req.params as GetTypeFromSchema<
       typeof sectionParamsSchema
     >;
-    const userId = req.session.userId!;
 
-    await deleteSectionService(sectionId, userId, workspaceId);
+    await deleteSectionService(sectionId, workspaceId);
 
     const response: DeleteSectionResponse = {
       success: true,

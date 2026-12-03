@@ -29,9 +29,8 @@ export const getBoardsController = async (
     const { workspaceId } = req.params as GetTypeFromSchema<
       typeof boardParamsSchema
     >;
-    const userId = req.session.userId!;
 
-    const data = await getBoardsService(workspaceId, userId);
+    const data = await getBoardsService(workspaceId);
 
     const response: GetBoardsResponse = {
       success: true,
@@ -54,9 +53,8 @@ export const getBoardController = async (
     const { workspaceId, boardId } = req.params as GetTypeFromSchema<
       typeof boardParamsSchema
     >;
-    const userId = req.session.userId!;
 
-    const data = await getBoardService(boardId, workspaceId, userId);
+    const data = await getBoardService(boardId, workspaceId);
 
     const response: GetBoardResponse = {
       success: true,
@@ -83,15 +81,10 @@ export const updateBoardController = async (
       typeof updateBoardSchema
     >;
 
-    const data = await updateBoardService(
-      boardId,
-      workspaceId,
-      req.session.userId!,
-      {
-        name,
-        description,
-      },
-    );
+    const data = await updateBoardService(boardId, workspaceId, {
+      name,
+      description,
+    });
 
     const response: UpdateBoardResponse = {
       success: true,
@@ -115,7 +108,7 @@ export const deleteBoardController = async (
       typeof boardParamsSchema
     >;
 
-    await deleteBoardService(boardId, workspaceId, req.session.userId!);
+    await deleteBoardService(boardId, workspaceId);
 
     const response: EmptyResponse = {
       success: true,
@@ -141,14 +134,8 @@ export const createBoardController = async (
     const { workspaceId } = req.params as GetTypeFromSchema<
       typeof boardParamsSchema
     >;
-    const userId = req.session.userId!;
 
-    const data = await createBoardService(
-      workspaceId,
-      userId,
-      name,
-      description,
-    );
+    const data = await createBoardService(workspaceId, name, description);
 
     const response: CreateBoardResponse = {
       success: true,

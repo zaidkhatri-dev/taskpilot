@@ -12,6 +12,7 @@ import {
   createBoardSchema,
   updateBoardSchema,
 } from "@repo/validation/board";
+import { requireWorkspacePermission } from "@/middlewares/auth.js";
 
 const router: Router = Router({ mergeParams: true });
 
@@ -20,6 +21,7 @@ router.get(
   inputValidator({
     params: boardParamsSchema.pick({ workspaceId: true }),
   }),
+  requireWorkspacePermission("board:view"),
   getBoardsController,
 );
 
@@ -28,6 +30,7 @@ router.get(
   inputValidator({
     params: boardParamsSchema,
   }),
+  requireWorkspacePermission("board:view"),
   getBoardController,
 );
 
@@ -37,6 +40,7 @@ router.post(
     body: createBoardSchema.omit({ workspaceId: true }),
     params: boardParamsSchema.pick({ workspaceId: true }),
   }),
+  requireWorkspacePermission("board:create"),
   createBoardController,
 );
 
@@ -46,12 +50,14 @@ router.patch(
     params: boardParamsSchema,
     body: updateBoardSchema.pick({ name: true, description: true }),
   }),
+  requireWorkspacePermission("board:update"),
   updateBoardController,
 );
 
 router.delete(
   "/:boardId",
   inputValidator({ params: boardParamsSchema }),
+  requireWorkspacePermission("board:delete"),
   deleteBoardController,
 );
 

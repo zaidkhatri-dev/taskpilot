@@ -1,3 +1,4 @@
+import { AppError } from "@/errors/app-error.js";
 import { EmptyResponse } from "@repo/contracts/response/common";
 import type { NextFunction, Request, Response } from "express";
 
@@ -6,14 +7,13 @@ export const checkIsServerShuttingDown = (
   res: Response,
   next: NextFunction,
 ) => {
-  if (res.locals.isShuttingDown) {
-    const response: EmptyResponse = {
-      success: false,
-      message: "Server is shutting down",
-      data: null,
-    };
-    return res.status(503).json(response);
-  }
+  try {
+    if (res.locals.isShuttingDown) {
+      throw new AppError("Server is shutting down", 503);
+    }
 
-  next();
+    next();
+  } catch (error) {
+    next(error);
+  }
 };

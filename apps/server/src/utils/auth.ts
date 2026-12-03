@@ -118,26 +118,9 @@ export const checkTargetPermission = (
   return TARGET_PERMISSIONS[action]?.[userRole]?.includes(targetRole) ?? false;
 };
 
-const checkPermission = (
+export const checkPermission = (
   permission: Permission,
   userRole: WorkspaceMembershipRoles,
 ) => {
   return PERMISSIONS[permission]?.includes(userRole) ?? false;
-};
-
-export const assertWorkspacePermission = async (
-  userId: string,
-  workspaceId: string,
-  permission: Permission,
-) => {
-  const membership = await getUserWorkspaceMembershipFromIds(
-    workspaceId,
-    userId,
-  );
-  if (!membership)
-    throw new AppError("You are not a member of this workspace", 403);
-  if (!checkPermission(permission, membership.role)) {
-    throw new AppError("You don't have permission to perform this action", 403);
-  }
-  return membership;
 };

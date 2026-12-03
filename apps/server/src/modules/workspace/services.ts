@@ -7,10 +7,7 @@ import {
   getWorkspaceById,
   getUserByEmail,
 } from "./repository.js";
-import {
-  assertWorkspacePermission,
-  checkTargetPermission,
-} from "@/utils/auth.js";
+import { checkTargetPermission } from "@/utils/auth.js";
 import {
   removeUserFromWorkspace,
   getWorkspaceUsers,
@@ -28,6 +25,7 @@ import {
 import {
   EmailJobData,
   TARGET_PERMISSIONS,
+  WorkspaceMembershipRoles,
 } from "@repo/contracts/miscellaneous/auth";
 import { serverConfig } from "@repo/config/server";
 import { getEmailQueue } from "@repo/email/queue";
@@ -43,12 +41,9 @@ export const createWorkspaceService = async (userId: string, name: string) => {
 };
 
 export const updateWorkspaceService = async (
-  userId: string,
   workspaceId: string,
   name: string,
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "workspace:update");
-
   const updatedWorkspace = await updateWorkspace(workspaceId, name);
 
   if (!updatedWorkspace) {
@@ -64,22 +59,14 @@ export const leaveWorkspaceService = async (
   userId: string,
   workspaceId: string,
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "workspace:leave");
-
   await removeUserFromWorkspace(workspaceId, userId);
 };
 
 export const removeUserFromWorkspaceService = async (
-  userId: string,
+  role: WorkspaceMembershipRoles,
   workspaceId: string,
   targetUserId: string,
 ) => {
-  const { role } = await assertWorkspacePermission(
-    userId,
-    workspaceId,
-    "user:remove",
-  );
-
   const targetMembership = await getUserWorkspaceMembershipFromIds(
     workspaceId,
     targetUserId,
@@ -106,16 +93,10 @@ export interface GetWorkspaceUsersServiceOptions {
 }
 
 export const getWorkspaceUsersService = async (
-  userId: string,
+  role: WorkspaceMembershipRoles,
   workspaceId: string,
   options: GetWorkspaceUsersServiceOptions,
 ) => {
-  const { role } = await assertWorkspacePermission(
-    userId,
-    workspaceId,
-    "user:view",
-  );
-
   const allowedRoles = TARGET_PERMISSIONS["user:view"][role]!;
 
   const users = await getWorkspaceUsers({
@@ -145,27 +126,16 @@ export const workspaceInvitationService = async (
   return invitation;
 };
 
-export const deleteWorkspaceService = async (
-  userId: string,
-  workspaceId: string,
-) => {
-  await assertWorkspacePermission(userId, workspaceId, "workspace:delete");
-
+export const deleteWorkspaceService = async (workspaceId: string) => {
   await deleteWorkspace(workspaceId);
 };
 
 export const inviteUserService = async (
-  userId: string,
+  userRole: WorkspaceMembershipRoles,
   workspaceId: string,
   email: string,
   role: "admin" | "member",
 ) => {
-  const { role: userRole } = await assertWorkspacePermission(
-    userId,
-    workspaceId,
-    "user:invite",
-  );
-
   if (!checkTargetPermission("user:invite", userRole, role)) {
     throw new AppError("You don't have permission to perform this action", 403);
   }
@@ -206,13 +176,10 @@ export const inviteUserService = async (
 };
 
 export const changeUserRoleService = async (
-  userId: string,
   workspaceId: string,
   targetUserId: string,
   role: "admin" | "member",
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "user:change-role");
-
   const targetMembership = await getUserWorkspaceMembershipFromIds(
     workspaceId,
     targetUserId,
@@ -236,8 +203,6 @@ export const transferOwnershipService = async (
   workspaceId: string,
   targetUserId: string,
 ) => {
-  await assertWorkspacePermission(userId, workspaceId, "workspace:transfer");
-
   const targetMembership = await getUserWorkspaceMembershipFromIds(
     workspaceId,
     targetUserId,

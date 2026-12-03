@@ -10,6 +10,7 @@ import {
   sectionParamsSchema,
   updateSectionSchema,
 } from "@repo/validation/section";
+import { requireWorkspacePermission } from "@/middlewares/auth.js";
 
 const router: Router = Router({ mergeParams: true });
 
@@ -19,6 +20,7 @@ router.post(
     body: createSectionSchema.omit({ workspaceId: true }),
     params: sectionParamsSchema.pick({ workspaceId: true }),
   }),
+  requireWorkspacePermission("section:create"),
   createSectionController,
 );
 
@@ -28,12 +30,14 @@ router.patch(
     params: sectionParamsSchema,
     body: updateSectionSchema.pick({ title: true }),
   }),
+  requireWorkspacePermission("section:update"),
   updateSectionController,
 );
 
 router.delete(
   "/:sectionId",
   inputValidator({ params: sectionParamsSchema }),
+  requireWorkspacePermission("section:delete"),
   deleteSectionController,
 );
 

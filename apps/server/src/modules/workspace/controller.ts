@@ -92,9 +92,8 @@ export const updateWorkspaceController = async (
     const { name } = req.body as GetTypeFromSchema<
       typeof updateWorkspaceSchema
     >;
-    const userId = req.session.userId!;
 
-    const data = await updateWorkspaceService(userId, workspaceId, name);
+    const data = await updateWorkspaceService(workspaceId, name);
 
     const response: UpdateWorkspaceResponse = {
       success: true,
@@ -145,9 +144,12 @@ export const removeUserFromWorkspaceController = async (
     const { userId } = req.body as GetTypeFromSchema<
       typeof removeUserFromWorkspaceSchema
     >;
-    const currentUserId = req.session.userId!;
+    const role = req.workspaceRole;
+    if (!role) {
+      throw new Error("Workspace role not found");
+    }
 
-    await removeUserFromWorkspaceService(currentUserId, workspaceId, userId);
+    await removeUserFromWorkspaceService(role, workspaceId, userId);
 
     const response: EmptyResponse = {
       success: true,
@@ -170,12 +172,14 @@ export const getWorkspaceUsersController = async (
     const { id: workspaceId } = req.params as GetTypeFromSchema<
       typeof idSchema
     >;
-    const { status, page, limit, name } = req.query as unknown as GetTypeFromSchema<
-      typeof getWorkspaceUsersSchema
-    >;
-    const userId = req.session.userId!;
+    const { status, page, limit, name } =
+      req.query as unknown as GetTypeFromSchema<typeof getWorkspaceUsersSchema>;
+    const role = req.workspaceRole;
+    if (!role) {
+      throw new Error("Workspace role not found");
+    }
 
-    const data = await getWorkspaceUsersService(userId, workspaceId, {
+    const data = await getWorkspaceUsersService(role, workspaceId, {
       status,
       page,
       limit,
@@ -231,9 +235,8 @@ export const deleteWorkspaceController = async (
     const { id: workspaceId } = req.params as GetTypeFromSchema<
       typeof idSchema
     >;
-    const userId = req.session.userId!;
 
-    await deleteWorkspaceService(userId, workspaceId);
+    await deleteWorkspaceService(workspaceId);
 
     const response: EmptyResponse = {
       success: true,
@@ -256,12 +259,15 @@ export const inviteUserController = async (
     const { id: workspaceId } = req.params as GetTypeFromSchema<
       typeof idSchema
     >;
-    const userId = req.session.userId!;
+    const userRole = req.workspaceRole;
+    if (!userRole) {
+      throw new Error("Workspace role not found");
+    }
     const { email, role } = req.body as GetTypeFromSchema<
       typeof inviteUserSchema
     >;
 
-    await inviteUserService(userId, workspaceId, email, role);
+    await inviteUserService(userRole, workspaceId, email, role);
 
     const response: EmptyResponse = {
       success: true,
@@ -287,10 +293,13 @@ export const changeUserRoleController = async (
     const { userId, role } = req.body as GetTypeFromSchema<
       typeof changeUserRoleSchema
     >;
-    const currentUserId = req.session.userId!;
 
-    const { roleChangeType } = await changeUserRoleService(currentUserId, workspaceId, userId, role);
-    
+    const { roleChangeType } = await changeUserRoleService(
+      workspaceId,
+      userId,
+      role,
+    );
+
     const response: EmptyResponse = {
       success: true,
       message: `User ${roleChangeType} successfully`,
@@ -330,4 +339,3 @@ export const transferOwnershipController = async (
     next(error);
   }
 };
-

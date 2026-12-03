@@ -1,16 +1,23 @@
 import { Request, Response, NextFunction } from "express";
 import { AppError } from "@/errors/app-error.js";
+import { Permission } from "@repo/contracts/miscellaneous/auth";
+import { checkPermission } from "@/utils/auth.js";
+import { getUserWorkspaceMembershipFromIds } from "@/modules/membership/repository.js";
 
 export const requireAuth = (
   req: Request,
   res: Response,
   next: NextFunction,
 ) => {
-  if (!req.session || !req.session.userId || !req.session.email) {
-    throw new AppError("Unauthorized access", 401);
-  }
+  try {
+    if (!req.session || !req.session.userId || !req.session.email) {
+      throw new AppError("Unauthorized access", 401);
+    }
 
-  next();
+    next();
+  } catch (error) {
+    next(error);
+  }
 };
 
 export const requireOnboarding = (
@@ -18,11 +25,15 @@ export const requireOnboarding = (
   res: Response,
   next: NextFunction,
 ) => {
-  if (!req.session.isOnboarded) {
-    throw new AppError("Please complete onboarding before proceeding", 403);
-  }
+  try {
+    if (!req.session.isOnboarded) {
+      throw new AppError("Please complete onboarding before proceeding", 403);
+    }
 
-  next();
+    next();
+  } catch (error) {
+    next(error);
+  }
 };
 
 export const requireGuest = (
@@ -30,8 +41,42 @@ export const requireGuest = (
   res: Response,
   next: NextFunction,
 ) => {
-  if (req.session && (req.session.userId || req.session.email)) {
-    throw new AppError("Unauthorized access", 401);
+  try {
+    if (req.session && (req.session.userId || req.session.email)) {
+      throw new AppError("Unauthorized access", 401);
+    }
+    next();
+  } catch (error) {
+    next(error);
   }
-  next();
+};
+
+export const requireWorkspacePermission = (permission: Permission) => {
+  return async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const workspaceId = req.params.workspaceId as string;
+      const userId = req.session.userId;
+
+      if (!userId) {
+        throw new AppError("Unauthorized access", 401);
+      }
+
+      const membership = await getUserWorkspaceMembershipFromIds(
+        workspaceId,
+        userId,
+      );
+      if (!membership)
+        throw new AppError("You are not a member of this workspace", 403);
+      if (!checkPermission(permission, membership.role)) {
+        throw new AppError(
+          "You don't have permission to perform this action",
+          403,
+        );
+      }
+      req.workspaceRole = membership.role;
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
 };
