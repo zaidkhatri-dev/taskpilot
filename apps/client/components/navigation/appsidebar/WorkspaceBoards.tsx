@@ -13,15 +13,13 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { Skeleton } from "@/components/ui/skeleton";
+import { WorkspaceBoardsSkeleton } from "@/components/navigation/appsidebar/skeletons/WorkspaceBoardsSkeleton";
 import { useWorkspaceBoards } from "@/hooks/board";
 import { useWorkspacePermission } from "@/hooks/workspace";
 import { CreateBoardForm } from "@/components/board/forms/CreateBoardForm";
 import { formatName } from "@/lib/utils/formatting";
 
-const SKELETON_WIDTHS = ["w-3/5", "w-4/5", "w-2/3"];
-
-interface WorkspaceBoardsProps {
+export interface WorkspaceBoardsProps {
   workspaceId: string;
 }
 
@@ -59,14 +57,7 @@ export const WorkspaceBoards = ({ workspaceId }: WorkspaceBoardsProps) => {
       <SidebarGroupContent>
         <SidebarMenu>
           {isPending ? (
-            SKELETON_WIDTHS.map((width, index) => (
-              <SidebarMenuItem key={index}>
-                <div className="flex h-8 items-center gap-2 px-2">
-                  <Skeleton className="size-4 shrink-0 rounded-md" />
-                  <Skeleton className={`h-4 ${width}`} />
-                </div>
-              </SidebarMenuItem>
-            ))
+            <WorkspaceBoardsSkeleton />
           ) : boards && boards.length > 0 ? (
             boards.map((board) => {
               const boardUrl = `/w/${workspaceId}/b/${board.id}`;

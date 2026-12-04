@@ -40,10 +40,7 @@ router.post(
   "/:sectionId/move",
   inputValidator({
     params: sectionParamsSchema,
-    body: moveSectionSchema.pick({
-      beforeSectionId: true,
-      afterSectionId: true,
-    }),
+    body: moveSectionSchema,
   }),
   requireWorkspacePermission("section:update"),
   moveSectionController,

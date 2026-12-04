@@ -2,18 +2,18 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import { FullPageLoader } from "@/components/common/FullPageLoader";
 import { useSession } from "@/hooks/auth";
 
-type ProtectedRouteProps = {
+export interface ProtectedRouteProps {
   children: ReactNode;
   requireOnboarding: boolean;
-};
+}
 
-export default function ProtectedRoute({
+export const ProtectedRoute = ({
   children,
   requireOnboarding,
-}: ProtectedRouteProps) {
+}: ProtectedRouteProps) => {
   const router = useRouter();
   const { data: session, isPending } = useSession();
 
@@ -36,7 +36,7 @@ export default function ProtectedRoute({
     }
   }, [isPending, session, requireOnboarding, router]);
 
-  // Show loading spinner while the session query is in-flight or a redirect is pending
+  // Show loader while the session query is in-flight or a redirect is pending
   const isAuthorized =
     !isPending &&
     session !== null &&
@@ -44,19 +44,10 @@ export default function ProtectedRoute({
     (requireOnboarding ? session.isOnboarded : !session.isOnboarded);
 
   if (!isAuthorized) {
-    return (
-      <div className="flex min-h-screen w-full items-center justify-center">
-        <Image
-          src="/logo.webp"
-          alt="TaskPilot Logo"
-          width={48}
-          height={48}
-          priority
-          className="h-12 w-12 object-contain animate-pulse"
-        />
-      </div>
-    );
+    return <FullPageLoader />;
   }
 
   return children;
-}
+};
+
+export default ProtectedRoute;

@@ -100,3 +100,15 @@ export const getUserByEmail = async (email: string) => {
 
   return user;
 };
+
+export const getUserById = async (userId: string) => {
+  const [user] = await dbClient
+    .select({
+      id: users.id,
+      email: users.email,
+    })
+    .from(users)
+    .where(eq(users.id, userId));
+
+  return user;
+};

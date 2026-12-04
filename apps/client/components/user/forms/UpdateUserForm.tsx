@@ -13,10 +13,10 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import AvatarDialog from "@/components/auth/AvatarDialog";
+import { UpdateUserFormSkeleton } from "@/components/user/skeletons/UpdateUserFormSkeleton";
 import { useMe } from "@/hooks/user";
 import { queryKeys } from "@/hooks/keys";
 import { updateUser } from "@/lib/actions/user";
@@ -79,25 +79,7 @@ export const UpdateUserForm = () => {
   if (isError && !user) throw error;
 
   if (isUserPending) {
-    return (
-      <div className="flex w-full max-w-2xl flex-col items-center gap-6">
-        <div className="flex flex-col items-center gap-3">
-          <Skeleton className="size-24 rounded-full" />
-          <Skeleton className="h-9 w-36 rounded-md" />
-        </div>
-        <Card className="w-full">
-          <CardContent className="space-y-4">
-            <Skeleton className="h-14 w-full" />
-            <Skeleton className="h-14 w-full" />
-            <Skeleton className="h-14 w-full" />
-            <Skeleton className="h-14 w-full" />
-          </CardContent>
-        </Card>
-        <div className="flex w-full justify-center sm:justify-end">
-          <Skeleton className="h-10 w-28" />
-        </div>
-      </div>
-    );
+    return <UpdateUserFormSkeleton />;
   }
 
   const initialValues = {

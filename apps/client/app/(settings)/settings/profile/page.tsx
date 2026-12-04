@@ -1,6 +1,6 @@
 import { UpdateUserForm } from "@/components/user/forms/UpdateUserForm";
 
-export default function RoutePage() {
+const RoutePage = () => {
   return (
     <div className="flex flex-1 flex-col items-center px-6 pt-16 pb-20">
       <div className="w-full max-w-2xl">
@@ -11,4 +11,6 @@ export default function RoutePage() {
       </div>
     </div>
   );
-}
+};
+
+export default RoutePage;

@@ -6,6 +6,7 @@ import {
   deleteWorkspace,
   getWorkspaceById,
   getUserByEmail,
+  getUserById,
 } from "./repository.js";
 import { checkTargetPermission } from "@/utils/auth.js";
 import {
@@ -132,6 +133,7 @@ export const deleteWorkspaceService = async (workspaceId: string) => {
 
 export const inviteUserService = async (
   userRole: WorkspaceMembershipRoles,
+  userId: string,
   workspaceId: string,
   email: string,
   role: "admin" | "member",
@@ -147,7 +149,16 @@ export const inviteUserService = async (
 
   const user = await getUserByEmail(email);
   if (!user) {
+    throw new AppError("Invited user not found", 404);
+  }
+
+  const inviter = await getUserById(userId);
+  if (!inviter) {
     throw new AppError("User not found", 404);
+  }
+
+  if (inviter.email === email) {
+    throw new AppError("You cannot invite yourself", 400);
   }
 
   const invitationLink = `${serverConfig.CORS_ORIGIN}/settings/invitations`;

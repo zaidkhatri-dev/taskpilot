@@ -19,28 +19,22 @@ import { getBoardCoverImage } from "@/lib/utils/image";
 import { UpdateBoardForm } from "../forms/UpdateBoardForm";
 
 export interface BoardCardProps {
-  board?: BoardItem;
-  id?: string;
-  name?: string;
-  description?: string | null;
+  board: BoardItem;
   className?: string;
   workspaceId?: string;
 }
 
 export const BoardCard = ({
   board,
-  id: propId,
-  name: propName,
-  description: propDescription,
   className,
   workspaceId: propWorkspaceId,
 }: BoardCardProps) => {
   const params = useParams<{ workspaceId: string }>();
   const workspaceId = propWorkspaceId ?? params?.workspaceId ?? "";
 
-  const boardId = board?.id ?? propId ?? "";
-  const name = formatName(board?.name ?? propName ?? "");
-  const description = board?.description ?? propDescription ?? null;
+  const boardId = board.id;
+  const name = formatName(board.name);
+  const description = board.description ?? null;
   const coverImage = getBoardCoverImage(boardId);
 
   const canUpdateBoard = useWorkspacePermission(workspaceId, "board:update");
@@ -48,12 +42,6 @@ export const BoardCard = ({
 
   const { mutate: deleteBoardMutation, isPending: isDeleting } =
     useDeleteBoard();
-
-  const boardItem: BoardItem = board ?? {
-    id: boardId,
-    name,
-    description,
-  };
 
   const showActions =
     workspaceId && boardId && (canUpdateBoard || canDeleteBoard);
@@ -95,7 +83,7 @@ export const BoardCard = ({
           }}
         >
           {canUpdateBoard && (
-            <UpdateBoardForm workspaceId={workspaceId} board={boardItem} />
+            <UpdateBoardForm workspaceId={workspaceId} board={board} />
           )}
           {canDeleteBoard && (
             <ConfirmationDialog

@@ -54,17 +54,22 @@ export const requireGuest = (
 export const requireWorkspacePermission = (permission: Permission) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const workspaceId = req.params.workspaceId as string;
+      const workspaceId = req.params.workspaceId as string | undefined;
       const userId = req.session.userId;
 
       if (!userId) {
         throw new AppError("Unauthorized access", 401);
       }
 
+      if (!workspaceId) {
+        throw new AppError("Workspace ID is required", 400);
+      }
+
       const membership = await getUserWorkspaceMembershipFromIds(
         workspaceId,
         userId,
       );
+
       if (!membership)
         throw new AppError("You are not a member of this workspace", 403);
       if (!checkPermission(permission, membership.role)) {

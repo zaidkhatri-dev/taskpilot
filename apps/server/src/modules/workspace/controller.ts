@@ -20,6 +20,7 @@ import type {
 } from "@repo/contracts/response/workspace";
 import { GetTypeFromSchema } from "@/types/validation.js";
 import {
+  workspaceParamsSchema,
   updateWorkspaceSchema,
   createWorkspaceSchema,
   inviteUserSchema,
@@ -29,7 +30,6 @@ import {
   changeUserRoleSchema,
   transferOwnershipSchema,
 } from "@repo/validation/workspace";
-import { idSchema } from "@repo/validation/shared";
 import { EmptyResponse } from "@repo/contracts/response/common";
 import { getRoleChangeType } from "@/utils/workspace.js";
 
@@ -86,8 +86,8 @@ export const updateWorkspaceController = async (
   next: NextFunction,
 ) => {
   try {
-    const { id: workspaceId } = req.params as GetTypeFromSchema<
-      typeof idSchema
+    const { workspaceId } = req.params as GetTypeFromSchema<
+      typeof workspaceParamsSchema
     >;
     const { name } = req.body as GetTypeFromSchema<
       typeof updateWorkspaceSchema
@@ -113,8 +113,8 @@ export const leaveWorkspaceController = async (
   next: NextFunction,
 ) => {
   try {
-    const { id: workspaceId } = req.params as GetTypeFromSchema<
-      typeof idSchema
+    const { workspaceId } = req.params as GetTypeFromSchema<
+      typeof workspaceParamsSchema
     >;
     const userId = req.session.userId!;
 
@@ -138,8 +138,8 @@ export const removeUserFromWorkspaceController = async (
   next: NextFunction,
 ) => {
   try {
-    const { id: workspaceId } = req.params as GetTypeFromSchema<
-      typeof idSchema
+    const { workspaceId } = req.params as GetTypeFromSchema<
+      typeof workspaceParamsSchema
     >;
     const { userId } = req.body as GetTypeFromSchema<
       typeof removeUserFromWorkspaceSchema
@@ -169,8 +169,8 @@ export const getWorkspaceUsersController = async (
   next: NextFunction,
 ) => {
   try {
-    const { id: workspaceId } = req.params as GetTypeFromSchema<
-      typeof idSchema
+    const { workspaceId } = req.params as GetTypeFromSchema<
+      typeof workspaceParamsSchema
     >;
     const { status, page, limit, name } =
       req.query as unknown as GetTypeFromSchema<typeof getWorkspaceUsersSchema>;
@@ -204,8 +204,8 @@ export const workspaceInvitationController = async (
   next: NextFunction,
 ) => {
   try {
-    const { id: workspaceId } = req.params as GetTypeFromSchema<
-      typeof idSchema
+    const { workspaceId } = req.params as GetTypeFromSchema<
+      typeof workspaceParamsSchema
     >;
     const { accepted } = req.body as GetTypeFromSchema<
       typeof workspaceInvitationSchema
@@ -232,8 +232,8 @@ export const deleteWorkspaceController = async (
   next: NextFunction,
 ) => {
   try {
-    const { id: workspaceId } = req.params as GetTypeFromSchema<
-      typeof idSchema
+    const { workspaceId } = req.params as GetTypeFromSchema<
+      typeof workspaceParamsSchema
     >;
 
     await deleteWorkspaceService(workspaceId);
@@ -256,18 +256,19 @@ export const inviteUserController = async (
   next: NextFunction,
 ) => {
   try {
-    const { id: workspaceId } = req.params as GetTypeFromSchema<
-      typeof idSchema
+    const { workspaceId } = req.params as GetTypeFromSchema<
+      typeof workspaceParamsSchema
     >;
     const userRole = req.workspaceRole;
     if (!userRole) {
       throw new Error("Workspace role not found");
     }
+    const userId = req.session.userId!;
     const { email, role } = req.body as GetTypeFromSchema<
       typeof inviteUserSchema
     >;
 
-    await inviteUserService(userRole, workspaceId, email, role);
+    await inviteUserService(userRole, userId, workspaceId, email, role);
 
     const response: EmptyResponse = {
       success: true,
@@ -287,8 +288,8 @@ export const changeUserRoleController = async (
   next: NextFunction,
 ) => {
   try {
-    const { id: workspaceId } = req.params as GetTypeFromSchema<
-      typeof idSchema
+    const { workspaceId } = req.params as GetTypeFromSchema<
+      typeof workspaceParamsSchema
     >;
     const { userId, role } = req.body as GetTypeFromSchema<
       typeof changeUserRoleSchema
@@ -318,8 +319,8 @@ export const transferOwnershipController = async (
   next: NextFunction,
 ) => {
   try {
-    const { id: workspaceId } = req.params as GetTypeFromSchema<
-      typeof idSchema
+    const { workspaceId } = req.params as GetTypeFromSchema<
+      typeof workspaceParamsSchema
     >;
     const { userId } = req.body as GetTypeFromSchema<
       typeof transferOwnershipSchema

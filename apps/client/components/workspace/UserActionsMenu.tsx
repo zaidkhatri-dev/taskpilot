@@ -1,7 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { MoreHorizontal, UserMinus, ArrowUp, ArrowDown, UserKey } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import {
+  MoreHorizontal,
+  UserMinus,
+  ArrowUp,
+  ArrowDown,
+  UserKey,
+} from "lucide-react";
 import type { WorkspaceMembershipRoles } from "@repo/contracts/miscellaneous/auth";
 
 import {
@@ -12,41 +18,63 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import ConfirmationDialog from "@/components/common/ConfirmationDialog";
-import { useRemoveWorkspaceUser, useChangeWorkspaceUserRole, useTransferWorkspaceOwnership } from "@/hooks/workspace";
+import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
+import {
+  useRemoveWorkspaceUser,
+  useChangeWorkspaceUserRole,
+  useTransferWorkspaceOwnership,
+  useWorkspacePermission,
+} from "@/hooks/workspace";
 import { formatName } from "@/lib/utils/formatting";
-import { isRoleChangeValid, canTransferOwnershipTo } from "@/lib/utils/workspace";
+import {
+  isRoleChangeValid,
+  canTransferOwnershipTo,
+} from "@/lib/utils/workspace";
 
 type ActiveDialog = "remove" | "changeRole" | "transfer" | null;
 
-interface UserActionsMenuProps {
+export interface UserActionsMenuProps {
   workspaceId: string;
   userId: string;
   firstName: string;
   lastName: string;
   currentRole: WorkspaceMembershipRoles;
-  canChangeRole: boolean;
-  canTransfer: boolean;
 }
 
-export function UserActionsMenu({
+interface ActionConfig {
+  id: Exclude<ActiveDialog, null>;
+  menuLabel: string;
+  mobileLabel: string;
+  icon: ReactNode;
+  variant: "destructive" | "outline";
+  menuVariant?: "destructive";
+}
+
+export const UserActionsMenu = ({
   workspaceId,
   userId,
   firstName,
   lastName,
   currentRole,
-  canChangeRole,
-  canTransfer,
-}: UserActionsMenuProps) {
+}: UserActionsMenuProps) => {
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
 
-  const { mutate: removeUser, isPending: isRemoving } = useRemoveWorkspaceUser();
-  const { mutate: changeRole, isPending: isChangingRole } = useChangeWorkspaceUserRole();
-  const { mutate: transferOwnership, isPending: isTransferring } = useTransferWorkspaceOwnership();
+  const canChangeRole = useWorkspacePermission(workspaceId, "user:change-role");
+  const canTransfer = useWorkspacePermission(workspaceId, "workspace:transfer");
 
-  const targetRole: "admin" | "member" = currentRole === "admin" ? "member" : "admin";
+  const { mutate: removeUser, isPending: isRemoving } =
+    useRemoveWorkspaceUser();
+  const { mutate: changeRole, isPending: isChangingRole } =
+    useChangeWorkspaceUserRole();
+  const { mutate: transferOwnership, isPending: isTransferring } =
+    useTransferWorkspaceOwnership();
+
+  const targetRole: "admin" | "member" =
+    currentRole === "admin" ? "member" : "admin";
   const isPromotion = targetRole === "admin";
-  const changeRoleLabel = isPromotion ? "Promote to Admin" : "Demote to Member";
+  const changeRoleLabel = isPromotion
+    ? "Promote to Admin"
+    : "Demote to Member";
 
   const canChangeRoleForUser =
     canChangeRole && isRoleChangeValid(currentRole, targetRole);
@@ -54,9 +82,42 @@ export function UserActionsMenu({
 
   const fullName = `${formatName(firstName)} ${formatName(lastName)}`.trim();
 
+  const actions: ActionConfig[] = [
+    {
+      id: "remove",
+      menuLabel: "Remove user",
+      mobileLabel: "Remove",
+      icon: <UserMinus />,
+      variant: "destructive",
+      menuVariant: "destructive",
+    },
+    ...(canChangeRoleForUser
+      ? [
+          {
+            id: "changeRole" as const,
+            menuLabel: changeRoleLabel,
+            mobileLabel: isPromotion ? "Promote" : "Demote",
+            icon: isPromotion ? <ArrowUp /> : <ArrowDown />,
+            variant: "outline" as const,
+          },
+        ]
+      : []),
+    ...(canTransferToUser
+      ? [
+          {
+            id: "transfer" as const,
+            menuLabel: "Transfer ownership",
+            mobileLabel: "Transfer Ownership",
+            icon: <UserKey />,
+            variant: "outline" as const,
+          },
+        ]
+      : []),
+  ];
+
   return (
     <>
-      {/* ── Desktop dropdown (md+) ───────────────────────────────────── */}
+      {/* Desktop dropdown (md+) */}
       <div className="hidden md:flex md:justify-end">
         <DropdownMenu>
           <DropdownMenuTrigger
@@ -68,85 +129,39 @@ export function UserActionsMenu({
           />
 
           <DropdownMenuContent align="end">
-            {/* Remove – closeOnClick=false keeps the menu mounted so the
-                dialog (rendered outside the menu) can open without flicker */}
-            <DropdownMenuItem
-              variant="destructive"
-              closeOnClick={false}
-              onClick={() => setActiveDialog("remove")}
-            >
-              <UserMinus />
-              Remove user
-            </DropdownMenuItem>
-
-            {/* Change role */}
-            {canChangeRoleForUser && (
-              <>
-                <DropdownMenuSeparator />
+            {actions.map((action, index) => (
+              <div key={action.id}>
+                {index > 0 && <DropdownMenuSeparator />}
                 <DropdownMenuItem
+                  variant={action.menuVariant}
                   closeOnClick={false}
-                  onClick={() => setActiveDialog("changeRole")}
+                  onClick={() => setActiveDialog(action.id)}
                 >
-                  {isPromotion ? <ArrowUp /> : <ArrowDown />}
-                  {changeRoleLabel}
+                  {action.icon}
+                  {action.menuLabel}
                 </DropdownMenuItem>
-              </>
-            )}
-
-            {/* Transfer ownership */}
-            {canTransferToUser && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  closeOnClick={false}
-                  onClick={() => setActiveDialog("transfer")}
-                >
-                  <UserKey />
-                  Transfer ownership
-                </DropdownMenuItem>
-              </>
-            )}
+              </div>
+            ))}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
 
-      {/* ── Mobile inline buttons (< md) ────────────────────────────── */}
+      {/* Mobile inline buttons (< md) */}
       <div className="flex flex-wrap items-center gap-2 md:hidden">
-        <Button
-          variant="destructive"
-          size="sm"
-          onClick={() => setActiveDialog("remove")}
-        >
-          <UserMinus />
-          Remove
-        </Button>
-
-        {canChangeRoleForUser && (
+        {actions.map((action) => (
           <Button
-            variant="outline"
+            key={action.id}
+            variant={action.variant}
             size="sm"
-            onClick={() => setActiveDialog("changeRole")}
+            onClick={() => setActiveDialog(action.id)}
           >
-            {isPromotion ? <ArrowUp /> : <ArrowDown />}
-            {isPromotion ? "Promote" : "Demote"}
+            {action.icon}
+            {action.mobileLabel}
           </Button>
-        )}
-
-        {canTransferToUser && (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setActiveDialog("transfer")}
-          >
-            <UserKey />
-            Transfer Ownership
-          </Button>
-        )}
+        ))}
       </div>
 
-      {/* ── Dialogs rendered OUTSIDE the dropdown tree ──────────────── */}
-
-      {/* Remove user dialog */}
+      {/* Dialogs rendered outside the dropdown tree */}
       <ConfirmationDialog
         title="Remove user?"
         confirmLabel="Remove user"
@@ -161,11 +176,12 @@ export function UserActionsMenu({
         isNativeButton={false}
       >
         Remove{" "}
-        <span className="font-medium text-foreground">{fullName || "this user"}</span>{" "}
+        <span className="font-medium text-foreground">
+          {fullName || "this user"}
+        </span>{" "}
         from this workspace?
       </ConfirmationDialog>
 
-      {/* Change role dialog */}
       {canChangeRoleForUser && (
         <ConfirmationDialog
           title={`${isPromotion ? "Promote" : "Demote"} user?`}
@@ -185,13 +201,17 @@ export function UserActionsMenu({
           isNativeButton={false}
         >
           This will change{" "}
-          <span className="font-medium text-foreground">{fullName || "this user"}</span>
+          <span className="font-medium text-foreground">
+            {fullName || "this user"}
+          </span>
           &apos;s role to{" "}
-          <span className="font-medium text-foreground">{formatName(targetRole)}</span>.
+          <span className="font-medium text-foreground">
+            {formatName(targetRole)}
+          </span>
+          .
         </ConfirmationDialog>
       )}
 
-      {/* Transfer ownership dialog */}
       {canTransferToUser && (
         <ConfirmationDialog
           title="Transfer workspace ownership?"
@@ -208,10 +228,12 @@ export function UserActionsMenu({
           isNativeButton={false}
         >
           Transfer ownership to{" "}
-          <span className="font-medium text-foreground">{fullName || "this user"}</span>
+          <span className="font-medium text-foreground">
+            {fullName || "this user"}
+          </span>
           ? They will become the workspace owner.
         </ConfirmationDialog>
       )}
     </>
   );
-}
+};

@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/sidebar";
 
 import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
-import { WorkspaceBoards } from "../WorkspaceBoard";
+import { WorkspaceBoards } from "./WorkspaceBoards";
 import { UserProfileMenu } from "@/components/user/UserProfileMenu";
 import { LogoNameTrigger } from "./LogoNameTrigger";
 import { useWorkspacePermission } from "@/hooks/workspace";

@@ -2,10 +2,14 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import { FullPageLoader } from "@/components/common/FullPageLoader";
 import { useSession } from "@/hooks/auth";
 
-export default function GuestRoute({ children }: { children: ReactNode }) {
+export interface GuestRouteProps {
+  children: ReactNode;
+}
+
+export const GuestRoute = ({ children }: GuestRouteProps) => {
   const router = useRouter();
   const { data: session, isPending } = useSession();
 
@@ -22,19 +26,10 @@ export default function GuestRoute({ children }: { children: ReactNode }) {
   const isGuest = !isPending && !session;
 
   if (!isGuest) {
-    return (
-      <div className="flex min-h-screen w-full items-center justify-center">
-        <Image
-          src="/logo.webp"
-          alt="TaskPilot Logo"
-          width={48}
-          height={48}
-          priority
-          className="h-12 w-12 object-contain animate-pulse"
-        />
-      </div>
-    );
+    return <FullPageLoader />;
   }
 
   return children;
-}
+};
+
+export default GuestRoute;
