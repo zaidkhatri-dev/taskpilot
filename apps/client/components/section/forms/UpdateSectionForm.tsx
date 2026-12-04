@@ -37,7 +37,6 @@ import { isUnchanged } from "@/lib/utils/miscellaneous";
 
 export interface UpdateSectionFormProps {
   workspaceId: string;
-  boardId: string;
   section: { id: string; title: string };
   trigger?: React.ReactElement;
   triggerIsNativeButton?: boolean;
@@ -45,7 +44,6 @@ export interface UpdateSectionFormProps {
 
 export const UpdateSectionForm = ({
   workspaceId,
-  boardId,
   section,
   trigger,
   triggerIsNativeButton = true,
@@ -77,7 +75,6 @@ export const UpdateSectionForm = ({
       <DialogContent className="sm:max-w-sm">
         <UpdateSectionFormBody
           workspaceId={workspaceId}
-          boardId={boardId}
           section={section}
           onSuccess={handleSuccess}
         />
@@ -88,12 +85,10 @@ export const UpdateSectionForm = ({
 
 function UpdateSectionFormBody({
   workspaceId,
-  boardId,
   section,
   onSuccess,
 }: {
   workspaceId: string;
-  boardId: string;
   section: { id: string; title: string };
   onSuccess: () => void;
 }) {
@@ -125,7 +120,7 @@ function UpdateSectionFormBody({
       });
 
       queryClient.invalidateQueries({
-        queryKey: queryKeys.boards.scope(workspaceId, boardId),
+        queryKey: queryKeys.boards.all(workspaceId),
       });
     } else {
       toast.add({
@@ -134,12 +129,9 @@ function UpdateSectionFormBody({
         priority: "high",
       });
     }
-  }, [state, onSuccess, queryClient, workspaceId, boardId]);
+  }, [state, onSuccess, queryClient, workspaceId]);
 
-  const isClean = isUnchanged(
-    { title: title.trim() },
-    { title: initialTitle },
-  );
+  const isClean = isUnchanged({ title: title.trim() }, { title: initialTitle });
 
   return (
     <form
@@ -149,7 +141,6 @@ function UpdateSectionFormBody({
       onClick={(e) => e.stopPropagation()}
     >
       <input type="hidden" name="workspaceId" value={workspaceId} />
-      <input type="hidden" name="boardId" value={boardId} />
       <input type="hidden" name="sectionId" value={section.id} />
 
       <DialogHeader>
@@ -157,7 +148,9 @@ function UpdateSectionFormBody({
       </DialogHeader>
       <FieldGroup>
         <Field data-invalid={!!titleError}>
-          <FieldLabel htmlFor={`section-title-${section.id}`}>Title*</FieldLabel>
+          <FieldLabel htmlFor={`section-title-${section.id}`}>
+            Title*
+          </FieldLabel>
           <Input
             type="text"
             id={`section-title-${section.id}`}

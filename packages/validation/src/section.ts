@@ -16,8 +16,8 @@ export const updateSectionSchema = sectionParamsSchema.extend({
   title: nameSchema200,
 });
 
-export const moveSectionSchema = sectionParamsSchema
-  .extend({
+export const moveSectionBodySchema = z
+  .object({
     beforeSectionId: idSchema.shape.id.nullable(),
     afterSectionId: idSchema.shape.id.nullable(),
   })
@@ -26,3 +26,7 @@ export const moveSectionSchema = sectionParamsSchema
       "At least one of beforeSectionId or afterSectionId must be provided",
     path: ["beforeSectionId", "afterSectionId"],
   });
+
+export const moveSectionSchema = sectionParamsSchema.extend(
+  moveSectionBodySchema.shape,
+);

@@ -10,7 +10,7 @@ import {
   createSectionSchema,
   sectionParamsSchema,
   updateSectionSchema,
-  moveSectionSchema,
+  moveSectionBodySchema,
 } from "@repo/validation/section";
 import { requireWorkspacePermission } from "@/middlewares/auth.js";
 
@@ -40,7 +40,7 @@ router.post(
   "/:sectionId/move",
   inputValidator({
     params: sectionParamsSchema,
-    body: moveSectionSchema,
+    body: moveSectionBodySchema,
   }),
   requireWorkspacePermission("section:update"),
   moveSectionController,

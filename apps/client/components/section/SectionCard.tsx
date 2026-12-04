@@ -2,7 +2,7 @@
 
 import type { Board } from "@repo/contracts/response/board";
 import { Trash } from "lucide-react";
-import { IssueCard } from "./IssueCard";
+import { IssueCard } from "../issue/IssueCard";
 import { Button } from "@/components/ui/button";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { useDeleteSection } from "@/hooks/section";
@@ -46,7 +46,6 @@ export const SectionCard = ({
         <div className="flex items-center gap-1">
           <UpdateSectionForm
             workspaceId={workspaceId}
-            boardId={boardId}
             section={{ id: section.id, title: section.title }}
           />
           {canDeleteSection && (
@@ -58,7 +57,7 @@ export const SectionCard = ({
               isPending={isDeleting}
               onConfirm={(close) =>
                 deleteSectionMutation(
-                  { workspaceId, boardId, sectionId: section.id },
+                  { workspaceId, sectionId: section.id },
                   {
                     onSuccess: () => {
                       close();

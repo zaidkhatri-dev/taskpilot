@@ -3,7 +3,7 @@
 import { Plus } from "lucide-react";
 import { useBoard } from "@/hooks/board";
 import { useWorkspacePermission } from "@/hooks/workspace";
-import { SectionCard } from "@/components/board/cards/SectionCard";
+import { SectionCard } from "@/components/section/SectionCard";
 import { CreateSectionForm } from "@/components/section/forms/CreateSectionForm";
 import { BoardViewSkeleton } from "@/components/board/skeletons/BoardViewSkeleton";
 import { formatName } from "@/lib/utils/formatting";
