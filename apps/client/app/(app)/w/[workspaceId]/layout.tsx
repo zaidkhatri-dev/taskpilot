@@ -25,7 +25,7 @@ export default async function WorkspaceIdLayout({
 
       <AppSidebar workspaceId={workspaceId} />
 
-      <main className="flex min-h-screen w-full flex-1 flex-col">
+      <main className="flex min-h-screen w-full min-w-0 flex-1 flex-col">
         <header className="flex h-12 items-center border-b px-4 md:hidden">
           <SidebarTrigger />
         </header>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toast";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { QueryProvider } from "@/providers/QueryProvider";
 
 const geist = Geist({
@@ -68,9 +69,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`h-full ${geist.variable} dark`}>
-      <body className={`min-h-full`}>
+      <body className="h-full overflow-hidden">
         <QueryProvider>
-          {children}
+          <ScrollArea className="h-full w-full">{children}</ScrollArea>
           <Toaster timeout={3000} />
         </QueryProvider>
       </body>

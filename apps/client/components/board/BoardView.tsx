@@ -8,6 +8,7 @@ import { CreateSectionForm } from "@/components/section/forms/CreateSectionForm"
 import { BoardViewSkeleton } from "@/components/board/skeletons/BoardViewSkeleton";
 import { formatName } from "@/lib/utils/formatting";
 import { Card } from "@/components/ui/card";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export interface BoardViewProps {
   workspaceId: string;
@@ -37,11 +38,11 @@ export const BoardView = ({ workspaceId, boardId }: BoardViewProps) => {
         </h1>
       </header>
 
-      <div className="flex flex-1 overflow-x-auto">
+      <ScrollArea className="flex flex-1 flex-col **:data-[slot=scroll-area-viewport]:flex **:data-[slot=scroll-area-viewport]:flex-col">
         {isPending ? (
           <BoardViewSkeleton />
         ) : board && board.sections.length > 0 ? (
-          <div className="flex items-start gap-4 p-6">
+          <div className="flex w-max items-start gap-4 p-6">
             {board.sections.map((section) => (
               <SectionCard
                 key={section.id}
@@ -70,7 +71,7 @@ export const BoardView = ({ workspaceId, boardId }: BoardViewProps) => {
             )}
           </div>
         ) : (
-          <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed m-6 p-12 text-center">
+          <div className="m-6 flex flex-1 items-center justify-center rounded-2xl border border-dashed p-12 text-center">
             <div className="flex flex-col items-center gap-4">
               <div className="flex flex-col items-center gap-2">
                 <h3 className="text-lg font-semibold text-foreground">
@@ -89,7 +90,7 @@ export const BoardView = ({ workspaceId, boardId }: BoardViewProps) => {
             </div>
           </div>
         )}
-      </div>
+      </ScrollArea>
     </div>
   );
 };
