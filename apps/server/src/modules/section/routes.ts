@@ -3,12 +3,14 @@ import {
   createSectionController,
   updateSectionController,
   deleteSectionController,
+  moveSectionController,
 } from "./controller.js";
 import { inputValidator } from "@/middlewares/input-validator.js";
 import {
   createSectionSchema,
   sectionParamsSchema,
   updateSectionSchema,
+  moveSectionSchema,
 } from "@repo/validation/section";
 import { requireWorkspacePermission } from "@/middlewares/auth.js";
 
@@ -32,6 +34,19 @@ router.patch(
   }),
   requireWorkspacePermission("section:update"),
   updateSectionController,
+);
+
+router.post(
+  "/:sectionId/move",
+  inputValidator({
+    params: sectionParamsSchema,
+    body: moveSectionSchema.pick({
+      beforeSectionId: true,
+      afterSectionId: true,
+    }),
+  }),
+  requireWorkspacePermission("section:update"),
+  moveSectionController,
 );
 
 router.delete(

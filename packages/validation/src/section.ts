@@ -15,3 +15,14 @@ export const sectionParamsSchema = z.object({
 export const updateSectionSchema = sectionParamsSchema.extend({
   title: nameSchema200,
 });
+
+export const moveSectionSchema = sectionParamsSchema
+  .extend({
+    beforeSectionId: idSchema.shape.id.nullable(),
+    afterSectionId: idSchema.shape.id.nullable(),
+  })
+  .refine((data) => data.beforeSectionId || data.afterSectionId, {
+    message:
+      "At least one of beforeSectionId or afterSectionId must be provided",
+    path: ["beforeSectionId", "afterSectionId"],
+  });

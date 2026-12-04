@@ -2,17 +2,20 @@ import { GetTypeFromSchema } from "@/types/validation.js";
 import { Request, Response } from "express";
 import {
   createSectionSchema,
+  moveSectionSchema,
   sectionParamsSchema,
   updateSectionSchema,
 } from "@repo/validation/section";
 import {
   CreateSectionResponse,
   DeleteSectionResponse,
+  MoveSectionResponse,
   UpdateSectionResponse,
 } from "@repo/contracts/response/section";
 import {
   createSectionService,
   deleteSectionService,
+  moveSectionService,
   updateSectionService,
 } from "./services.js";
 
@@ -58,6 +61,37 @@ export const updateSectionController = async (
     const response: UpdateSectionResponse = {
       success: true,
       message: "Section updated successfully",
+      data,
+    };
+    res.json(response);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const moveSectionController = async (
+  req: Request,
+  res: Response,
+  next: Function,
+) => {
+  try {
+    const { workspaceId, sectionId } = req.params as GetTypeFromSchema<
+      typeof sectionParamsSchema
+    >;
+    const { beforeSectionId, afterSectionId } = req.body as GetTypeFromSchema<
+      typeof moveSectionSchema
+    >;
+
+    const data = await moveSectionService(
+      sectionId,
+      beforeSectionId,
+      afterSectionId,
+      workspaceId,
+    );
+
+    const response: MoveSectionResponse = {
+      success: true,
+      message: "Section moved successfully",
       data,
     };
     res.json(response);

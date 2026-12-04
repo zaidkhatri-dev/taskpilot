@@ -1,7 +1,7 @@
 import { generateKeyBetween } from "fractional-indexing";
 import { sections } from "@repo/db/sections";
 import { boards } from "@repo/db/boards";
-import { eq, desc, and, inArray } from "drizzle-orm";
+import { eq, desc, and, inArray, ne } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@repo/config/server";
 
@@ -102,6 +102,91 @@ export const updateSection = async (
     });
 
   return section;
+};
+
+export const moveSection = async (
+  sectionId: string,
+  beforeSectionId: string | null,
+  afterSectionId: string | null,
+  workspaceId: string,
+) => {
+  return dbClient.transaction(async (tx) => {
+    // 1. Containment: the moved section must be in this workspace.
+    //    boardId is derived from the row, never sent by the client.
+    const [target] = await tx
+      .select({ boardId: sections.boardId })
+      .from(sections)
+      .innerJoin(boards, eq(sections.boardId, boards.id))
+      .where(
+        and(eq(sections.id, sectionId), eq(boards.workspaceId, workspaceId)),
+      );
+    if (!target) {
+      return {
+        message: "Section not found",
+        status: 404,
+      };
+    }
+
+    // 2. Lock the board so concurrent moves/creates are serialized.
+    await tx
+      .select({ id: boards.id })
+      .from(boards)
+      .where(eq(boards.id, target.boardId))
+      .for("no key update");
+
+    // 3. Load the neighbors, restricted to the SAME board.
+    const neighborIds = [beforeSectionId, afterSectionId].filter(
+      (id): id is string => id !== null,
+    );
+
+    if (neighborIds.length === 0) {
+      return {
+        message: "Neighbors required",
+        status: 400,
+      };
+    }
+    const rows = await tx
+      .select({ id: sections.id, position: sections.position })
+      .from(sections)
+      .where(
+        and(
+          inArray(sections.id, neighborIds),
+          eq(sections.boardId, target.boardId),
+        ),
+      );
+
+    const positions = new Map(rows.map((r) => [r.id, r.position]));
+    if (positions.size !== new Set(neighborIds).size) {
+      return {
+        message: "Neighbor section not found",
+        status: 404,
+      };
+    }
+
+    const before = beforeSectionId ? positions.get(beforeSectionId)! : null;
+    const after = afterSectionId ? positions.get(afterSectionId)! : null;
+
+    // 4. Stale client state: neighbors reordered by someone else.
+    if (before !== null && after !== null && before >= after) {
+      return {
+        message: "Board order changed, please refresh",
+        status: 409,
+      };
+    }
+    const position = generateKeyBetween(before, after);
+
+    const [updated] = await tx
+      .update(sections)
+      .set({ position, updatedAt: new Date() })
+      .where(eq(sections.id, sectionId))
+      .returning({
+        id: sections.id,
+        title: sections.title,
+        position: sections.position,
+      });
+
+    return updated;
+  });
 };
 
 export const deleteSection = async (sectionId: string, workspaceId: string) => {

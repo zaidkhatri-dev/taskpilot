@@ -2,6 +2,7 @@ import {
   createSection,
   deleteSection,
   getSection,
+  moveSection,
   updateSection,
 } from "./repository.js";
 import { AppError } from "@/errors/app-error.js";
@@ -37,6 +38,34 @@ export const updateSectionService = async (
     throw new AppError("Section you are trying to update does not exist", 404);
 
   return section;
+};
+
+export const moveSectionService = async (
+  sectionId: string,
+  beforeSectionId: string | null,
+  afterSectionId: string | null,
+  workspaceId: string,
+) => {
+  if (beforeSectionId === sectionId || afterSectionId === sectionId) {
+    throw new AppError("A section cannot be moved relative to itself", 400);
+  }
+
+  const result = await moveSection(
+    sectionId,
+    beforeSectionId,
+    afterSectionId,
+    workspaceId,
+  );
+
+  if (!result) {
+    throw new AppError("Section not found", 404);
+  }
+
+  if ("status" in result) {
+    throw new AppError(result.message, result.status);
+  }
+
+  return result;
 };
 
 export const deleteSectionService = async (
