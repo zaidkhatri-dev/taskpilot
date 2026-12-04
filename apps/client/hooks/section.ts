@@ -34,16 +34,16 @@ export const useMoveSection = () => {
 
       return result;
     },
-    onSuccess: (result, { workspaceId }) => {
+    onSuccess: (_result, { workspaceId }) => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.boards.all(workspaceId),
       });
-      toast.add({
-        description: result.message || "Section moved successfully",
-        type: "success",
-      });
     },
-    onError: (error) => {
+    onError: (error, { workspaceId }) => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.boards.all(workspaceId),
+      });
+
       toast.add({
         description: error.message || "Failed to move section",
         type: "error",

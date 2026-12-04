@@ -1,38 +1,66 @@
 "use client";
 
 import type { Board } from "@repo/contracts/response/board";
-import { Trash } from "lucide-react";
-import { IssueCard } from "../issue/IssueCard";
+import { useSortable } from "@dnd-kit/react/sortable";
+import { GripHorizontal, Trash } from "lucide-react";
+import { IssueCard } from "@/components/issue/IssueCard";
 import { Button } from "@/components/ui/button";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { useDeleteSection } from "@/hooks/section";
 import { useWorkspacePermission } from "@/hooks/workspace";
 import { formatName } from "@/lib/utils/formatting";
+import { cn } from "cn";
 import { UpdateSectionForm } from "@/components/section/forms/UpdateSectionForm";
 
 type Section = Board["sections"][number];
 
 export interface SectionCardProps {
   section: Section;
+  index: number;
   workspaceId: string;
-  boardId: string;
 }
 
 export const SectionCard = ({
   section,
+  index,
   workspaceId,
-  boardId,
 }: SectionCardProps) => {
+  const canUpdateSection = useWorkspacePermission(
+    workspaceId,
+    "section:update",
+  );
   const canDeleteSection = useWorkspacePermission(
     workspaceId,
     "section:delete",
   );
   const { mutate: deleteSectionMutation, isPending: isDeleting } =
     useDeleteSection();
+  const { ref, handleRef, isDragging } = useSortable({
+    id: section.id,
+    index,
+    disabled: !canUpdateSection,
+  });
   const formattedTitle = formatName(section.title);
 
   return (
-    <div className="flex w-72 shrink-0 flex-col gap-3 rounded-2xl border bg-muted/40 p-3">
+    <div
+      ref={ref}
+      className={cn(
+        "flex w-72 shrink-0 flex-col gap-3 rounded-2xl border bg-muted/40 p-3 transition-shadow",
+        isDragging && "opacity-60 shadow-lg ring-2 ring-primary/30",
+      )}
+    >
+      {canUpdateSection && (
+        <button
+          ref={handleRef}
+          type="button"
+          aria-label="Drag section"
+          className="flex w-full cursor-grab items-center justify-center rounded-md py-0.5 text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground active:cursor-grabbing"
+        >
+          <GripHorizontal className="size-4" />
+        </button>
+      )}
+
       {/* Section header */}
       <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">

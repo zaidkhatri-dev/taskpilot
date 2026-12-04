@@ -31,7 +31,7 @@ export const moveSection = async (
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/sections/${sectionId}/move`,
       {
-        method: "PUT",
+        method: "POST",
         credentials: "include",
         cache: "no-store",
         headers: {
