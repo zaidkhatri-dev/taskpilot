@@ -11,12 +11,14 @@ import {
   removeUserFromWorkspaceService,
   changeUserRoleService,
   transferOwnershipService,
+  getWorkspaceAllUsersService,
 } from "./services.js";
 import type {
   GetMyWorkspacesResponse,
   CreateWorkspaceResponse,
   UpdateWorkspaceResponse,
   GetWorkspaceUsersResponse,
+  GetWorkspaceAllUsersResponse,
 } from "@repo/contracts/response/workspace";
 import { GetTypeFromSchema } from "@/types/validation.js";
 import {
@@ -29,6 +31,7 @@ import {
   removeUserFromWorkspaceSchema,
   changeUserRoleSchema,
   transferOwnershipSchema,
+  getWorkspaceAllUsersSchema,
 } from "@repo/validation/workspace";
 import { EmptyResponse } from "@repo/contracts/response/common";
 import { getRoleChangeType } from "@/utils/workspace.js";
@@ -189,6 +192,33 @@ export const getWorkspaceUsersController = async (
     const response: GetWorkspaceUsersResponse = {
       success: true,
       message: "Workspace users fetched successfully",
+      data,
+    };
+
+    res.status(200).json(response);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getWorkspaceAllUsersController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { workspaceId } = req.params as GetTypeFromSchema<
+      typeof workspaceParamsSchema
+    >;
+    const { name } = req.query as unknown as GetTypeFromSchema<
+      typeof getWorkspaceAllUsersSchema
+    >;
+
+    const data = await getWorkspaceAllUsersService(workspaceId, name);
+
+    const response: GetWorkspaceAllUsersResponse = {
+      success: true,
+      message: "All workspace users fetched successfully",
       data,
     };
 

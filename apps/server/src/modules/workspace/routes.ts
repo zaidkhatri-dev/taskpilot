@@ -11,6 +11,7 @@ import {
   removeUserFromWorkspaceController,
   changeUserRoleController,
   transferOwnershipController,
+  getWorkspaceAllUsersController,
 } from "./controller.js";
 import { inputValidator } from "@/middlewares/input-validator.js";
 import {
@@ -23,6 +24,7 @@ import {
   removeUserFromWorkspaceSchema,
   changeUserRoleSchema,
   transferOwnershipSchema,
+  getWorkspaceAllUsersSchema,
 } from "@repo/validation/workspace";
 import { requireWorkspacePermission } from "@/middlewares/auth.js";
 
@@ -56,6 +58,16 @@ router.get(
   }),
   requireWorkspacePermission("user:view"),
   getWorkspaceUsersController,
+);
+
+router.get(
+  "/:workspaceId/all-users",
+  inputValidator({
+    params: workspaceParamsSchema,
+    query: getWorkspaceAllUsersSchema.omit({ workspaceId: true }),
+  }),
+  requireWorkspacePermission("issue:create"),
+  getWorkspaceAllUsersController,
 );
 
 router.post(

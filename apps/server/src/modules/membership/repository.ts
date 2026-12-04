@@ -172,6 +172,47 @@ export const getWorkspaceUsers = async ({
   };
 };
 
+export const getWorkspaceAllUsers = async (
+  workspaceId: string,
+  name?: string,
+) => {
+  const conditions = [
+    eq(workspaceMemberships.workspaceId, workspaceId),
+    eq(workspaceMemberships.accepted, true),
+  ];
+
+  if (name) {
+    const tokens = name.trim().split(/\s+/).filter(Boolean);
+    const tokenConditions = tokens.map((token) => {
+      const pattern = `%${token}%`;
+      return or(
+        ilike(users.firstName, pattern),
+        ilike(users.lastName, pattern),
+      );
+    });
+
+    if (tokenConditions.length > 0) {
+      conditions.push(and(...tokenConditions)!);
+    }
+  }
+
+  const whereClause = and(...conditions);
+
+  const result = await dbClient
+    .select({
+      userId: users.id,
+      firstName: users.firstName,
+      lastName: users.lastName,
+      avatarId: users.avatarId,
+    })
+    .from(workspaceMemberships)
+    .innerJoin(users, eq(workspaceMemberships.userId, users.id))
+    .where(whereClause)
+    .orderBy(desc(workspaceMemberships.updatedAt));
+
+  return result;
+};
+
 export const getWorkspaceInvitations = async (userId: string) => {
   const invitations = await dbClient
     .select({

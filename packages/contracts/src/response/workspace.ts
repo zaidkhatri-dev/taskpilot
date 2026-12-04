@@ -27,8 +27,16 @@ export interface WorkspaceUsersResponse {
   totalPages: number;
 }
 
+export interface WorkspaceAllUsers {
+  userId: string;
+  firstName: string | null;
+  lastName: string | null;
+  avatarId: string | null;
+}
+
 export type GetMyWorkspacesResponse = ApiResponse<WorkspaceItemWithRole[]>;
 
 export type CreateWorkspaceResponse = ApiResponse<WorkspaceItem>;
 export type UpdateWorkspaceResponse = ApiResponse<WorkspaceItem>;
 export type GetWorkspaceUsersResponse = ApiResponse<WorkspaceUsersResponse>;
+export type GetWorkspaceAllUsersResponse = ApiResponse<WorkspaceAllUsers[]>;

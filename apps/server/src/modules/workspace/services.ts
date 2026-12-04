@@ -17,6 +17,7 @@ import {
   getUserWorkspaceMembershipFromIds,
   changeUserRole,
   transferOwnership,
+  getWorkspaceAllUsers,
 } from "@/modules/membership/repository.js";
 import {
   getRoleChangeType,
@@ -111,6 +112,15 @@ export const getWorkspaceUsersService = async (
     allowedRoles,
     ...options,
   });
+
+  return users;
+};
+
+export const getWorkspaceAllUsersService = async (
+  workspaceId: string,
+  name?: string,
+) => {
+  const users = await getWorkspaceAllUsers(workspaceId, name);
 
   return users;
 };
