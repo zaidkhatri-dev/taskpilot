@@ -1,5 +1,5 @@
 import { GetTypeFromSchema } from "@/types/validation.js";
-import { Request, Response } from "express";
+import { Request, Response, NextFunction } from "express";
 import {
   createSectionSchema,
   moveSectionSchema,
@@ -22,7 +22,7 @@ import {
 export const createSectionController = async (
   req: Request,
   res: Response,
-  next: Function,
+  next: NextFunction,
 ) => {
   try {
     const { workspaceId } = req.params as GetTypeFromSchema<
@@ -48,7 +48,7 @@ export const createSectionController = async (
 export const updateSectionController = async (
   req: Request,
   res: Response,
-  next: Function,
+  next: NextFunction,
 ) => {
   try {
     const { workspaceId, sectionId } = req.params as GetTypeFromSchema<
@@ -72,7 +72,7 @@ export const updateSectionController = async (
 export const moveSectionController = async (
   req: Request,
   res: Response,
-  next: Function,
+  next: NextFunction,
 ) => {
   try {
     const { workspaceId, sectionId } = req.params as GetTypeFromSchema<
@@ -103,7 +103,7 @@ export const moveSectionController = async (
 export const deleteSectionController = async (
   req: Request,
   res: Response,
-  next: Function,
+  next: NextFunction,
 ) => {
   try {
     const { workspaceId, sectionId } = req.params as GetTypeFromSchema<

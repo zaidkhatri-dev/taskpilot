@@ -30,6 +30,10 @@ export const getWorkspaceUsersSchema = workspaceParamsSchema.extend({
   name: nameSchema100.optional(),
 });
 
+export const getWorkspaceAllUsersSchema = workspaceParamsSchema.extend({
+  name: nameSchema100.optional(),
+});
+
 export const workspaceInvitationSchema = workspaceParamsSchema.extend({
   accepted: z.boolean(),
 });

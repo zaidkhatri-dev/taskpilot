@@ -56,7 +56,11 @@ const FOREIGN_KEY_CONSTRAINT_MESSAGES: Readonly<Record<string, string>> = {
 
   // issues → users (onDelete: set null — assignee missing on insert)
   issues_assigned_to_id_users_id_fkey:
-    "The specified user to assign does not exist.",
+    "The specified user to whom the issue is assigned does not exist.",
+
+  // issues → users (onDelete: set null — creator missing on insert)
+  issues_created_by_id_users_id_fkey:
+    "The specified user who created the issue does not exist.",
 
   // comments → users (onDelete: cascade — parent missing on insert)
   comments_commented_by_id_users_id_fkey:

@@ -60,7 +60,10 @@ export const leaveWorkspaceService = async (
   userId: string,
   workspaceId: string,
 ) => {
-  await removeUserFromWorkspace(workspaceId, userId);
+  const result = await removeUserFromWorkspace(workspaceId, userId);
+  if (!result) {
+    throw new AppError("User not found in workspace", 404);
+  }
 };
 
 export const removeUserFromWorkspaceService = async (
@@ -83,7 +86,10 @@ export const removeUserFromWorkspaceService = async (
     );
   }
 
-  await removeUserFromWorkspace(workspaceId, targetUserId);
+  const result = await removeUserFromWorkspace(workspaceId, targetUserId);
+  if (!result) {
+    throw new AppError("User not found in workspace", 404);
+  }
 };
 
 export interface GetWorkspaceUsersServiceOptions {

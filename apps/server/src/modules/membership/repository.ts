@@ -4,7 +4,10 @@ import { serverConfig } from "@repo/config/server";
 import { and, desc, eq, inArray, ilike, or, count } from "drizzle-orm";
 import { users } from "@repo/db/users";
 import { workspaces } from "@repo/db/workspaces";
+import { issues } from "@repo/db/issues";
+import { sections } from "@repo/db/sections";
 import type { GetWorkspaceUsersOptions } from "@/types/workspace.js";
+import { boards } from "@repo/db/boards";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,
@@ -41,15 +44,47 @@ export const removeUserFromWorkspace = async (
   workspaceId: string,
   userId: string,
 ) => {
-  await dbClient
-    .delete(workspaceMemberships)
-    .where(
-      and(
-        eq(workspaceMemberships.userId, userId),
-        eq(workspaceMemberships.workspaceId, workspaceId),
-        eq(workspaceMemberships.accepted, true),
-      ),
-    );
+  const result = await dbClient.transaction(async (tx) => {
+    const [result] = await tx
+      .delete(workspaceMemberships)
+      .where(
+        and(
+          eq(workspaceMemberships.userId, userId),
+          eq(workspaceMemberships.workspaceId, workspaceId),
+          eq(workspaceMemberships.accepted, true),
+        ),
+      )
+      .returning({
+        id: workspaceMemberships.id,
+      });
+
+    if (!result) {
+      return false;
+    }
+
+    await tx
+      .update(issues)
+      .set({
+        assignedToId: null,
+      })
+      .where(
+        and(
+          eq(issues.assignedToId, userId),
+          inArray(
+            issues.sectionId,
+            tx
+              .select({ id: sections.id })
+              .from(sections)
+              .innerJoin(boards, eq(sections.boardId, boards.id))
+              .where(eq(boards.workspaceId, workspaceId)),
+          ),
+        ),
+      );
+
+    return true;
+  });
+
+  return result;
 };
 
 export const getWorkspaceUsers = async ({
@@ -168,12 +203,13 @@ export const processWorkspaceInvitation = async (
           eq(workspaceMemberships.id, workspaceId),
           eq(workspaceMemberships.userId, userId),
         ),
-      ).returning({
+      )
+      .returning({
         id: workspaceMemberships.id,
       });
     return result;
   }
-  
+
   const [result] = await dbClient
     .update(workspaceMemberships)
     .set({
@@ -231,7 +267,7 @@ export const changeUserRole = async (
         eq(workspaceMemberships.workspaceId, workspaceId),
         eq(workspaceMemberships.userId, userId),
       ),
-    )
+    );
 };
 
 export const transferOwnership = async (
@@ -269,5 +305,3 @@ export const transferOwnership = async (
       );
   });
 };
-
-

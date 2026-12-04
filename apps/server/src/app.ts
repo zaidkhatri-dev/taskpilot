@@ -11,6 +11,7 @@ import userRoutes from "@modules/user/routes.js";
 import boardRoutes from "@modules/board/routes.js";
 import workspaceRoutes from "@modules/workspace/routes.js";
 import sectionRoutes from "@modules/section/routes.js";
+import issueRoutes from "@modules/issue/routes.js";
 import { requireAuth, requireOnboarding } from "@middlewares/auth.js";
 import { getLogoPath } from "@/utils/logo.js";
 
@@ -61,6 +62,8 @@ const WORKSPACE_PREFIX = `${API_PREFIX}/workspaces/:workspaceId`;
 app.use(`${WORKSPACE_PREFIX}/boards`, boardRoutes);
 
 app.use(`${WORKSPACE_PREFIX}/sections`, sectionRoutes);
+
+app.use(`${WORKSPACE_PREFIX}/issues`, issueRoutes);
 
 app.use(globalErrorHandler);
 

@@ -40,6 +40,8 @@ export interface UpdateSectionFormProps {
   section: { id: string; title: string };
   trigger?: React.ReactElement;
   triggerIsNativeButton?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 export const UpdateSectionForm = ({
@@ -47,16 +49,28 @@ export const UpdateSectionForm = ({
   section,
   trigger,
   triggerIsNativeButton = true,
+  open,
+  onOpenChange,
 }: UpdateSectionFormProps) => {
   const canUpdate = useWorkspacePermission(workspaceId, "section:update");
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
 
-  const handleSuccess = useCallback(() => setOpen(false), []);
+  const isControlled = open !== undefined;
+  const isOpen = isControlled ? open : internalOpen;
+  const setIsOpen = useCallback(
+    (nextOpen: boolean) => {
+      if (!isControlled) setInternalOpen(nextOpen);
+      onOpenChange?.(nextOpen);
+    },
+    [isControlled, onOpenChange],
+  );
+
+  const handleSuccess = useCallback(() => setIsOpen(false), [setIsOpen]);
 
   if (!canUpdate) return null;
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger
         nativeButton={triggerIsNativeButton}
         render={
