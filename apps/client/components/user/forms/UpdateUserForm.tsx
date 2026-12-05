@@ -91,12 +91,14 @@ export const UpdateUserForm = () => {
 
   const currentValues = {
     avatarId: selectedAvatar,
-    firstName,
-    lastName,
-    username,
+    firstName: firstName.trim(),
+    lastName: lastName.trim(),
+    username: username.trim(),
   };
 
   const isClean = isUnchanged(currentValues, initialValues);
+  const hasEmptyRequired =
+    !firstName.trim() || !lastName.trim() || !username.trim();
 
   return (
     <form
@@ -122,7 +124,9 @@ export const UpdateUserForm = () => {
         <Field data-invalid={!!avatarIdError}>
           <Input
             type="hidden"
-            name="avatarId"
+            name={
+              selectedAvatar !== initialValues.avatarId ? "avatarId" : undefined
+            }
             value={selectedAvatar}
             required
             aria-invalid={!!avatarIdError}
@@ -163,7 +167,11 @@ export const UpdateUserForm = () => {
               <div className="w-full sm:max-w-sm space-y-1">
                 <Input
                   id="firstName"
-                  name="firstName"
+                  name={
+                    firstName.trim() !== initialValues.firstName
+                      ? "firstName"
+                      : undefined
+                  }
                   type="text"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
@@ -212,7 +220,11 @@ export const UpdateUserForm = () => {
               <div className="w-full sm:max-w-sm space-y-1">
                 <Input
                   id="lastName"
-                  name="lastName"
+                  name={
+                    lastName.trim() !== initialValues.lastName
+                      ? "lastName"
+                      : undefined
+                  }
                   type="text"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
@@ -259,7 +271,11 @@ export const UpdateUserForm = () => {
               <div className="w-full sm:max-w-sm space-y-1">
                 <Input
                   id="username"
-                  name="username"
+                  name={
+                    username.trim() !== initialValues.username
+                      ? "username"
+                      : undefined
+                  }
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
@@ -300,7 +316,10 @@ export const UpdateUserForm = () => {
       </Card>
 
       <div className="flex w-full justify-center sm:justify-end">
-        <Button type="submit" disabled={isPending || isClean}>
+        <Button
+          type="submit"
+          disabled={isPending || isClean || hasEmptyRequired}
+        >
           {isPending && <Spinner data-icon="inline-start" />}
           Save Changes
         </Button>
