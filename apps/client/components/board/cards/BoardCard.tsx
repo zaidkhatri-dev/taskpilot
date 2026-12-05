@@ -3,20 +3,15 @@
 import type { BoardItem } from "@repo/contracts/response/board";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { Trash } from "lucide-react";
 import {
   Card,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
-import { useDeleteBoard } from "@/hooks/board";
-import { useWorkspacePermission } from "@/hooks/workspace";
 import { formatName } from "@/lib/utils/formatting";
 import { getBoardCoverImage } from "@/lib/utils/image";
-import { UpdateBoardForm } from "../forms/UpdateBoardForm";
+import { BoardActionMenu } from "../BoardActionMenu";
 
 export interface BoardCardProps {
   board: BoardItem;
@@ -36,15 +31,6 @@ export const BoardCard = ({
   const name = formatName(board.name);
   const description = board.description ?? null;
   const coverImage = getBoardCoverImage(boardId);
-
-  const canUpdateBoard = useWorkspacePermission(workspaceId, "board:update");
-  const canDeleteBoard = useWorkspacePermission(workspaceId, "board:delete");
-
-  const { mutate: deleteBoardMutation, isPending: isDeleting } =
-    useDeleteBoard();
-
-  const showActions =
-    workspaceId && boardId && (canUpdateBoard || canDeleteBoard);
 
   return (
     <Card
@@ -67,9 +53,9 @@ export const BoardCard = ({
           {description ?? "\u00A0"}
         </CardDescription>
       </CardHeader>
-      {showActions && (
+      {workspaceId && boardId && (
         <div
-          className="-mt-3 -mb-2 flex justify-end gap-1 px-6"
+          className="-mt-3 -mb-2 flex justify-end px-6"
           onClick={(e) => {
             // Stop the click from reaching the parent <Link>'s onClick.
             e.stopPropagation();
@@ -82,47 +68,7 @@ export const BoardCard = ({
             }
           }}
         >
-          {canUpdateBoard && (
-            <UpdateBoardForm workspaceId={workspaceId} board={board} />
-          )}
-          {canDeleteBoard && (
-            <ConfirmationDialog
-              title="Delete board"
-              confirmLabel="Delete Board"
-              confirmingLabel="Deleting..."
-              confirmVariant="destructive"
-              isPending={isDeleting}
-              onConfirm={(close) =>
-                deleteBoardMutation(
-                  { workspaceId, boardId },
-                  {
-                    onSuccess: () => {
-                      close();
-                    },
-                  },
-                )
-              }
-              trigger={
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                  aria-label="Delete board"
-                  disabled={isDeleting}
-                >
-                  <Trash className="size-4" />
-                </Button>
-              }
-            >
-              Are you sure you want to delete{" "}
-              {name && (
-                <span className="font-semibold text-foreground">{name}</span>
-              )}
-              ? This action cannot be undone and will permanently remove all
-              associated tasks and data.
-            </ConfirmationDialog>
-          )}
+          <BoardActionMenu workspaceId={workspaceId} board={board} />
         </div>
       )}
     </Card>

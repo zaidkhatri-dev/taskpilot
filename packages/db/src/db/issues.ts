@@ -30,6 +30,7 @@ export const issues = pgTable(
         onDelete: "set null",
       }),
     position: fractionalKey("position").notNull(),
+    deadline: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },

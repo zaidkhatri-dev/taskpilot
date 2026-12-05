@@ -40,6 +40,8 @@ export interface UpdateBoardFormProps {
   board: BoardItem;
   trigger?: React.ReactElement;
   triggerIsNativeButton?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 export const UpdateBoardForm = ({
@@ -47,10 +49,22 @@ export const UpdateBoardForm = ({
   board,
   trigger,
   triggerIsNativeButton = true,
+  open: controlledOpen,
+  onOpenChange,
 }: UpdateBoardFormProps) => {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isControlled = controlledOpen !== undefined;
+  const open = isControlled ? controlledOpen : internalOpen;
 
-  const handleSuccess = useCallback(() => setOpen(false), []);
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (!isControlled) setInternalOpen(next);
+      onOpenChange?.(next);
+    },
+    [isControlled, onOpenChange],
+  );
+
+  const handleSuccess = useCallback(() => setOpen(false), [setOpen]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
