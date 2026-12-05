@@ -2,10 +2,12 @@
 
 import type { Board } from "@repo/contracts/response/board";
 import { useSortable } from "@dnd-kit/react/sortable";
-import { GripVertical } from "lucide-react";
+import { GripVertical, Plus } from "lucide-react";
 import { IssueCard } from "@/components/issue/IssueCard";
+import { CreateIssueForm } from "@/components/issue/forms/CreateIssueForm";
 import { SectionActionMenu } from "@/components/section/SectionActionMenu";
 import { SectionBadge } from "@/components/section/SectionBadge";
+import { Card } from "@/components/ui/card";
 import { useWorkspacePermission } from "@/hooks/workspace";
 import { cn } from "cn";
 
@@ -15,12 +17,14 @@ export interface SectionCardProps {
   section: Section;
   index: number;
   workspaceId: string;
+  boardId: string;
 }
 
 export const SectionCard = ({
   section,
   index,
   workspaceId,
+  boardId,
 }: SectionCardProps) => {
   const canUpdateSection = useWorkspacePermission(
     workspaceId,
@@ -65,17 +69,28 @@ export const SectionCard = ({
       </div>
 
       {/* Issue cards */}
-      <div className="flex flex-col gap-2">
-        {section.issues.length > 0 ? (
-          section.issues.map((issue) => (
+      {section.issues.length > 0 && (
+        <div className="flex flex-col gap-2">
+          {section.issues.map((issue) => (
             <IssueCard key={issue.id} issue={issue} />
-          ))
-        ) : (
-          <div className="rounded-xl border border-dashed p-4 text-center text-xs text-muted-foreground">
-            No issues
-          </div>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
+
+      <CreateIssueForm
+        workspaceId={workspaceId}
+        boardId={boardId}
+        sectionId={section.id}
+        triggerIsNativeButton={false}
+        trigger={
+          <Card className="flex cursor-default flex-row items-center justify-center gap-2 rounded-xl border-2 border-dashed border-muted-foreground/25 bg-transparent px-3 py-2.5 shadow-none ring-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-muted-foreground/50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Plus className="size-4 text-muted-foreground" />
+            <span className="font-heading text-sm font-medium text-foreground">
+              Add Issue
+            </span>
+          </Card>
+        }
+      />
     </div>
   );
 };

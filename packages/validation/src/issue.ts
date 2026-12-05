@@ -1,12 +1,19 @@
 import { z } from "zod";
-import { descriptionSchema, idSchema, nameSchema200 } from "./shared.js";
+import {
+  dateSchema,
+  descriptionSchema,
+  idSchema,
+  nameSchema200,
+  nullableIdSchema,
+} from "./shared.js";
 
 export const createIssueSchema = z.object({
   workspaceId: idSchema.shape.id,
   sectionId: idSchema.shape.id,
   title: nameSchema200,
   description: descriptionSchema,
-  assignedToId: idSchema.shape.id.optional(),
+  deadline: dateSchema,
+  assignedToId: nullableIdSchema,
 });
 
 export const issueParamsSchema = z.object({

@@ -49,5 +49,12 @@ export const descriptionSchema = z
   .transform((v) => (v === "" ? null : v))
   .nullable();
 
-export const emptyToUndefined = (value: unknown) =>
-  typeof value === "string" && value.trim() === "" ? undefined : value;
+export const dateSchema = z
+  .date("Invalid date format")
+  .transform((v) => (v === null ? null : v))
+  .nullable();
+
+export const nullableIdSchema = z
+  .string("Invalid ID format")
+  .transform((v) => (v === "" ? null : v))
+  .nullable();

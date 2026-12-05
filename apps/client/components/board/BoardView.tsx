@@ -6,7 +6,7 @@ import { SectionList } from "@/components/section/SectionList";
 import { CreateSectionForm } from "@/components/section/forms/CreateSectionForm";
 import { BoardViewSkeleton } from "@/components/board/skeletons/BoardViewSkeleton";
 import { formatName } from "@/lib/utils/formatting";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
 export interface BoardViewProps {
   workspaceId: string;
@@ -66,6 +66,7 @@ export const BoardView = ({ workspaceId, boardId }: BoardViewProps) => {
             </div>
           </div>
         )}
+        <ScrollBar orientation="horizontal" />
       </ScrollArea>
     </div>
   );

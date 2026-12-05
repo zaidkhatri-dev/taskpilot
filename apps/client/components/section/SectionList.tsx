@@ -105,6 +105,7 @@ export const SectionList = ({
             section={section}
             index={index}
             workspaceId={workspaceId}
+            boardId={boardId}
           />
         ))}
 

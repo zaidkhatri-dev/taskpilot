@@ -118,9 +118,10 @@ export const getWorkspaceUsersService = async (
 
 export const getWorkspaceAllUsersService = async (
   workspaceId: string,
+  userId: string,
   name?: string,
 ) => {
-  const users = await getWorkspaceAllUsers(workspaceId, name);
+  const users = await getWorkspaceAllUsers(workspaceId, userId, name);
 
   return users;
 };

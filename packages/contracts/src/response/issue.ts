@@ -4,7 +4,9 @@ interface IssueItem {
   id: string;
   title: string;
   description: string | null;
+  position: string;
   assignedToId: string | null;
+  deadline: Date | null;
 }
 
 export type GetIssuesResponse = ApiResponse<IssueItem[]>;

@@ -6,6 +6,7 @@ import {
   getMyWorkspaces,
   leaveWorkspace,
   getWorkspaceUsers,
+  getWorkspaceAllUsers,
   processWorkspaceInvitation,
   deleteWorkspace,
   removeWorkspaceUser,
@@ -57,6 +58,28 @@ export const useWorkspaceUsers = (
     },
 
     enabled: Boolean(workspaceId),
+  });
+};
+
+export const useWorkspaceAllUsers = (
+  workspaceId: string,
+  name?: string,
+  enabled: boolean = true,
+) => {
+  return useQuery({
+    queryKey: queryKeys.workspaces.allUsers(workspaceId, name),
+
+    queryFn: async () => {
+      const result = await getWorkspaceAllUsers(workspaceId, name);
+
+      if (!result.success) {
+        throw new Error(result.message);
+      }
+
+      return result.data;
+    },
+
+    enabled: Boolean(workspaceId) && enabled,
   });
 };
 

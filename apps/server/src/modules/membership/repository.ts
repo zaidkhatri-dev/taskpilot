@@ -1,7 +1,7 @@
 import { initDb } from "@repo/db/client";
 import { workspaceMemberships } from "@repo/db/memberships";
 import { serverConfig } from "@repo/config/server";
-import { and, desc, eq, inArray, ilike, or, count } from "drizzle-orm";
+import { and, desc, eq, inArray, ilike, or, count, sql } from "drizzle-orm";
 import { users } from "@repo/db/users";
 import { workspaces } from "@repo/db/workspaces";
 import { issues } from "@repo/db/issues";
@@ -59,7 +59,7 @@ export const removeUserFromWorkspace = async (
       });
 
     if (!result) {
-      return false;
+      return null;
     }
 
     await tx
@@ -81,7 +81,7 @@ export const removeUserFromWorkspace = async (
         ),
       );
 
-    return true;
+    return result.id;
   });
 
   return result;
@@ -174,6 +174,7 @@ export const getWorkspaceUsers = async ({
 
 export const getWorkspaceAllUsers = async (
   workspaceId: string,
+  userId: string,
   name?: string,
 ) => {
   const conditions = [
@@ -208,7 +209,10 @@ export const getWorkspaceAllUsers = async (
     .from(workspaceMemberships)
     .innerJoin(users, eq(workspaceMemberships.userId, users.id))
     .where(whereClause)
-    .orderBy(desc(workspaceMemberships.updatedAt));
+    .orderBy(
+      sql`(${users.id} = ${userId}) DESC`,
+      desc(workspaceMemberships.updatedAt),
+    );
 
   return result;
 };

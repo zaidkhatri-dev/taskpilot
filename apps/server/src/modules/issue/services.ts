@@ -1,11 +1,24 @@
-export const createIssueService = async ({
-  workspaceId,
-  sectionId,
-  title,
-  description,
-  assignedToId,
-  createdBy,
-  role,
-}) => {
-  // TODO: Implement create issue service
+import { getUserWorkspaceMembershipFromIds } from "@/modules/membership/repository.js";
+import type { CreateIssueParams } from "@/types/issue.js";
+import { createIssue } from "./repository.js";
+import { AppError } from "@/errors/app-error.js";
+
+export const createIssueService = async (params: CreateIssueParams) => {
+  const { assignedToId, workspaceId } = params;
+  if (assignedToId) {
+    const membership = await getUserWorkspaceMembershipFromIds(
+      workspaceId,
+      assignedToId,
+    );
+
+    if (!membership) {
+      throw new Error("User is not a member of this workspace");
+    }
+  }
+
+  const result = await createIssue(params);
+  if (!result) {
+    throw new AppError("Section not found", 404);
+  }
+  return result;
 };

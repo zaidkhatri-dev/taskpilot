@@ -3,6 +3,7 @@
 import { clientConfig } from "@repo/config/client";
 import type {
   GetMyWorkspacesResponse,
+  GetWorkspaceAllUsersResponse,
   GetWorkspaceUsersResponse,
 } from "@repo/contracts/response/workspace";
 import type { EmptyResponse } from "@repo/contracts/response/common";
@@ -71,6 +72,30 @@ export const getWorkspaceUsers = async (
     });
 
     const result: GetWorkspaceUsersResponse = await response.json();
+    return result;
+  } catch (error) {
+    throw new Error("Network error, please try again later.");
+  }
+};
+
+export const getWorkspaceAllUsers = async (
+  workspaceId: string,
+  name?: string,
+) => {
+  try {
+    const searchParams = new URLSearchParams();
+    if (name) searchParams.set("name", name);
+
+    const query = searchParams.toString();
+    const url = `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/all-users${query ? `?${query}` : ""}`;
+
+    const response = await fetch(url, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    });
+
+    const result: GetWorkspaceAllUsersResponse = await response.json();
     return result;
   } catch (error) {
     throw new Error("Network error, please try again later.");

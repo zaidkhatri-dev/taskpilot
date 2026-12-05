@@ -13,6 +13,8 @@ export const queryKeys = {
     scope: (workspaceId: string) => ["workspaces", workspaceId] as const,
     usersBase: (workspaceId: string) =>
       ["workspaces", workspaceId, "users"] as const,
+    allUsers: (workspaceId: string, name?: string) =>
+      ["workspaces", workspaceId, "all-users", name ?? ""] as const,
     users: (workspaceId: string, params?: WorkspaceUsersParams) =>
       [
         "workspaces",
