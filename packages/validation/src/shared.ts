@@ -50,8 +50,22 @@ export const descriptionSchema = z
   .nullable();
 
 export const dateSchema = z
-  .date("Invalid date format")
-  .transform((v) => (v === null ? null : v))
+  .string("Invalid date format")
+  .trim()
+  .transform((v) => (v === "" ? null : v))
+  .pipe(
+    z
+      .union([
+        z.iso.date("Invalid date format"),
+        z.iso.datetime({ offset: true, error: "Invalid date format" }),
+      ])
+      .transform((v) =>
+        /^\d{4}-\d{2}-\d{2}$/.test(v)
+          ? new Date(`${v}T00:00:00.000Z`)
+          : new Date(v),
+      )
+      .nullable(),
+  )
   .nullable();
 
 export const nullableIdSchema = z

@@ -6,7 +6,7 @@ interface IssueItem {
   description: string | null;
   position: string;
   assignedToId: string | null;
-  deadline: Date | null;
+  deadline: string | null;
 }
 
 export type GetIssuesResponse = ApiResponse<IssueItem[]>;

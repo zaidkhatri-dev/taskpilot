@@ -18,6 +18,12 @@ export interface Board {
       id: string;
       title: string;
       description: string | null;
+      deadline: string | null;
+      assignedTo: {
+        id: string;
+        firstName: string | null;
+        lastName: string | null;
+      } | null;
     }[];
   }[];
 }

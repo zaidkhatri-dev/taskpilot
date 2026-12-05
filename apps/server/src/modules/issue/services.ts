@@ -20,5 +20,8 @@ export const createIssueService = async (params: CreateIssueParams) => {
   if (!result) {
     throw new AppError("Section not found", 404);
   }
-  return result;
+  return {
+    ...result,
+    deadline: result.deadline?.toISOString() ?? null,
+  };
 };

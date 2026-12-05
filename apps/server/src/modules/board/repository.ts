@@ -4,6 +4,7 @@ import { boards } from "@repo/db/boards";
 import { and, eq, asc } from "drizzle-orm";
 import { sections } from "@repo/db/sections";
 import { issues } from "@repo/db/issues";
+import { users } from "@repo/db/users";
 import type { Board } from "@repo/contracts/response/board";
 
 const dbClient = initDb({
@@ -91,10 +92,17 @@ export const getBoardWithSectionsAndIssues = async (
           id: issues.id,
           title: issues.title,
           description: issues.description,
+          deadline: issues.deadline,
           sectionId: issues.sectionId,
+          assignedTo: {
+            id: users.id,
+            firstName: users.firstName,
+            lastName: users.lastName,
+          },
         })
         .from(issues)
         .innerJoin(sections, eq(issues.sectionId, sections.id))
+        .leftJoin(users, eq(issues.assignedToId, users.id))
         .where(eq(sections.boardId, boardId))
         .orderBy(asc(issues.position));
 

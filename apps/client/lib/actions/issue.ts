@@ -14,15 +14,11 @@ export const createIssue = async (
 ): Promise<FormActionState> => {
   const objFormData = cleanFormData(formData);
 
-  const rawDeadline = objFormData.deadline;
   const normalizedFormData = {
     ...objFormData,
     description: objFormData.description ?? null,
     assignedToId: objFormData.assignedToId ?? null,
-    deadline:
-      typeof rawDeadline === "string" && rawDeadline.trim() !== ""
-        ? new Date(rawDeadline)
-        : null,
+    deadline: objFormData.deadline ?? null,
   };
 
   const result = validateAction(normalizedFormData, createIssueSchema);

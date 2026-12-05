@@ -36,7 +36,7 @@ export const createIssueController = async (
     const response: CreateIssueResponse = {
       success: true,
       message: "Issue created successfully",
-      data: data,
+      data,
     };
 
     res.status(201).json(response);

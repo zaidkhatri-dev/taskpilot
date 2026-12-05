@@ -17,3 +17,16 @@ export const formatDate = (date?: Date | string): string => {
     day: "numeric",
   });
 };
+
+export const toLocalDate = (date: Date | string): Date => {
+  const d = typeof date === "string" ? new Date(date) : date;
+  return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+};
+
+export const formatShortDate = (date?: Date | string | null): string => {
+  if (!date) return "";
+  return toLocalDate(date).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+};

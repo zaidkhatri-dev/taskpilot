@@ -40,7 +40,7 @@ export const SectionCard = ({
     <div
       ref={ref}
       className={cn(
-        "flex w-72 shrink-0 flex-col gap-3 rounded-2xl border bg-muted/40 p-3 transition-shadow",
+        "flex min-h-[70vh] w-72 shrink-0 flex-col gap-3 rounded-2xl border bg-transparent p-3 transition-shadow",
         isDragging && "opacity-60 shadow-lg ring-2 ring-primary/30",
       )}
     >
@@ -83,7 +83,7 @@ export const SectionCard = ({
         sectionId={section.id}
         triggerIsNativeButton={false}
         trigger={
-          <Card className="flex cursor-default flex-row items-center justify-center gap-2 rounded-xl border-2 border-dashed border-muted-foreground/25 bg-transparent px-3 py-2.5 shadow-none ring-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-muted-foreground/50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <Card className="flex cursor-default flex-row items-center justify-center gap-2 rounded-xl border border-dashed border-muted-foreground/25 bg-secondary/50 px-2.5 py-1.5 shadow-none ring-0 transition-all duration-200 hover:-translate-y-0.5 hover:border-muted-foreground/50 hover:bg-secondary hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <Plus className="size-4 text-muted-foreground" />
             <span className="font-heading text-sm font-medium text-foreground">
               Add Issue

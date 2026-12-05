@@ -28,10 +28,21 @@ export const getBoardService = async (
     string,
     Board["sections"][number]["issues"]
   >();
-  for (const { sectionId, ...issue } of issues) {
+  for (const { sectionId, deadline, assignedTo, ...issue } of issues) {
+    const mappedIssue: Board["sections"][number]["issues"][number] = {
+      ...issue,
+      deadline: deadline ? deadline.toISOString() : null,
+      assignedTo: assignedTo?.id
+        ? {
+            id: assignedTo.id,
+            firstName: assignedTo.firstName,
+            lastName: assignedTo.lastName,
+          }
+        : null,
+    };
     const list = issuesBySection.get(sectionId);
-    if (list) list.push(issue);
-    else issuesBySection.set(sectionId, [issue]);
+    if (list) list.push(mappedIssue);
+    else issuesBySection.set(sectionId, [mappedIssue]);
   }
 
   return {

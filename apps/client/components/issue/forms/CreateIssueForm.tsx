@@ -26,6 +26,7 @@ import { createIssue } from "@/lib/actions/issue";
 import { getFieldError } from "@/lib/utils/form";
 import type { WorkspaceAllUsers } from "@repo/contracts/response/workspace";
 import { useQueryClient } from "@tanstack/react-query";
+import { format } from "date-fns";
 import { Plus } from "lucide-react";
 import {
   useActionState,
@@ -150,7 +151,7 @@ const CreateIssueFormBody = ({
       <input
         type="hidden"
         name="deadline"
-        value={deadline ? deadline.toISOString() : ""}
+        value={deadline ? format(deadline, "yyyy-MM-dd") : ""}
       />
       <input
         type="hidden"
