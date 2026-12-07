@@ -37,6 +37,7 @@ export const IssueCard = ({ issue, workspaceId }: IssueCardProps) => {
           <UserIdentityCellWithoutEmail
             firstName={issue.assignedTo.firstName}
             lastName={issue.assignedTo.lastName}
+            avatarId={issue.assignedTo.avatarId}
             size="sm"
             className="mt-auto justify-start text-muted-foreground"
           />
