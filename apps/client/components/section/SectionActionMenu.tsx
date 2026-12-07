@@ -21,6 +21,7 @@ type ActiveDialog = "edit" | "delete" | null;
 
 export interface SectionActionMenuProps {
   workspaceId: string;
+  boardId: string;
   section: { id: string; title: string };
 }
 
@@ -33,6 +34,7 @@ interface ActionConfig {
 
 export const SectionActionMenu = ({
   workspaceId,
+  boardId,
   section,
 }: SectionActionMenuProps) => {
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
@@ -106,6 +108,7 @@ export const SectionActionMenu = ({
       {canUpdateSection && (
         <UpdateSectionForm
           workspaceId={workspaceId}
+          boardId={boardId}
           section={section}
           trigger={<span className="hidden" />}
           triggerIsNativeButton={false}
@@ -126,7 +129,7 @@ export const SectionActionMenu = ({
           onOpenChange={(open) => !open && setActiveDialog(null)}
           onConfirm={(close) =>
             deleteSectionMutation(
-              { workspaceId, sectionId: section.id },
+              { workspaceId, boardId, sectionId: section.id },
               {
                 onSuccess: () => {
                   close();

@@ -61,6 +61,7 @@ export const useDeleteSection = () => {
       sectionId,
     }: {
       workspaceId: string;
+      boardId: string;
       sectionId: string;
     }) => {
       const result = await deleteSection(workspaceId, sectionId);
@@ -71,9 +72,9 @@ export const useDeleteSection = () => {
 
       return result;
     },
-    onSuccess: (result, { workspaceId }) => {
+    onSuccess: (result, { workspaceId, boardId }) => {
       queryClient.invalidateQueries({
-        queryKey: queryKeys.boards.all(workspaceId),
+        queryKey: queryKeys.boards.scope(workspaceId, boardId),
       });
       toast.add({
         description: result.message || "Section deleted successfully",

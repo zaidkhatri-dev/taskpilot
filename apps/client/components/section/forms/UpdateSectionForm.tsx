@@ -37,6 +37,7 @@ import { isUnchanged } from "@/lib/utils/miscellaneous";
 
 export interface UpdateSectionFormProps {
   workspaceId: string;
+  boardId: string;
   section: { id: string; title: string };
   trigger?: React.ReactElement;
   triggerIsNativeButton?: boolean;
@@ -46,6 +47,7 @@ export interface UpdateSectionFormProps {
 
 export const UpdateSectionForm = ({
   workspaceId,
+  boardId,
   section,
   trigger,
   triggerIsNativeButton = true,
@@ -89,6 +91,7 @@ export const UpdateSectionForm = ({
       <DialogContent className="sm:max-w-sm">
         <UpdateSectionFormBody
           workspaceId={workspaceId}
+          boardId={boardId}
           section={section}
           onSuccess={handleSuccess}
         />
@@ -99,10 +102,12 @@ export const UpdateSectionForm = ({
 
 function UpdateSectionFormBody({
   workspaceId,
+  boardId,
   section,
   onSuccess,
 }: {
   workspaceId: string;
+  boardId: string;
   section: { id: string; title: string };
   onSuccess: () => void;
 }) {
@@ -134,7 +139,7 @@ function UpdateSectionFormBody({
       });
 
       queryClient.invalidateQueries({
-        queryKey: queryKeys.boards.all(workspaceId),
+        queryKey: queryKeys.boards.scope(workspaceId, boardId),
       });
     } else {
       toast.add({
@@ -143,7 +148,7 @@ function UpdateSectionFormBody({
         priority: "high",
       });
     }
-  }, [state, onSuccess, queryClient, workspaceId]);
+  }, [state, onSuccess, queryClient, workspaceId, boardId]);
 
   const isClean = isUnchanged({ title: title.trim() }, { title: initialTitle });
 

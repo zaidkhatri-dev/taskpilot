@@ -64,6 +64,7 @@ export const SectionCard = ({
         </div>
         <SectionActionMenu
           workspaceId={workspaceId}
+          boardId={boardId}
           section={{ id: section.id, title: section.title }}
         />
       </div>
