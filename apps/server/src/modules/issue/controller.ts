@@ -1,8 +1,11 @@
 import { Request, Response, NextFunction } from "express";
 import { GetTypeFromSchema } from "@/types/validation.js";
 import { issueParamsSchema, createIssueSchema } from "@repo/validation/issue";
-import { createIssueService } from "./services.js";
-import type { CreateIssueResponse } from "@repo/contracts/response/issue";
+import { createIssueService, getIssueService } from "./services.js";
+import type {
+  CreateIssueResponse,
+  GetIssueResponse,
+} from "@repo/contracts/response/issue";
 
 export const createIssueController = async (
   req: Request,
@@ -40,6 +43,30 @@ export const createIssueController = async (
     };
 
     res.status(201).json(response);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getIssueController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { workspaceId, issueId } = req.params as GetTypeFromSchema<
+      typeof issueParamsSchema
+    >;
+
+    const data = await getIssueService(issueId, workspaceId);
+
+    const response: GetIssueResponse = {
+      success: true,
+      message: "Issue fetched successfully",
+      data,
+    };
+
+    res.json(response);
   } catch (error) {
     next(error);
   }

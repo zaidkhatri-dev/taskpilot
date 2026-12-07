@@ -2,6 +2,8 @@ import { generateKeyBetween } from "fractional-indexing";
 import { issues } from "@repo/db/issues";
 import { sections } from "@repo/db/sections";
 import { boards } from "@repo/db/boards";
+import { users } from "@repo/db/users";
+import { alias } from "drizzle-orm/pg-core";
 import { eq, desc, and } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@repo/config/server";
@@ -63,6 +65,7 @@ export const createIssue = async ({
         title: issues.title,
         description: issues.description,
         assignedToId: issues.assignedToId,
+        createdById: issues.createdById,
         position: issues.position,
         deadline: issues.deadline,
       });
@@ -73,4 +76,37 @@ export const createIssue = async ({
 
     return issue;
   });
+};
+
+export const getIssue = async (issueId: string, workspaceId: string) => {
+  const assignee = alias(users, "assignee");
+  const creator = alias(users, "creator");
+  const [issue] = await dbClient
+    .select({
+      id: issues.id,
+      title: issues.title,
+      description: issues.description,
+      position: issues.position,
+      deadline: issues.deadline,
+      assignedTo: {
+        id: assignee.id,
+        firstName: assignee.firstName,
+        lastName: assignee.lastName,
+        avatarId: assignee.avatarId,
+      },
+      createdBy: {
+        id: creator.id,
+        firstName: creator.firstName,
+        lastName: creator.lastName,
+        avatarId: creator.avatarId,
+      },
+    })
+    .from(issues)
+    .innerJoin(sections, eq(issues.sectionId, sections.id))
+    .innerJoin(boards, eq(sections.boardId, boards.id))
+    .leftJoin(assignee, eq(issues.assignedToId, assignee.id))
+    .innerJoin(creator, eq(issues.createdById, creator.id))
+    .where(and(eq(issues.id, issueId), eq(boards.workspaceId, workspaceId)));
+
+  return issue;
 };

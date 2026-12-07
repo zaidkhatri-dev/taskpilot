@@ -30,3 +30,7 @@ export const formatShortDate = (date?: Date | string | null): string => {
     day: "numeric",
   });
 };
+
+export const isDatePast = (date: Date | string): boolean => {
+  return new Date(date) < new Date();
+};

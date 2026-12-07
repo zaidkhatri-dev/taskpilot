@@ -1,26 +1,64 @@
 "use client";
 
+import { useState } from "react";
 import type { Board } from "@repo/contracts/response/board";
 import { IssueCardHeader } from "@/components/issue/IssueCardHeader";
-import { IssueCardAssignee } from "@/components/issue/IssueCardAssignee";
+import { IssueDetailDialog } from "@/components/issue/IssueDetailDialog";
+import { Badge } from "@/components/ui/badge";
+import { UserIdentityCellWithoutEmail } from "@/components/workspace/UserIdentityCell";
 
 type Issue = Board["sections"][number]["issues"][number];
 
 export interface IssueCardProps {
   issue: Issue;
+  workspaceId: string;
 }
 
-export const IssueCard = ({ issue }: IssueCardProps) => {
+export const IssueCard = ({ issue, workspaceId }: IssueCardProps) => {
+  const [open, setOpen] = useState(false);
+
   return (
-    <div className="flex cursor-default flex-col gap-2.5 rounded-xl border border-border/80 bg-card px-4 py-3 shadow-sm transition-all duration-200 hover:border-foreground/25 hover:shadow-md">
-      <IssueCardHeader title={issue.title} deadline={issue.deadline} />
-      {issue.description && (
-        <p className="text-xs text-muted-foreground line-clamp-2">
-          {issue.description}
-        </p>
-      )}
-      <IssueCardAssignee assignedTo={issue.assignedTo} />
-    </div>
+    <>
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={() => setOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setOpen(true);
+          }
+        }}
+        className="flex cursor-default flex-col gap-2.5 rounded-xl border border-border/80 bg-card px-4 py-3 shadow-sm transition-all duration-200 hover:border-foreground/25 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <IssueCardHeader deadline={issue.deadline} />
+        <p className="my-2 text-sm font-medium line-clamp-2">{issue.title}</p>
+        {issue.assignedTo ? (
+          <UserIdentityCellWithoutEmail
+            firstName={issue.assignedTo.firstName}
+            lastName={issue.assignedTo.lastName}
+            size="sm"
+            className="mt-auto justify-start text-muted-foreground"
+          />
+        ) : (
+          <div className="mt-auto flex items-center justify-start">
+            <Badge
+              variant="outline"
+              className="font-normal text-muted-foreground"
+            >
+              Unassigned
+            </Badge>
+          </div>
+        )}
+      </div>
+
+      <IssueDetailDialog
+        workspaceId={workspaceId}
+        issueId={issue.id}
+        open={open}
+        onOpenChange={setOpen}
+      />
+    </>
   );
 };
 

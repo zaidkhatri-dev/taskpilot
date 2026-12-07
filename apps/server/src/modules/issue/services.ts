@@ -1,6 +1,6 @@
 import { getUserWorkspaceMembershipFromIds } from "@/modules/membership/repository.js";
 import type { CreateIssueParams } from "@/types/issue.js";
-import { createIssue } from "./repository.js";
+import { createIssue, getIssue } from "./repository.js";
 import { AppError } from "@/errors/app-error.js";
 
 export const createIssueService = async (params: CreateIssueParams) => {
@@ -23,5 +23,18 @@ export const createIssueService = async (params: CreateIssueParams) => {
   return {
     ...result,
     deadline: result.deadline?.toISOString() ?? null,
+  };
+};
+
+export const getIssueService = async (issueId: string, workspaceId: string) => {
+  const issue = await getIssue(issueId, workspaceId);
+
+  if (!issue) {
+    throw new AppError("Issue not found", 404);
+  }
+
+  return {
+    ...issue,
+    deadline: issue.deadline?.toISOString() ?? null,
   };
 };

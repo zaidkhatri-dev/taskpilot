@@ -17,12 +17,12 @@ export interface Board {
     issues: {
       id: string;
       title: string;
-      description: string | null;
       deadline: string | null;
       assignedTo: {
         id: string;
         firstName: string | null;
         lastName: string | null;
+        avatarId: string | null;
       } | null;
     }[];
   }[];

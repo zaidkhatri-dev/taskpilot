@@ -1,11 +1,15 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn } from "cn";
 import { formatName } from "@/lib/utils/formatting";
 
 export interface UserIdentityCellProps {
   firstName?: string | null;
   lastName?: string | null;
-  email: string;
+  email?: string | null;
   avatarId?: string | null;
+  size?: "default" | "sm";
+  suffix?: string;
+  className?: string;
 }
 
 export const UserIdentityCell = ({
@@ -13,31 +17,69 @@ export const UserIdentityCell = ({
   lastName,
   email,
   avatarId,
+  size = "default",
+  suffix,
+  className,
 }: UserIdentityCellProps) => {
   const fullName = formatName(`${firstName ?? ""} ${lastName ?? ""}`);
+  const displayName = fullName || (email ? "" : "Unnamed User");
+  const label = displayName ? `${displayName}${suffix ?? ""}` : "";
+  const fallbackText = (displayName || email || "?").charAt(0).toUpperCase();
   const avatarSrc = avatarId
     ? `/avatars/${avatarId}.svg`
     : "/avatars/avatar_01.svg";
+  const isSmall = size === "sm";
 
   return (
-    <div className="flex min-w-0 items-center gap-3">
-      <Avatar className="size-9 shrink-0">
+    <div
+      className={cn(
+        "flex min-w-0 items-center",
+        isSmall ? "gap-2" : "gap-3",
+        className,
+      )}
+    >
+      <Avatar
+        size={isSmall ? "sm" : "default"}
+        className={cn("shrink-0", !isSmall && "size-9")}
+      >
         <AvatarImage
           src={avatarSrc}
-          alt={fullName || email}
-          width={36}
-          height={36}
+          alt={label || email || "User avatar"}
+          width={isSmall ? 24 : 36}
+          height={isSmall ? 24 : 36}
         />
-        <AvatarFallback>
-          {(fullName || email).charAt(0).toUpperCase()}
+        <AvatarFallback
+          className={isSmall ? "text-[10px] font-medium" : undefined}
+        >
+          {fallbackText}
         </AvatarFallback>
       </Avatar>
       <div className="grid min-w-0 leading-tight">
-        {fullName && (
-          <span className="truncate text-sm font-medium">{fullName}</span>
+        {label && (
+          <span
+            className={cn(
+              "truncate",
+              isSmall ? "text-xs font-medium" : "text-sm font-medium",
+            )}
+          >
+            {label}
+          </span>
         )}
-        <span className="truncate text-xs text-muted-foreground">{email}</span>
+        {email && (
+          <span className="truncate text-xs text-muted-foreground">
+            {email}
+          </span>
+        )}
       </div>
     </div>
   );
 };
+
+export type UserIdentityCellWithoutEmailProps = Omit<
+  UserIdentityCellProps,
+  "email"
+>;
+
+export const UserIdentityCellWithoutEmail = (
+  props: UserIdentityCellWithoutEmailProps,
+) => <UserIdentityCell {...props} email={undefined} />;

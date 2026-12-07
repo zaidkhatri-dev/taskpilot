@@ -91,13 +91,13 @@ export const getBoardWithSectionsAndIssues = async (
         .select({
           id: issues.id,
           title: issues.title,
-          description: issues.description,
           deadline: issues.deadline,
           sectionId: issues.sectionId,
           assignedTo: {
             id: users.id,
             firstName: users.firstName,
             lastName: users.lastName,
+            avatarId: users.avatarId,
           },
         })
         .from(issues)

@@ -72,7 +72,11 @@ export const SectionCard = ({
       {section.issues.length > 0 && (
         <div className="flex flex-col gap-2">
           {section.issues.map((issue) => (
-            <IssueCard key={issue.id} issue={issue} />
+            <IssueCard
+              key={issue.id}
+              issue={issue}
+              workspaceId={workspaceId}
+            />
           ))}
         </div>
       )}

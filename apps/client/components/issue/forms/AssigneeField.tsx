@@ -21,9 +21,10 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { UserIdentityCellWithoutEmail } from "@/components/workspace/UserIdentityCell";
 import { useDebounce } from "@/hooks/use-debounce";
+import { useMe } from "@/hooks/user";
 import { useWorkspaceAllUsers } from "@/hooks/workspace";
-import { formatName } from "@/lib/utils/formatting";
 import type { WorkspaceAllUsers } from "@repo/contracts/response/workspace";
 import { cn } from "cn";
 import { Check, ChevronsUpDown, X } from "lucide-react";
@@ -36,12 +37,6 @@ interface AssigneeFieldProps {
   error?: string;
 }
 
-const getUserDisplayName = (user: WorkspaceAllUsers, isCurrentUser = false) => {
-  const fullName = formatName(`${user.firstName ?? ""} ${user.lastName ?? ""}`);
-  const baseName = fullName || "Unnamed User";
-  return isCurrentUser ? `${baseName} (You)` : baseName;
-};
-
 export const AssigneeField = ({
   workspaceId,
   value,
@@ -51,6 +46,7 @@ export const AssigneeField = ({
   const [open, setOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const debouncedSearch = useDebounce(searchQuery, 400);
+  const { data: currentUser } = useMe();
 
   const {
     data: rawUsers = [],
@@ -91,9 +87,16 @@ export const AssigneeField = ({
               />
             }
           >
-            <span className="truncate">
-              {value ? getUserDisplayName(value) : "Select assignee"}
-            </span>
+            {value ? (
+              <UserIdentityCellWithoutEmail
+                firstName={value.firstName}
+                lastName={value.lastName}
+                avatarId={value.avatarId}
+                size="sm"
+              />
+            ) : (
+              <span className="truncate">Select assignee</span>
+            )}
             <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
           </PopoverTrigger>
           <PopoverContent className="w-(--anchor-width) p-0" align="start">
@@ -124,7 +127,7 @@ export const AssigneeField = ({
                             Unassigned
                           </CommandItem>
                         )}
-                        {users.map((user, index) => (
+                        {users.map((user) => (
                           <CommandItem
                             key={user.userId}
                             value={user.userId}
@@ -135,9 +138,17 @@ export const AssigneeField = ({
                               setOpen(false);
                             }}
                           >
-                            <span className="truncate">
-                              {getUserDisplayName(user, index === 0)}
-                            </span>
+                            <UserIdentityCellWithoutEmail
+                              firstName={user.firstName}
+                              lastName={user.lastName}
+                              avatarId={user.avatarId}
+                              size="sm"
+                              suffix={
+                                user.userId === currentUser?.id
+                                  ? " (You)"
+                                  : undefined
+                              }
+                            />
                             <Check
                               className={cn(
                                 "ml-auto size-4",

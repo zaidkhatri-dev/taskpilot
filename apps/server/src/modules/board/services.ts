@@ -15,10 +15,7 @@ export const getBoardsService = async (workspaceId: string) => {
   return boards;
 };
 
-export const getBoardService = async (
-  boardId: string,
-  workspaceId: string,
-) => {
+export const getBoardService = async (boardId: string, workspaceId: string) => {
   const result = await getBoardWithSectionsAndIssues(boardId, workspaceId);
   if (!result) throw new AppError("Board not found", 404);
 
@@ -37,6 +34,7 @@ export const getBoardService = async (
             id: assignedTo.id,
             firstName: assignedTo.firstName,
             lastName: assignedTo.lastName,
+            avatarId: assignedTo.avatarId,
           }
         : null,
     };
