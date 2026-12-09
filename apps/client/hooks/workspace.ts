@@ -15,7 +15,10 @@ import {
 } from "@/lib/services/workspace";
 import { queryKeys } from "@/hooks/keys";
 import type { WorkspaceUsersParams } from "@/hooks/keys";
-import { checkPermission, checkTargetPermission } from "@/lib/utils/auth";
+import {
+  checkPermission,
+  checkTargetPermission,
+} from "@repo/contracts/utility/workspace";
 import type {
   Permission,
   WorkspaceMembershipRoles,
@@ -96,6 +99,7 @@ export const useWorkspacePermission = (
   permission: Permission,
 ): boolean => {
   const role = useWorkspaceRole(workspaceId);
+  if (!role) return false;
   return checkPermission(permission, role);
 };
 

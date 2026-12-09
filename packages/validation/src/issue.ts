@@ -20,3 +20,25 @@ export const issueParamsSchema = z.object({
   workspaceId: idSchema.shape.id,
   issueId: idSchema.shape.id,
 });
+
+const assignVariant = z.object({
+  action: z.literal("assign", { message: "Invalid action" }),
+  assignToId: idSchema.shape.id,
+});
+
+const unassignVariant = z.object({
+  action: z.literal("unassign", { message: "Invalid action" }),
+  assignToId: z.null().default(null),
+});
+
+// Body only (used by the route)
+export const assignIssueBodySchema = z.discriminatedUnion("action", [
+  assignVariant,
+  unassignVariant,
+]);
+
+// Params + body (used by the client)
+export const assignIssueSchema = z.discriminatedUnion("action", [
+  assignVariant.extend(issueParamsSchema.shape),
+  unassignVariant.extend(issueParamsSchema.shape),
+]);

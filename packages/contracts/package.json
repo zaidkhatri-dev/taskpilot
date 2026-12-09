@@ -15,6 +15,10 @@
     "./miscellaneous/*": {
       "types": "./src/miscellaneous/*.ts",
       "default": "./dist/miscellaneous/*.js"
+    },
+    "./utility/*": {
+      "types": "./src/utility/*.ts",
+      "default": "./dist/utility/*.js"
     }
   },
   "scripts": {

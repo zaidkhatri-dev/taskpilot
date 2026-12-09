@@ -4,7 +4,7 @@ import { sections } from "@repo/db/sections";
 import { boards } from "@repo/db/boards";
 import { users } from "@repo/db/users";
 import { alias } from "drizzle-orm/pg-core";
-import { eq, desc, and } from "drizzle-orm";
+import { eq, desc, and, sql } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@repo/config/server";
 import type { CreateIssueParams } from "@/types/issue.js";
@@ -109,4 +109,54 @@ export const getIssue = async (issueId: string, workspaceId: string) => {
     .where(and(eq(issues.id, issueId), eq(boards.workspaceId, workspaceId)));
 
   return issue;
+};
+
+export const getIssueById = async (issueId: string, workspaceId: string) => {
+  const assignee = alias(users, "assignee");
+  const creator = alias(users, "creator");
+  const [issue] = await dbClient
+    .select({
+      id: issues.id,
+      title: issues.title,
+      description: issues.description,
+      position: issues.position,
+      deadline: issues.deadline,
+      assignedToId: issues.assignedToId,
+      createdById: issues.createdById,
+    })
+    .from(issues)
+    .innerJoin(sections, eq(issues.sectionId, sections.id))
+    .innerJoin(boards, eq(sections.boardId, boards.id))
+    .leftJoin(assignee, eq(issues.assignedToId, assignee.id))
+    .innerJoin(creator, eq(issues.createdById, creator.id))
+    .where(and(eq(issues.id, issueId), eq(boards.workspaceId, workspaceId)));
+
+  return issue;
+};
+
+export const updateIssueAssignee = async (
+  issueId: string,
+  expectedAssigneeId: string | null,
+  assignedToId: string | null,
+) => {
+  const [updated] = await dbClient
+    .update(issues)
+    .set({ assignedToId })
+    .where(
+      and(
+        eq(issues.id, issueId),
+        sql`${issues.assignedToId} IS NOT DISTINCT FROM ${expectedAssigneeId}::uuid`,
+      ),
+    )
+    .returning({
+      id: issues.id,
+      title: issues.title,
+      description: issues.description,
+      position: issues.position,
+      deadline: issues.deadline,
+      assignedToId: issues.assignedToId,
+      createdById: issues.createdById,
+    });
+
+  return updated; // undefined means the card changed since it was read
 };

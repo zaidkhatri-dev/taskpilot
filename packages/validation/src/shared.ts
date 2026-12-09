@@ -69,6 +69,6 @@ export const dateSchema = z
   .nullable();
 
 export const nullableIdSchema = z
-  .string("Invalid ID format")
+  .uuid("Invalid ID format")
   .transform((v) => (v === "" ? null : v))
   .nullable();

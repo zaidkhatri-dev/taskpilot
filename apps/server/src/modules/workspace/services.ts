@@ -8,7 +8,7 @@ import {
   getUserByEmail,
   getUserById,
 } from "./repository.js";
-import { checkTargetPermission } from "@/utils/auth.js";
+import { checkTargetPermission } from "@repo/contracts/utility/workspace";
 import {
   removeUserFromWorkspace,
   getWorkspaceUsers,

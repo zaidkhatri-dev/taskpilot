@@ -4,6 +4,8 @@ import {
   TARGET_PERMISSIONS,
   TargetedAction,
   WorkspaceMembershipRoles,
+  AssignmentScenario,
+  ASSIGNMENT_PERMISSIONS,
 } from "@repo/contracts/miscellaneous/auth";
 import { serverConfig } from "@repo/config/server";
 import { getLogoUrl } from "./logo.js";
@@ -106,19 +108,4 @@ export const getLinkEmailBody = (email: string, link: string) => {
 </body>
 </html>
   `;
-};
-
-export const checkTargetPermission = (
-  action: TargetedAction,
-  userRole: WorkspaceMembershipRoles,
-  targetRole: WorkspaceMembershipRoles,
-) => {
-  return TARGET_PERMISSIONS[action]?.[userRole]?.includes(targetRole) ?? false;
-};
-
-export const checkPermission = (
-  permission: Permission,
-  userRole: WorkspaceMembershipRoles,
-) => {
-  return PERMISSIONS[permission]?.includes(userRole) ?? false;
 };

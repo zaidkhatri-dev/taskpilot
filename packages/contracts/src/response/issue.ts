@@ -35,3 +35,4 @@ export type CreateIssueResponse = ApiResponse<IssueItem>;
 export type UpdateIssueResponse = ApiResponse<IssueItem>;
 export type DeleteIssueResponse = ApiResponse<null>;
 export type MoveIssueResponse = ApiResponse<IssueItem>;
+export type AssignIssueResponse = ApiResponse<IssueItem>;
