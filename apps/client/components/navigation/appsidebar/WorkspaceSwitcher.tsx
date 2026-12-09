@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Check, ChevronsUpDown, EllipsisIcon, Plus } from "lucide-react";
-import { useState } from "react";
+import { ChevronsUpDown, EllipsisIcon, Plus } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import {
   SidebarMenu,
@@ -57,7 +57,7 @@ export function WorkspaceSwitcher({ workspaceId }: WorkspaceSwitcherProps) {
     workspaces?.find((workspace) => workspace.id === workspaceId) ?? null;
 
   if (!activeWorkspace) {
-    throw new Error("Workspace not found.");
+    return null;
   }
 
   const activeName = formatName(activeWorkspace.name);
@@ -96,14 +96,18 @@ export function WorkspaceSwitcher({ workspaceId }: WorkspaceSwitcherProps) {
                   Workspaces
                 </DropdownMenuLabel>
 
-                {workspaces?.map((workspace) => {
+                {workspaces.map((workspace) => {
                   const name = formatName(workspace.name);
                   const isActive = workspace.id === workspaceId;
 
                   return (
                     <DropdownMenuItem
                       key={workspace.id}
-                      className="gap-2"
+                      className={`gap-2 ${
+                        isActive
+                          ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                          : ""
+                      }`}
                       onClick={() => router.push(`/w/${workspace.id}`)}
                     >
                       <WorkspaceAvatar name={name} />
@@ -119,8 +123,6 @@ export function WorkspaceSwitcher({ workspaceId }: WorkspaceSwitcherProps) {
                         </span>
                         <RoleBadge role={workspace.role} />
                       </div>
-
-                      {isActive && <Check className="size-4 shrink-0" />}
                     </DropdownMenuItem>
                   );
                 })}

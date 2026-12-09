@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { Trash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
@@ -26,7 +25,6 @@ export const WorkspaceSettings = ({ workspaceId }: WorkspaceSettingsProps) => {
     workspaceId,
     "workspace:delete",
   );
-  const router = useRouter();
 
   if (isError && !workspaces) throw error;
 
@@ -70,7 +68,6 @@ export const WorkspaceSettings = ({ workspaceId }: WorkspaceSettingsProps) => {
                 mutate(workspaceId, {
                   onSuccess: () => {
                     close();
-                    router.replace("/w");
                   },
                 })
               }

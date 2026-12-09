@@ -23,6 +23,7 @@ import type {
 } from "@repo/contracts/miscellaneous/auth";
 import { toast } from "@/components/ui/toast";
 import { useRouter } from "next/navigation";
+import type { WorkspaceItem } from "@repo/contracts/response/workspace";
 
 export const useWorkspaces = () => {
   return useQuery({
@@ -122,9 +123,14 @@ export const useLeaveWorkspace = () => {
       return result;
     },
     onSuccess: (result, workspaceId) => {
-      queryClient.removeQueries({ queryKey: queryKeys.workspaces.scope(workspaceId) });
+      queryClient.removeQueries({
+        queryKey: queryKeys.workspaces.scope(workspaceId),
+      });
       queryClient.invalidateQueries({ queryKey: queryKeys.workspaces.all });
-      toast.add({ description: result.message || "Left workspace successfully", type: "success" });
+      toast.add({
+        description: result.message || "Left workspace successfully",
+        type: "success",
+      });
     },
     onError: (error) => {
       toast.add({
@@ -193,16 +199,24 @@ export const useDeleteWorkspace = () => {
   return useMutation({
     mutationFn: async (workspaceId: string) => {
       const result = await deleteWorkspace(workspaceId);
-
-      if (!result.success) {
-        throw new Error(result.message);
-      }
-
+      if (!result.success) throw new Error(result.message);
       return result;
     },
-    onSuccess: (result, workspaceId) => {
-      queryClient.removeQueries({ queryKey: queryKeys.workspaces.scope(workspaceId) });
+    onSuccess: async (result, workspaceId) => {
+      // Stop anything scoped to the deleted workspace from refetching and 404ing
+      await queryClient.cancelQueries({
+        queryKey: queryKeys.workspaces.scope(workspaceId),
+      });
+
+      // Drop it from the list immediately so the switcher never shows it
+      queryClient.setQueryData<WorkspaceItem[]>(
+        queryKeys.workspaces.all,
+        (old) => old?.filter((w) => w.id !== workspaceId),
+      );
+
+      // Confirm with the server in the background
       queryClient.invalidateQueries({ queryKey: queryKeys.workspaces.all });
+
       toast.add({
         description: result.message || "Workspace deleted successfully",
         type: "success",
