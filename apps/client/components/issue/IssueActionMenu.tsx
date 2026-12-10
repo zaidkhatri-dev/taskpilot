@@ -16,6 +16,7 @@ import {
   IssueUpdateForm,
   type IssueUpdateTarget,
 } from "@/components/issue/forms/UpdateIssueForm";
+import { useMe } from "@/hooks/user";
 import { useDeleteIssue } from "@/hooks/issue";
 import { useWorkspacePermission } from "@/hooks/workspace";
 
@@ -39,8 +40,15 @@ export const IssueActionMenu = ({
 }: IssueActionMenuProps) => {
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
 
-  const canUpdateIssue = useWorkspacePermission(workspaceId, "issue:update");
-  const canDeleteIssue = useWorkspacePermission(workspaceId, "issue:delete");
+  const { data: me } = useMe();
+  const isCreator = Boolean(
+    me?.id && issue.createdById && me.id === issue.createdById,
+  );
+
+  const canUpdateIssue =
+    useWorkspacePermission(workspaceId, "issue:update") && isCreator;
+  const canDeleteIssue =
+    useWorkspacePermission(workspaceId, "issue:delete") && isCreator;
 
   const { mutate: deleteIssueMutation, isPending: isDeleting } =
     useDeleteIssue();

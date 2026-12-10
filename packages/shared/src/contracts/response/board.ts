@@ -24,6 +24,7 @@ export interface Board {
         lastName: string | null;
         avatarId: string | null;
       } | null;
+      createdById: string;
     }[];
   }[];
 }

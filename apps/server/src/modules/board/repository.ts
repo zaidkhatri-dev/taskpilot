@@ -99,6 +99,7 @@ export const getBoardWithSectionsAndIssues = async (
             lastName: users.lastName,
             avatarId: users.avatarId,
           },
+          createdById: issues.createdById,
         })
         .from(issues)
         .innerJoin(sections, eq(issues.sectionId, sections.id))

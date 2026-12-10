@@ -19,7 +19,7 @@ export const IssueCardHeader = ({
   const isOverdue = deadline ? isDatePast(deadline) : false;
 
   return (
-    <div className="flex items-center justify-between min-w-0">
+    <div className="flex h-7 items-center justify-between min-w-0">
       <div className="flex items-center gap-1.5">
         {deadline ? (
           <span
