@@ -1,6 +1,6 @@
 "use client";
 
-import type { BoardItem } from "@repo/contracts/response/board";
+import type { BoardItem } from "@repo/shared/contracts/response/board";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import {

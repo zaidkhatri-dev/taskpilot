@@ -1,6 +1,6 @@
 "use client";
 
-import type { Board } from "@repo/contracts/response/board";
+import type { Board } from "@repo/shared/contracts/response/board";
 import { useSortable } from "@dnd-kit/react/sortable";
 import { GripVertical, Plus } from "lucide-react";
 import { IssueCard } from "@/components/issue/IssueCard";

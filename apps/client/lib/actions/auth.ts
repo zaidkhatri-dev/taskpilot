@@ -6,8 +6,8 @@ import {
 } from "@repo/validation/auth";
 import { cleanFormData, validateAction } from "../utils/form";
 import { clientConfig } from "@repo/config/client";
-import type { EmptyResponse } from "@repo/contracts/response/common";
-import type { SessionResponse } from "@repo/contracts/response/auth";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
+import type { SessionResponse } from "@repo/shared/contracts/response/auth";
 import { handleServerNetworkError } from "../utils/network";
 import {
   forwardCookieFromServerToBrowser,

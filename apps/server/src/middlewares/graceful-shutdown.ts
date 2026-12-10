@@ -1,5 +1,5 @@
 import { AppError } from "@/errors/app-error.js";
-import { EmptyResponse } from "@repo/contracts/response/common";
+import { EmptyResponse } from "@repo/shared/contracts/response/common";
 import type { NextFunction, Request, Response } from "express";
 
 export const checkIsServerShuttingDown = (

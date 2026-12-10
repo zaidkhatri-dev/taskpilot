@@ -1,4 +1,4 @@
-import { WorkspaceMembershipRoles } from "@repo/contracts/miscellaneous/auth";
+import { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
 
 export interface GetWorkspaceUsersOptions {
   workspaceId: string;

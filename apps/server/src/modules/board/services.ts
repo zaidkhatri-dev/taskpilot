@@ -8,7 +8,7 @@ import {
   updateBoard,
   deleteBoard,
 } from "./repository.js";
-import { Board } from "@repo/contracts/response/board";
+import { Board } from "@repo/shared/contracts/response/board";
 
 export const getBoardsService = async (workspaceId: string) => {
   const boards = await getBoards(workspaceId);

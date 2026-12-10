@@ -1,7 +1,7 @@
 "use client";
 
 import { clientConfig } from "@repo/config/client";
-import type { GetIssueResponse } from "@repo/contracts/response/issue";
+import type { GetIssueResponse } from "@repo/shared/contracts/response/issue";
 
 export const getIssue = async (workspaceId: string, issueId: string) => {
   try {

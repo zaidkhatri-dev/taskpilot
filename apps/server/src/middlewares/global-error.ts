@@ -6,7 +6,7 @@ import { AppError } from "@/errors/app-error.js";
 import type { NextFunction, Request, Response } from "express";
 import { DatabaseError } from "pg";
 import { ZodError } from "zod";
-import type { EmptyResponse } from "@repo/contracts/response/common";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export const globalErrorHandler = (
   err: Error,

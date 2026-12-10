@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { AppError } from "@/errors/app-error.js";
-import { Permission } from "@repo/contracts/miscellaneous/auth";
-import { checkPermission } from "@repo/contracts/utility/workspace";
+import { Permission } from "@repo/shared/contracts/permissions/workspace";
+import { checkPermission } from "@repo/shared/utility/workspace";
 import { getUserWorkspaceMembershipFromIds } from "@/modules/membership/repository.js";
 
 export const requireAuth = (

@@ -4,8 +4,8 @@ import { clientConfig } from "@repo/config/client";
 import type {
   GetBoardsResponse,
   GetBoardResponse,
-} from "@repo/contracts/response/board";
-import type { EmptyResponse } from "@repo/contracts/response/common";
+} from "@repo/shared/contracts/response/board";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export async function getBoard(workspaceId: string, boardId: string) {
   try {

@@ -25,7 +25,7 @@ import { UserIdentityCellWithoutEmail } from "@/components/workspace/UserIdentit
 import { useDebounce } from "@/hooks/use-debounce";
 import { useMe } from "@/hooks/user";
 import { useWorkspaceAllUsers } from "@/hooks/workspace";
-import type { WorkspaceAllUsers } from "@repo/contracts/response/workspace";
+import type { WorkspaceAllUsers } from "@repo/shared/contracts/response/workspace";
 import { cn } from "cn";
 import { Check, ChevronsUpDown, X } from "lucide-react";
 import { useState } from "react";

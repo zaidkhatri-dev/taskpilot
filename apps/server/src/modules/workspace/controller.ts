@@ -19,7 +19,7 @@ import type {
   UpdateWorkspaceResponse,
   GetWorkspaceUsersResponse,
   GetWorkspaceAllUsersResponse,
-} from "@repo/contracts/response/workspace";
+} from "@repo/shared/contracts/response/workspace";
 import { GetTypeFromSchema } from "@/types/validation.js";
 import {
   workspaceParamsSchema,
@@ -33,7 +33,7 @@ import {
   transferOwnershipSchema,
   getWorkspaceAllUsersSchema,
 } from "@repo/validation/workspace";
-import { EmptyResponse } from "@repo/contracts/response/common";
+import { EmptyResponse } from "@repo/shared/contracts/response/common";
 import { getRoleChangeType } from "@/utils/workspace.js";
 
 export const getMyWorkspacesController = async (

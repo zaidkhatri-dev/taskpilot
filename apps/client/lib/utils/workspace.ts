@@ -1,4 +1,4 @@
-import { WorkspaceItem } from "@repo/contracts/response/workspace";
+import { WorkspaceItem } from "@repo/shared/contracts/response/workspace";
 
 export function getDefaultWorkspace(
   workspaces: WorkspaceItem[],

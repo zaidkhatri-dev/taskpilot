@@ -4,8 +4,8 @@ import {
   CreateBoardResponse,
   UpdateBoardResponse,
   GetBoardResponse,
-} from "@repo/contracts/response/board";
-import { EmptyResponse } from "@repo/contracts/response/common";
+} from "@repo/shared/contracts/response/board";
+import { EmptyResponse } from "@repo/shared/contracts/response/common";
 import {
   createBoardSchema,
   updateBoardSchema,

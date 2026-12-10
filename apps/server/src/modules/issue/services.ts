@@ -10,8 +10,8 @@ import { AppError } from "@/errors/app-error.js";
 import {
   resolveAssignmentScenario,
   canPerformAssignment,
-} from "@repo/contracts/utility/issue";
-import { WorkspaceMembershipRoles } from "@repo/contracts/miscellaneous/auth";
+} from "@repo/shared/utility/issue";
+import { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
 
 export const createIssueService = async (params: CreateIssueParams) => {
   const { assignedToId, workspaceId } = params;

@@ -8,8 +8,8 @@ import {
   generateMagicLinkService,
   verifyMagicLinkService,
 } from "./services.js";
-import type { SessionResponse } from "@repo/contracts/response/auth";
-import type { EmptyResponse } from "@repo/contracts/response/common";
+import type { SessionResponse } from "@repo/shared/contracts/response/auth";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import { regenerateSession, saveSession } from "@/utils/session.js";
 import { sessionCookieOptions } from "@/middlewares/session.js";
 

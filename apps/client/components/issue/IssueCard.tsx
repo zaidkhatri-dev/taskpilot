@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Board } from "@repo/contracts/response/board";
+import type { Board } from "@repo/shared/contracts/response/board";
 import { IssueCardHeader } from "@/components/issue/IssueCardHeader";
 import { IssueDetailDialog } from "@/components/issue/IssueDetailDialog";
 import { Badge } from "@/components/ui/badge";

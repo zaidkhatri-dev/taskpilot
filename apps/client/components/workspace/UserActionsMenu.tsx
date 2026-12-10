@@ -8,7 +8,7 @@ import {
   ArrowDown,
   UserKey,
 } from "lucide-react";
-import type { WorkspaceMembershipRoles } from "@repo/contracts/miscellaneous/auth";
+import type { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
 
 import {
   DropdownMenu,

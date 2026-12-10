@@ -11,7 +11,7 @@ import { getEmailQueue } from "@repo/email/queue";
 import { serverConfig } from "@repo/config/server";
 import { getMagicLinkKey } from "@/utils/redis.js";
 import { generateMagicLink, getLinkEmailBody } from "@/utils/auth.js";
-import { EmailJobData } from "@repo/contracts/miscellaneous/auth";
+import { EmailJobData } from "@repo/shared/contracts/jobs/email";
 import { MagicLinkPayload } from "@/types/redis.js";
 import { AppError } from "@/errors/app-error.js";
 

@@ -24,7 +24,7 @@ import { queryKeys } from "@/hooks/keys";
 import { useWorkspacePermission } from "@/hooks/workspace";
 import { createIssue } from "@/lib/actions/issue";
 import { getFieldError } from "@/lib/utils/form";
-import type { WorkspaceAllUsers } from "@repo/contracts/response/workspace";
+import type { WorkspaceAllUsers } from "@repo/shared/contracts/response/workspace";
 import { useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { Plus } from "lucide-react";

@@ -3,7 +3,7 @@
 import { createIssueSchema } from "@repo/validation/issue";
 import { cleanFormData, validateAction } from "../utils/form";
 import { clientConfig } from "@repo/config/client";
-import type { CreateIssueResponse } from "@repo/contracts/response/issue";
+import type { CreateIssueResponse } from "@repo/shared/contracts/response/issue";
 import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "../utils/network";
 import { getCookieForServerActions } from "../utils/cookie";

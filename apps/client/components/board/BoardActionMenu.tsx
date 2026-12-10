@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Edit, MoreHorizontal, Trash } from "lucide-react";
-import type { BoardItem } from "@repo/contracts/response/board";
+import type { BoardItem } from "@repo/shared/contracts/response/board";
 
 import {
   DropdownMenu,

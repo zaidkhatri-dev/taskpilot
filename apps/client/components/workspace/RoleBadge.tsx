@@ -1,6 +1,6 @@
 // components/workspace/RoleBadge.tsx
 import { Badge } from "@/components/ui/badge";
-import { WorkspaceMembershipRoles } from "@repo/contracts/miscellaneous/auth";
+import { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
 
 const ROLE_STYLES: Record<string, string> = {
   owner:

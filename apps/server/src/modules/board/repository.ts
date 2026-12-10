@@ -5,7 +5,7 @@ import { and, eq, asc } from "drizzle-orm";
 import { sections } from "@repo/db/sections";
 import { issues } from "@repo/db/issues";
 import { users } from "@repo/db/users";
-import type { Board } from "@repo/contracts/response/board";
+import type { Board } from "@repo/shared/contracts/response/board";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,

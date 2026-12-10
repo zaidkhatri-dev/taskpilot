@@ -12,7 +12,7 @@
   "dependencies": {
     "@repo/config": "workspace:*",
     "@repo/email": "workspace:*",
-    "@repo/contracts": "workspace:*",
+    "@repo/shared": "workspace:*",
     "bullmq": "^6.3.11"
   },
   "devDependencies": {

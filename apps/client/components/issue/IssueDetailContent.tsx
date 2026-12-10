@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { formatShortDate, isDatePast } from "@/lib/utils/formatting";
-import type { GetIssueResponse } from "@repo/contracts/response/issue";
+import type { GetIssueResponse } from "@repo/shared/contracts/response/issue";
 import { Card, CardContent } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { UserIdentityCellWithoutEmail } from "@/components/workspace/UserIdentityCell";

@@ -1,5 +1,5 @@
 import type { ApiResponse } from "./common.js";
-import type { WorkspaceMembershipRoles } from "../miscellaneous/auth.js";
+import type { WorkspaceMembershipRoles } from "../permissions/roles.js";
 
 export interface WorkspaceItem {
   id: string;

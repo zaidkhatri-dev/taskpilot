@@ -1,8 +1,8 @@
 import {
   AssignmentScenario,
-  WorkspaceMembershipRoles,
   ASSIGNMENT_PERMISSIONS,
-} from "../miscellaneous/auth.js";
+} from "../contracts/permissions/issue.js";
+import type { WorkspaceMembershipRoles } from "../contracts/permissions/roles.js";
 
 export const resolveAssignmentScenario = (
   assignToId: string | null,

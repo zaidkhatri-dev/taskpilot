@@ -1,8 +1,8 @@
 "use client";
 
 import { clientConfig } from "@repo/config/client";
-import type { SessionResponse } from "@repo/contracts/response/auth";
-import type { EmptyResponse } from "@repo/contracts/response/common";
+import type { SessionResponse } from "@repo/shared/contracts/response/auth";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export const getSession = async () => {
   try {

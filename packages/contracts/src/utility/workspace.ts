@@ -1,10 +1,10 @@
 import {
   Permission,
   PERMISSIONS,
-  WorkspaceMembershipRoles,
   TargetedAction,
   TARGET_PERMISSIONS,
-} from "../miscellaneous/auth.js";
+} from "../contracts/permissions/workspace.js";
+import type { WorkspaceMembershipRoles } from "../contracts/permissions/roles.js";
 
 export const checkTargetPermission = (
   action: TargetedAction,

@@ -18,15 +18,15 @@ import type { WorkspaceUsersParams } from "@/hooks/keys";
 import {
   checkPermission,
   checkTargetPermission,
-} from "@repo/contracts/utility/workspace";
+} from "@repo/shared/utility/workspace";
 import type {
   Permission,
-  WorkspaceMembershipRoles,
   TargetedAction,
-} from "@repo/contracts/miscellaneous/auth";
+} from "@repo/shared/contracts/permissions/workspace";
+import type { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
 import { toast } from "@/components/ui/toast";
 import { useRouter } from "next/navigation";
-import type { WorkspaceItem } from "@repo/contracts/response/workspace";
+import type { WorkspaceItem } from "@repo/shared/contracts/response/workspace";
 
 export const useWorkspaces = () => {
   return useQuery({

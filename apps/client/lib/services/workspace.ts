@@ -5,8 +5,8 @@ import type {
   GetMyWorkspacesResponse,
   GetWorkspaceAllUsersResponse,
   GetWorkspaceUsersResponse,
-} from "@repo/contracts/response/workspace";
-import type { EmptyResponse } from "@repo/contracts/response/common";
+} from "@repo/shared/contracts/response/workspace";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export async function getMyWorkspaces() {
   try {

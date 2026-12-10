@@ -33,7 +33,7 @@ import { updateBoard } from "@/lib/actions/board";
 import { formatName } from "@/lib/utils/formatting";
 import { getFieldError } from "@/lib/utils/form";
 import { isUnchanged } from "@/lib/utils/miscellaneous";
-import type { BoardItem } from "@repo/contracts/response/board";
+import type { BoardItem } from "@repo/shared/contracts/response/board";
 
 export interface UpdateBoardFormProps {
   workspaceId: string;

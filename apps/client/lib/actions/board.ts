@@ -6,11 +6,11 @@ import { clientConfig } from "@repo/config/client";
 import type {
   CreateBoardResponse,
   UpdateBoardResponse,
-} from "@repo/contracts/response/board";
+} from "@repo/shared/contracts/response/board";
 import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "../utils/network";
 import { getCookieForServerActions } from "../utils/cookie";
-import { EmptyResponse } from "@repo/contracts/response/common";
+import { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export const createBoard = async (
   _prevState: FormActionState | null,

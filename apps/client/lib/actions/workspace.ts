@@ -14,11 +14,11 @@ import type {
   CreateWorkspaceResponse,
   GetMyWorkspacesResponse,
   UpdateWorkspaceResponse,
-} from "@repo/contracts/response/workspace";
+} from "@repo/shared/contracts/response/workspace";
 import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "../utils/network";
 import { getCookieForServerActions } from "../utils/cookie";
-import { EmptyResponse } from "@repo/contracts/response/common";
+import { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export async function removeUserFromWorkspace(
   _prevState: FormActionState | null,

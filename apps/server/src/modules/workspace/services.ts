@@ -8,7 +8,7 @@ import {
   getUserByEmail,
   getUserById,
 } from "./repository.js";
-import { checkTargetPermission } from "@repo/contracts/utility/workspace";
+import { checkTargetPermission } from "@repo/shared/utility/workspace";
 import {
   removeUserFromWorkspace,
   getWorkspaceUsers,
@@ -24,11 +24,9 @@ import {
   getWorkspaceInvitationEmailBody,
   isRoleChangeValid,
 } from "@/utils/workspace.js";
-import {
-  EmailJobData,
-  TARGET_PERMISSIONS,
-  WorkspaceMembershipRoles,
-} from "@repo/contracts/miscellaneous/auth";
+import { EmailJobData } from "@repo/shared/contracts/jobs/email";
+import { TARGET_PERMISSIONS } from "@repo/shared/contracts/permissions/workspace";
+import type { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
 import { serverConfig } from "@repo/config/server";
 import { getEmailQueue } from "@repo/email/queue";
 

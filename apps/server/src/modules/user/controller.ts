@@ -7,12 +7,12 @@ import {
   onboardingService,
   updateMeService,
 } from "./services.js";
-import type { EmptyResponse } from "@repo/contracts/response/common";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import type {
   GetMeResponse,
   GetWorkspaceInvitationsResponse,
   UpdateMeResponse,
-} from "@repo/contracts/response/user";
+} from "@repo/shared/contracts/response/user";
 import { regenerateSession, saveSession } from "@/utils/session.js";
 import { AppError } from "@/errors/app-error.js";
 

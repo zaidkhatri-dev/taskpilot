@@ -3,7 +3,7 @@
 import { onboardingSchema, updateMeSchema } from "@repo/validation/user";
 import { cleanFormData, validateAction } from "../utils/form";
 import { clientConfig } from "@repo/config/client";
-import type { EmptyResponse } from "@repo/contracts/response/common";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "../utils/network";
 import {

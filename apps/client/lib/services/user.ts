@@ -4,7 +4,7 @@ import { clientConfig } from "@repo/config/client";
 import type {
   GetMeResponse,
   GetWorkspaceInvitationsResponse,
-} from "@repo/contracts/response/user";
+} from "@repo/shared/contracts/response/user";
 
 export async function getMe() {
   try {

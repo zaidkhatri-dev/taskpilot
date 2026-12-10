@@ -34,7 +34,8 @@ import { inviteUser } from "@/lib/actions/workspace";
 import { getFieldError } from "@/lib/utils/form";
 import { queryKeys } from "@/hooks/keys";
 import { useTargetPermission, useWorkspaceRole } from "@/hooks/workspace";
-import { TARGET_PERMISSIONS, type WorkspaceMembershipRoles } from "@repo/contracts/miscellaneous/auth";
+import { TARGET_PERMISSIONS } from "@repo/shared/contracts/permissions/workspace";
+import type { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
 
 interface InvitationDialogProps {
   workspaceId: string;

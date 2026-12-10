@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ComponentProps, type ReactNode } from "react";
-import type { Board } from "@repo/contracts/response/board";
+import type { Board } from "@repo/shared/contracts/response/board";
 import { DragDropProvider, useDroppable } from "@dnd-kit/react";
 import { isSortable } from "@dnd-kit/react/sortable";
 import { Plus } from "lucide-react";

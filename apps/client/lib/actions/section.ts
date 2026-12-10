@@ -9,7 +9,7 @@ import { clientConfig } from "@repo/config/client";
 import type {
   CreateSectionResponse,
   UpdateSectionResponse,
-} from "@repo/contracts/response/section";
+} from "@repo/shared/contracts/response/section";
 import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "../utils/network";
 import { getCookieForServerActions } from "../utils/cookie";

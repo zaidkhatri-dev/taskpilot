@@ -11,7 +11,7 @@ import {
   DeleteSectionResponse,
   MoveSectionResponse,
   UpdateSectionResponse,
-} from "@repo/contracts/response/section";
+} from "@repo/shared/contracts/response/section";
 import {
   createSectionService,
   deleteSectionService,

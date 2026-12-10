@@ -1,5 +1,5 @@
 import type { ApiResponse, EmptyResponse } from "./common.js";
-import type { AvatarId } from "../miscellaneous/user.js";
+import type { AvatarId } from "../user/avatar.js";
 
 export interface UserProfile {
   id: string;

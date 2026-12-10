@@ -1,20 +1,14 @@
 {
-  "name": "@repo/contracts",
+  "name": "@repo/shared",
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "@types/bun": "latest",
     "typescript": "^7.0.2"
   },
   "exports": {
-    "./request/*": {
-      "types": "./src/request/*.ts"
-    },
-    "./response/*": {
-      "types": "./src/response/*.ts"
-    },
-    "./miscellaneous/*": {
-      "types": "./src/miscellaneous/*.ts",
-      "default": "./dist/miscellaneous/*.js"
+    "./contracts/*": {
+      "types": "./src/contracts/*.ts",
+      "default": "./dist/contracts/*.js"
     },
     "./utility/*": {
       "types": "./src/utility/*.ts",

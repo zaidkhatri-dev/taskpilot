@@ -26,5 +26,3 @@ export const avatarIds = [
 ] as const;
 
 export type AvatarId = (typeof avatarIds)[number];
-
-export const TeamMemberShipEnum = { member: "member", admin: "admin" };

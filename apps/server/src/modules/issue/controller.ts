@@ -14,7 +14,7 @@ import type {
   CreateIssueResponse,
   GetIssueResponse,
   AssignIssueResponse,
-} from "@repo/contracts/response/issue";
+} from "@repo/shared/contracts/response/issue";
 
 export const createIssueController = async (
   req: Request,
