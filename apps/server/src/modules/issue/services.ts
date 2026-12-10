@@ -33,10 +33,7 @@ export const createIssueService = async (params: CreateIssueParams) => {
   if (!result) {
     throw new AppError("Section not found", 404);
   }
-  return {
-    ...result,
-    deadline: result.deadline?.toISOString() ?? null,
-  };
+  return result;
 };
 
 export const getIssueService = async (issueId: string, workspaceId: string) => {
@@ -46,10 +43,7 @@ export const getIssueService = async (issueId: string, workspaceId: string) => {
     throw new AppError("Issue not found", 404);
   }
 
-  return {
-    ...issue,
-    deadline: issue.deadline?.toISOString() ?? null,
-  };
+  return issue;
 };
 
 export const assignIssueService = async (
@@ -108,7 +102,7 @@ export const updateIssueService = async (
   userId: string,
   title?: string,
   description?: string | null,
-  deadline?: Date | null,
+  deadline?: string | null,
 ) => {
   const existing = await getIssueById(issueId, workspaceId);
   if (!existing) throw new AppError("Issue not found", 404);
@@ -118,10 +112,7 @@ export const updateIssueService = async (
   }
 
   if (isUnchanged({ title, description, deadline }, existing)) {
-    return {
-      ...existing,
-      deadline: existing.deadline?.toISOString() ?? null,
-    };
+    return existing;
   }
 
   const updated = await updateIssue(issueId, {
@@ -134,10 +125,7 @@ export const updateIssueService = async (
     throw new AppError("Issue you are trying to update does not exists", 404);
   }
 
-  return {
-    ...updated,
-    deadline: updated.deadline?.toISOString() ?? null,
-  };
+  return updated;
 };
 
 export const deleteIssueService = async (

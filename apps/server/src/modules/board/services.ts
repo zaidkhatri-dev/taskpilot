@@ -28,7 +28,7 @@ export const getBoardService = async (boardId: string, workspaceId: string) => {
   for (const { sectionId, deadline, assignedTo, ...issue } of issues) {
     const mappedIssue: Board["sections"][number]["issues"][number] = {
       ...issue,
-      deadline: deadline ? deadline.toISOString() : null,
+      deadline,
       assignedTo: assignedTo?.id
         ? {
             id: assignedTo.id,

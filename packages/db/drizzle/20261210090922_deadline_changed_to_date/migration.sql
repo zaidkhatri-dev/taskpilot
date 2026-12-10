@@ -1,0 +1,1 @@
+ALTER TABLE "issues" ALTER COLUMN "deadline" SET DATA TYPE date USING "deadline"::date;

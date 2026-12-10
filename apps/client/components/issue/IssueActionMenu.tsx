@@ -15,7 +15,7 @@ import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import {
   IssueUpdateForm,
   type IssueUpdateTarget,
-} from "@/components/issue/forms/IssueUpdateForm";
+} from "@/components/issue/forms/UpdateIssueForm";
 import { useDeleteIssue } from "@/hooks/issue";
 import { useWorkspacePermission } from "@/hooks/workspace";
 

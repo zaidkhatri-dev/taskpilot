@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { formatShortDate, isDatePast } from "@/lib/utils/formatting";
 import { IssueActionMenu } from "@/components/issue/IssueActionMenu";
-import type { IssueUpdateTarget } from "@/components/issue/forms/IssueUpdateForm";
+import type { IssueUpdateTarget } from "@/components/issue/forms/UpdateIssueForm";
 import { Badge } from "@/components/ui/badge";
 
 export interface IssueCardHeaderProps {

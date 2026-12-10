@@ -34,6 +34,7 @@ import { useIssue } from "@/hooks/issue";
 import { queryKeys } from "@/hooks/keys";
 import { updateIssue } from "@/lib/actions/issue";
 import { getFieldError } from "@/lib/utils/form";
+import { format, parseISO } from "date-fns";
 
 export interface IssueUpdateTarget {
   id: string;
@@ -122,7 +123,7 @@ const IssueUpdateFormBody = ({
   const initialTitle = issue.title;
   const initialDescription =
     issue.description ?? issueDetails?.description ?? "";
-  const initialDeadline = issue.deadline ? new Date(issue.deadline) : undefined;
+  const initialDeadline = issue.deadline ? parseISO(issue.deadline) : undefined;
 
   const [title, setTitle] = useState(initialTitle);
   const [description, setDescription] = useState(initialDescription);
@@ -168,15 +169,15 @@ const IssueUpdateFormBody = ({
     }
   }, [state, queryClient, workspaceId, issue.id, onSuccess]);
 
-  const initialDeadlineIso = initialDeadline
-    ? initialDeadline.toISOString()
+  const initialDeadlineDate = initialDeadline
+    ? format(initialDeadline, "yyyy-MM-dd")
     : "";
-  const currentDeadlineIso = deadline ? deadline.toISOString() : "";
+  const currentDeadlineDate = deadline ? format(deadline, "yyyy-MM-dd") : "";
 
   const isTitleUnchanged = title.trim() === initialTitle.trim();
   const isDescriptionUnchanged =
     description.trim() === initialDescription.trim();
-  const isDeadlineUnchanged = currentDeadlineIso === initialDeadlineIso;
+  const isDeadlineUnchanged = currentDeadlineDate === initialDeadlineDate;
 
   const isClean =
     isTitleUnchanged && isDescriptionUnchanged && isDeadlineUnchanged;
@@ -192,7 +193,7 @@ const IssueUpdateFormBody = ({
       <input
         type="hidden"
         name={isDeadlineUnchanged ? undefined : "deadline"}
-        value={currentDeadlineIso}
+        value={currentDeadlineDate}
       />
 
       <FieldGroup>

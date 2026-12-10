@@ -1,7 +1,7 @@
 import { uniqueIndex, pgTable, check } from "drizzle-orm/pg-core";
 import { timestamp } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
-import { text, uuid } from "drizzle-orm/pg-core";
+import { text, uuid, date } from "drizzle-orm/pg-core";
 import { sections } from "./sections.js";
 import { users } from "./users.js";
 import {
@@ -30,7 +30,7 @@ export const issues = pgTable(
         onDelete: "set null",
       }),
     position: fractionalKey("position").notNull(),
-    deadline: timestamp({ withTimezone: true }),
+    deadline: date("deadline", { mode: "string" }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },

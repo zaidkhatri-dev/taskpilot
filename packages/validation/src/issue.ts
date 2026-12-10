@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  dateSchema,
+  deadlineSchema,
   descriptionSchema,
   idSchema,
   nameSchema200,
@@ -12,7 +12,7 @@ export const createIssueSchema = z.object({
   sectionId: idSchema.shape.id,
   title: nameSchema200,
   description: descriptionSchema,
-  deadline: dateSchema,
+  deadline: deadlineSchema,
   assignedToId: nullableIdSchema,
 });
 
@@ -46,5 +46,5 @@ export const assignIssueSchema = z.discriminatedUnion("action", [
 export const updateIssueSchema = issueParamsSchema.extend({
   title: nameSchema200.optional(),
   description: descriptionSchema.optional(),
-  deadline: dateSchema.optional(),
+  deadline: deadlineSchema.optional(),
 });

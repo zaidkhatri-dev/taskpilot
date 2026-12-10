@@ -49,26 +49,16 @@ export const descriptionSchema = z
   .transform((v) => (v === "" ? null : v))
   .nullable();
 
-export const dateSchema = z
-  .string("Invalid date format")
+export const deadlineSchema = z
+  .string()
   .trim()
   .transform((v) => (v === "" ? null : v))
-  .pipe(
-    z
-      .union([
-        z.iso.date("Invalid date format"),
-        z.iso.datetime({ offset: true, error: "Invalid date format" }),
-      ])
-      .transform((v) =>
-        /^\d{4}-\d{2}-\d{2}$/.test(v)
-          ? new Date(`${v}T00:00:00.000Z`)
-          : new Date(v),
-      )
-      .nullable(),
-  )
-  .nullable();
+  .nullable()
+  .pipe(z.iso.date("Invalid date format").nullable());
 
 export const nullableIdSchema = z
-  .uuid("Invalid ID format")
+  .string()
+  .trim()
   .transform((v) => (v === "" ? null : v))
-  .nullable();
+  .nullable()
+  .pipe(z.uuid("Invalid ID format").nullable());

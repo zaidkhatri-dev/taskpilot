@@ -1,3 +1,5 @@
+import { format, parseISO } from "date-fns";
+
 export const formatName = (name?: string | null): string => {
   if (!name) return "";
 
@@ -18,19 +20,12 @@ export const formatDate = (date?: Date | string): string => {
   });
 };
 
-export const toLocalDate = (date: Date | string): Date => {
-  const d = typeof date === "string" ? new Date(date) : date;
-  return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-};
-
-export const formatShortDate = (date?: Date | string | null): string => {
+export const formatShortDate = (date?: string | null): string => {
   if (!date) return "";
-  return toLocalDate(date).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-  });
+  return format(parseISO(date), "MMM d");
 };
 
-export const isDatePast = (date: Date | string): boolean => {
-  return new Date(date) < new Date();
+export const isDatePast = (date: string): boolean => {
+  const today = format(new Date(), "yyyy-MM-dd");
+  return date < today;
 };

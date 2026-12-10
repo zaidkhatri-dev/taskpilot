@@ -21,7 +21,10 @@ export const createIssue = async (
     ...objFormData,
     description: objFormData.description ?? null,
     assignedToId: objFormData.assignedToId ?? null,
-    deadline: objFormData.deadline ?? null,
+    deadline:
+      typeof objFormData.deadline === "string" && objFormData.deadline !== ""
+        ? objFormData.deadline
+        : null,
   };
 
   const result = validateAction(normalizedFormData, createIssueSchema);
@@ -81,7 +84,13 @@ export const updateIssue = async (
       ? { description: objFormData.description ?? null }
       : {}),
     ...(formData.has("deadline")
-      ? { deadline: objFormData.deadline ?? null }
+      ? {
+          deadline:
+            typeof objFormData.deadline === "string" &&
+            objFormData.deadline !== ""
+              ? objFormData.deadline
+              : null,
+        }
       : {}),
   };
 

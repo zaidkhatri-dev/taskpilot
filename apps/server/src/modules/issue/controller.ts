@@ -123,10 +123,7 @@ export const assignIssueController = async (
     const response: AssignIssueResponse = {
       success: true,
       message: "Issue assigned successfully",
-      data: {
-        ...data,
-        deadline: data.deadline?.toISOString() ?? null,
-      },
+      data,
     };
 
     res.json(response);

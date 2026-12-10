@@ -166,7 +166,7 @@ export const updateIssue = async (
   values: {
     title?: string;
     description?: string | null;
-    deadline?: Date | null;
+    deadline?: string | null;
   },
 ) => {
   const [updated] = await dbClient
