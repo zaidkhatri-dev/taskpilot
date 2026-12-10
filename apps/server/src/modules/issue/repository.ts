@@ -4,7 +4,7 @@ import { sections } from "@repo/db/sections";
 import { boards } from "@repo/db/boards";
 import { users } from "@repo/db/users";
 import { alias } from "drizzle-orm/pg-core";
-import { eq, desc, and, sql } from "drizzle-orm";
+import { eq, desc, and, sql, inArray } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@repo/config/server";
 import type { CreateIssueParams } from "@/types/issue.js";
@@ -159,4 +159,52 @@ export const updateIssueAssignee = async (
     });
 
   return updated; // undefined means the card changed since it was read
+};
+
+export const updateIssue = async (
+  issueId: string,
+  values: {
+    title?: string;
+    description?: string | null;
+    deadline?: Date | null;
+  },
+) => {
+  const [updated] = await dbClient
+    .update(issues)
+    .set(values)
+    .where(eq(issues.id, issueId))
+    .returning({
+      id: issues.id,
+      title: issues.title,
+      description: issues.description,
+      position: issues.position,
+      deadline: issues.deadline,
+      assignedToId: issues.assignedToId,
+      createdById: issues.createdById,
+    });
+
+  return updated;
+};
+
+export const deleteIssue = async (issueId: string, workspaceId: string) => {
+  const [deleted] = await dbClient
+    .delete(issues)
+    .where(
+      and(
+        eq(issues.id, issueId),
+        inArray(
+          issues.sectionId,
+          dbClient
+            .select({ id: sections.id })
+            .from(sections)
+            .innerJoin(boards, eq(sections.boardId, boards.id))
+            .where(eq(boards.workspaceId, workspaceId)),
+        ),
+      ),
+    )
+    .returning({
+      id: issues.id,
+    });
+
+  return deleted;
 };

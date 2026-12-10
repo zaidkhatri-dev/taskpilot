@@ -4,16 +4,21 @@ import {
   issueParamsSchema,
   createIssueSchema,
   assignIssueBodySchema,
+  updateIssueSchema,
 } from "@repo/validation/issue";
 import {
   createIssueService,
   getIssueService,
   assignIssueService,
+  updateIssueService,
+  deleteIssueService,
 } from "./services.js";
 import type {
   CreateIssueResponse,
   GetIssueResponse,
   AssignIssueResponse,
+  UpdateIssueResponse,
+  DeleteIssueResponse,
 } from "@repo/shared/contracts/response/issue";
 
 export const createIssueController = async (
@@ -122,6 +127,77 @@ export const assignIssueController = async (
         ...data,
         deadline: data.deadline?.toISOString() ?? null,
       },
+    };
+
+    res.json(response);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateIssueController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { workspaceId, issueId } = req.params as GetTypeFromSchema<
+      typeof issueParamsSchema
+    >;
+
+    const { title, description, deadline } = req.body as GetTypeFromSchema<
+      typeof updateIssueSchema
+    >;
+
+    const userId = req.session.userId;
+
+    if (!userId) {
+      throw new Error("Unauthorized access");
+    }
+
+    const data = await updateIssueService(
+      issueId,
+      workspaceId,
+      userId,
+      title,
+      description,
+      deadline,
+    );
+
+    const response: UpdateIssueResponse = {
+      success: true,
+      message: "Issue updated successfully",
+      data,
+    };
+
+    res.json(response);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteIssueController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { workspaceId, issueId } = req.params as GetTypeFromSchema<
+      typeof issueParamsSchema
+    >;
+
+    const userId = req.session.userId;
+
+    if (!userId) {
+      throw new Error("Unauthorized access");
+    }
+
+    await deleteIssueService(issueId, workspaceId, userId);
+
+    const response: DeleteIssueResponse = {
+      success: true,
+      message: "Issue deleted successfully",
+      data: null,
     };
 
     res.json(response);

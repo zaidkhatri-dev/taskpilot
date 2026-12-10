@@ -4,7 +4,9 @@ import {
   createIssue,
   getIssue,
   getIssueById,
+  updateIssue,
   updateIssueAssignee,
+  deleteIssue,
 } from "./repository.js";
 import { AppError } from "@/errors/app-error.js";
 import {
@@ -12,6 +14,7 @@ import {
   canPerformAssignment,
 } from "@repo/shared/utility/issue";
 import { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
+import { isUnchanged } from "@/utils/miscellaneous.js";
 
 export const createIssueService = async (params: CreateIssueParams) => {
   const { assignedToId, workspaceId } = params;
@@ -97,4 +100,60 @@ export const assignIssueService = async (
   }
 
   return updated;
+};
+
+export const updateIssueService = async (
+  issueId: string,
+  workspaceId: string,
+  userId: string,
+  title?: string,
+  description?: string | null,
+  deadline?: Date | null,
+) => {
+  const existing = await getIssueById(issueId, workspaceId);
+  if (!existing) throw new AppError("Issue not found", 404);
+
+  if (existing.createdById !== userId) {
+    throw new AppError("You are not authorized to perform this action", 403);
+  }
+
+  if (isUnchanged({ title, description, deadline }, existing)) {
+    return {
+      ...existing,
+      deadline: existing.deadline?.toISOString() ?? null,
+    };
+  }
+
+  const updated = await updateIssue(issueId, {
+    title,
+    description,
+    deadline,
+  });
+
+  if (!updated) {
+    throw new AppError("Issue you are trying to update does not exists", 404);
+  }
+
+  return {
+    ...updated,
+    deadline: updated.deadline?.toISOString() ?? null,
+  };
+};
+
+export const deleteIssueService = async (
+  issueId: string,
+  workspaceId: string,
+  userId: string,
+) => {
+  const issue = await getIssueById(issueId, workspaceId);
+  if (!issue) throw new AppError("Issue not found", 404);
+
+  if (issue.createdById !== userId) {
+    throw new AppError("You are not authorized to perform this action", 403);
+  }
+
+  const deleted = await deleteIssue(issueId, workspaceId);
+  if (!deleted) {
+    throw new AppError("Issue you are trying to delete does not exists", 404);
+  }
 };

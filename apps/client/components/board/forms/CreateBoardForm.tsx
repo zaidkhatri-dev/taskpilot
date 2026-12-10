@@ -1,5 +1,6 @@
 "use client";
 
+import { DescriptionField } from "@/components/common/DescriptionField";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -150,31 +151,16 @@ function CreateBoardFormBody({
           </div>
         </Field>
 
-        <Field data-invalid={!!descriptionError}>
-          <FieldLabel htmlFor="description">Description</FieldLabel>
-          <Input
-            type="text"
-            id="description"
-            name="description"
-            autoComplete="off"
-            defaultValue={
-              state?.values?.description ? String(state.values.description) : ""
-            }
-            aria-invalid={!!descriptionError}
-            aria-describedby={
-              descriptionError ? "description-error" : "description-desc"
-            }
-          />
-          <div className="min-h-6">
-            {descriptionError ? (
-              <FieldError id="description-error">{descriptionError}</FieldError>
-            ) : (
-              <FieldDescription id="description-desc">
-                Enter a description for your board
-              </FieldDescription>
-            )}
-          </div>
-        </Field>
+        <DescriptionField
+          id="description"
+          name="description"
+          autoComplete="off"
+          defaultValue={
+            state?.values?.description ? String(state.values.description) : ""
+          }
+          error={descriptionError}
+          helperText="Enter a description for your board"
+        />
       </FieldGroup>
       <DialogFooter>
         <Button type="submit" className="w-full" disabled={isPending}>

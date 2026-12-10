@@ -42,3 +42,9 @@ export const assignIssueSchema = z.discriminatedUnion("action", [
   assignVariant.extend(issueParamsSchema.shape),
   unassignVariant.extend(issueParamsSchema.shape),
 ]);
+
+export const updateIssueSchema = issueParamsSchema.extend({
+  title: nameSchema200.optional(),
+  description: descriptionSchema.optional(),
+  deadline: dateSchema.optional(),
+});

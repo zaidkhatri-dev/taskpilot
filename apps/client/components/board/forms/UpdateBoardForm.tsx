@@ -9,6 +9,7 @@ import {
 } from "react";
 import { Edit } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
+import { DescriptionField } from "@/components/common/DescriptionField";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -195,40 +196,19 @@ function UpdateBoardFormBody({
           </div>
         </Field>
 
-        <Field data-invalid={!!descriptionError}>
-          <FieldLabel htmlFor={`board-description-${board.id}`}>
-            Description
-          </FieldLabel>
-          <Input
-            type="text"
-            id={`board-description-${board.id}`}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            autoComplete="off"
-            aria-invalid={!!descriptionError}
-            aria-describedby={
-              descriptionError
-                ? `board-description-${board.id}-error`
-                : `board-description-${board.id}-desc`
-            }
-            name={
-              description.trim() !== initialDescription
-                ? "description"
-                : undefined
-            }
-          />
-          <div className="min-h-6">
-            {descriptionError ? (
-              <FieldError id={`board-description-${board.id}-error`}>
-                {descriptionError}
-              </FieldError>
-            ) : (
-              <FieldDescription id={`board-description-${board.id}-desc`}>
-                Enter a description for your board
-              </FieldDescription>
-            )}
-          </div>
-        </Field>
+        <DescriptionField
+          id={`board-description-${board.id}`}
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          autoComplete="off"
+          name={
+            description.trim() !== initialDescription
+              ? "description"
+              : undefined
+          }
+          error={descriptionError}
+          helperText="Enter a description for your board"
+        />
       </FieldGroup>
       <DialogFooter>
         <Button

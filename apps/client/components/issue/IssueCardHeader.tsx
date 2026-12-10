@@ -1,14 +1,20 @@
 "use client";
 
-import { Ellipsis } from "lucide-react";
 import { cn } from "cn";
 import { formatShortDate, isDatePast } from "@/lib/utils/formatting";
+import { IssueActionMenu } from "@/components/issue/IssueActionMenu";
+import type { IssueUpdateTarget } from "@/components/issue/forms/IssueUpdateForm";
 
 export interface IssueCardHeaderProps {
-  deadline: string | null;
+  workspaceId: string;
+  issue: IssueUpdateTarget;
 }
 
-export const IssueCardHeader = ({ deadline }: IssueCardHeaderProps) => {
+export const IssueCardHeader = ({
+  workspaceId,
+  issue,
+}: IssueCardHeaderProps) => {
+  const { deadline } = issue;
   const isOverdue = deadline ? isDatePast(deadline) : false;
 
   return (
@@ -25,7 +31,7 @@ export const IssueCardHeader = ({ deadline }: IssueCardHeaderProps) => {
           </span>
         )}
       </div>
-      <Ellipsis className="size-4 text-muted-foreground" />
+      <IssueActionMenu workspaceId={workspaceId} issue={issue} />
     </div>
   );
 };

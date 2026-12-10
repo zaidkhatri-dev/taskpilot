@@ -117,14 +117,6 @@
         "typescript": "^7.0.2",
       },
     },
-    "packages/contracts": {
-      "name": "@repo/shared",
-      "devDependencies": {
-        "@repo/typescript-config": "workspace:*",
-        "@types/bun": "latest",
-        "typescript": "^7.0.2",
-      },
-    },
     "packages/db": {
       "name": "@repo/db",
       "dependencies": {
@@ -182,6 +174,14 @@
         "@repo/typescript-config": "workspace:*",
         "@types/ioredis": "^5.0.0",
         "@types/redis": "^4.0.11",
+        "typescript": "^7.0.2",
+      },
+    },
+    "packages/shared": {
+      "name": "@repo/shared",
+      "devDependencies": {
+        "@repo/typescript-config": "workspace:*",
+        "@types/bun": "latest",
         "typescript": "^7.0.2",
       },
     },
@@ -755,7 +755,7 @@
 
     "@repo/redis": ["@repo/redis@workspace:packages/redis"],
 
-    "@repo/shared": ["@repo/shared@workspace:packages/contracts"],
+    "@repo/shared": ["@repo/shared@workspace:packages/shared"],
 
     "@repo/typescript-config": ["@repo/typescript-config@workspace:packages/typescript-config"],
 
