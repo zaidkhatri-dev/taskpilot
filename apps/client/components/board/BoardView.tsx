@@ -7,6 +7,7 @@ import { CreateSectionForm } from "@/components/section/forms/CreateSectionForm"
 import { BoardViewSkeleton } from "@/components/board/skeletons/BoardViewSkeleton";
 import { formatName } from "@/lib/utils/formatting";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { IssueInfoDialog } from "@/components/issue/IssueInfoDialog";
 
 export interface BoardViewProps {
   workspaceId: string;
@@ -29,7 +30,7 @@ export const BoardView = ({ workspaceId, boardId }: BoardViewProps) => {
   if (isError && !board) throw error;
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden">
+    <div className="relative flex flex-1 flex-col overflow-hidden">
       <header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b px-6">
         <h1 className="text-lg font-semibold tracking-tight text-foreground">
           {formatName(board?.board.name) ?? "Board"}
@@ -68,6 +69,10 @@ export const BoardView = ({ workspaceId, boardId }: BoardViewProps) => {
         )}
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
+
+      <div className="absolute right-4 bottom-4 z-10">
+        <IssueInfoDialog workspaceId={workspaceId} />
+      </div>
     </div>
   );
 };
