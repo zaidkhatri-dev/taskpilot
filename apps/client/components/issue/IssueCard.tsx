@@ -45,7 +45,7 @@ export const IssueCard = ({ issue, workspaceId }: IssueCardProps) => {
           <div className="mt-auto flex items-center justify-start">
             <Badge
               variant="outline"
-              className="font-normal text-muted-foreground"
+              className="border-amber-500/30 bg-amber-500/10 font-normal text-amber-700 dark:text-amber-400"
             >
               Unassigned
             </Badge>

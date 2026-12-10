@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { formatShortDate, isDatePast } from "@/lib/utils/formatting";
 import { IssueActionMenu } from "@/components/issue/IssueActionMenu";
 import type { IssueUpdateTarget } from "@/components/issue/forms/IssueUpdateForm";
+import { Badge } from "@/components/ui/badge";
 
 export interface IssueCardHeaderProps {
   workspaceId: string;
@@ -20,7 +21,7 @@ export const IssueCardHeader = ({
   return (
     <div className="flex items-center justify-between min-w-0">
       <div className="flex items-center gap-1.5">
-        {deadline && (
+        {deadline ? (
           <span
             className={cn(
               "shrink-0 text-xs font-medium",
@@ -29,6 +30,15 @@ export const IssueCardHeader = ({
           >
             {formatShortDate(deadline)}
           </span>
+        ) : (
+          <div className="mt-auto flex items-center justify-start">
+            <Badge
+              variant="outline"
+              className="font-normal text-muted-foreground"
+            >
+              No deadline
+            </Badge>
+          </div>
         )}
       </div>
       <IssueActionMenu workspaceId={workspaceId} issue={issue} />
