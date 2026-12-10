@@ -66,6 +66,7 @@ export const removeUserFromWorkspace = async (
       .update(issues)
       .set({
         assignedToId: null,
+        createdById: null,
       })
       .where(
         and(

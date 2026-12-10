@@ -9,12 +9,11 @@ import {
   type AssignIssuePayload,
 } from "@/lib/services/issue";
 import { useMe } from "@/hooks/user";
-import { useWorkspacePermission, useWorkspaceRole } from "@/hooks/workspace";
+import { useWorkspaceRole } from "@/hooks/workspace";
 import { toast } from "@/components/ui/toast";
-import {
-  canPerformAssignment,
-  resolveAssignmentScenario,
-} from "@repo/shared/utility/issue";
+import { getAssignmentCapabilities } from "@repo/shared/utility/issue";
+import { checkPermission } from "@repo/shared/utility/workspace";
+import { useMemo } from "react";
 
 export const useIssue = (
   workspaceId: string,
@@ -129,59 +128,27 @@ export const useAssignIssue = () => {
   });
 };
 
+const NO_ASSIGNMENT = {
+  canAssignSelf: false,
+  canAssignOther: false,
+  canUnassign: false,
+} as const;
+
 export const useIssueAssignmentPermissions = (
   workspaceId: string | undefined,
-  issue: {
-    createdById?: string;
-    assignedTo?: { id: string } | null;
-  },
+  issue: { createdById?: string | null; assignedTo?: { id: string } | null },
 ) => {
   const { data: me } = useMe();
   const role = useWorkspaceRole(workspaceId);
-  const hasAssignPermission = useWorkspacePermission(
-    workspaceId,
-    "issue:assign",
-  );
 
-  if (!hasAssignPermission || !role || !me?.id) {
-    return {
-      canAssignSelf: false,
-      canAssignOther: false,
-      canAssign: false,
-      canUnassign: false,
-    };
-  }
+  const meId = me?.id;
+  const createdById = issue.createdById ?? null;
+  const assignedToId = issue.assignedTo?.id ?? null;
 
-  const currentAssigneeId = issue.assignedTo?.id ?? null;
-  const relation = {
-    isCreator: Boolean(issue.createdById && me.id === issue.createdById),
-    isAssignee: currentAssigneeId === me.id,
-  };
-
-  const selfScenario = resolveAssignmentScenario(
-    me.id,
-    me.id,
-    currentAssigneeId,
-  );
-  const canAssignSelf = selfScenario
-    ? canPerformAssignment(role, selfScenario, relation)
-    : false;
-
-  const canAssignOther = canPerformAssignment(role, "assign:other", relation);
-
-  const unassignScenario = resolveAssignmentScenario(
-    null,
-    me.id,
-    currentAssigneeId,
-  );
-  const canUnassign = unassignScenario
-    ? canPerformAssignment(role, unassignScenario, relation)
-    : false;
-
-  return {
-    canAssignSelf,
-    canAssignOther,
-    canAssign: canAssignSelf || canAssignOther,
-    canUnassign,
-  };
+  return useMemo(() => {
+    if (!meId || !role || !checkPermission("issue:assign", role)) {
+      return NO_ASSIGNMENT;
+    }
+    return getAssignmentCapabilities(role, meId, { createdById, assignedToId });
+  }, [meId, role, createdById, assignedToId]);
 };

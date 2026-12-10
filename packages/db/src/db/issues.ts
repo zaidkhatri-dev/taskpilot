@@ -24,11 +24,9 @@ export const issues = pgTable(
     assignedToId: uuid("assigned_to_id").references(() => users.id, {
       onDelete: "set null",
     }),
-    createdById: uuid("created_by_id")
-      .notNull()
-      .references(() => users.id, {
-        onDelete: "set null",
-      }),
+    createdById: uuid("created_by_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
     position: fractionalKey("position").notNull(),
     deadline: date("deadline", { mode: "string" }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),

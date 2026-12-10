@@ -122,7 +122,7 @@ export const assignIssueController = async (
 
     const response: AssignIssueResponse = {
       success: true,
-      message: "Issue assigned successfully",
+      message: "Issue assignment modified successfully",
       data,
     };
 

@@ -7,7 +7,7 @@ interface IssueItem {
   position: string;
   assignedToId: string | null;
   deadline: string | null;
-  createdById: string;
+  createdById: string | null;
 }
 
 interface GetIssueItem {
@@ -27,7 +27,7 @@ interface GetIssueItem {
     firstName: string | null;
     lastName: string | null;
     avatarId: string | null;
-  };
+  } | null;
 }
 
 export type GetIssueResponse = ApiResponse<GetIssueItem>;

@@ -26,8 +26,7 @@ import { useDebounce } from "@/hooks/use-debounce";
 import { useMe } from "@/hooks/user";
 import { useWorkspaceAllUsers } from "@/hooks/workspace";
 import type { WorkspaceAllUsers } from "@repo/shared/contracts/response/workspace";
-import { cn } from "cn";
-import { Check, ChevronsUpDown, X } from "lucide-react";
+import { ChevronsUpDown, X } from "lucide-react";
 import { useState } from "react";
 
 interface AssigneeFieldProps {
@@ -159,6 +158,7 @@ export const AssigneeField = ({
                           <CommandItem
                             key={user.userId}
                             value={user.userId}
+                            data-checked={value?.userId === user.userId}
                             onSelect={() => {
                               onChange(
                                 allowUnassign && user.userId === value?.userId
@@ -178,14 +178,6 @@ export const AssigneeField = ({
                                   ? " (You)"
                                   : undefined
                               }
-                            />
-                            <Check
-                              className={cn(
-                                "ml-auto size-4",
-                                value?.userId === user.userId
-                                  ? "opacity-100"
-                                  : "opacity-0",
-                              )}
                             />
                           </CommandItem>
                         ))}

@@ -1,5 +1,5 @@
 import {
-  AssignmentScenario,
+  type AssignmentScenario,
   ASSIGNMENT_PERMISSIONS,
 } from "../contracts/permissions/issue.js";
 import type { WorkspaceMembershipRoles } from "../contracts/permissions/roles.js";
@@ -47,4 +47,31 @@ export const canModifyIssue = (
   return (
     role === "owner" || role === "admin" || (role === "member" && isCreator)
   );
+};
+
+export const getAssignmentCapabilities = (
+  role: WorkspaceMembershipRoles,
+  actorId: string,
+  issue: { createdById: string | null; assignedToId: string | null },
+) => {
+  const relation = {
+    isCreator: issue.createdById === actorId,
+    isAssignee: issue.assignedToId === actorId,
+  };
+
+  // True only when the change is real AND the rules allow it
+  const can = (targetId: string | null) => {
+    const scenario = resolveAssignmentScenario(
+      targetId,
+      actorId,
+      issue.assignedToId,
+    );
+    return scenario ? canPerformAssignment(role, scenario, relation) : false;
+  };
+
+  const canAssignSelf = can(actorId);
+  const canAssignOther = canPerformAssignment(role, "assign:other", relation);
+  const canUnassign = can(null);
+
+  return { canAssignSelf, canAssignOther, canUnassign };
 };

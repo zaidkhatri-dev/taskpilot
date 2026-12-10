@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { Edit, MoreHorizontal, Trash, UserMinus, UserPlus } from "lucide-react";
 
 import {
@@ -26,7 +26,7 @@ import {
   useDeleteIssue,
   useIssueAssignmentPermissions,
 } from "@/hooks/issue";
-import { useWorkspacePermission, useWorkspaceRole } from "@/hooks/workspace";
+import { useWorkspaceRole, useWorkspacePermission } from "@/hooks/workspace";
 import { canModifyIssue } from "@repo/shared/utility/issue";
 
 type ActiveDialog = "assign" | "edit" | "delete" | null;
@@ -56,87 +56,100 @@ export const IssueActionMenu = ({
 }: IssueActionMenuProps) => {
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
 
+  // All hooks run before any early return
   const { data: me } = useMe();
-  const isCreator = Boolean(
-    me?.id && issue.createdById && me.id === issue.createdById,
-  );
-
   const role = useWorkspaceRole(workspaceId);
+  const hasUpdatePermission = useWorkspacePermission(
+    workspaceId,
+    "issue:update",
+  );
+  const hasDeletePermission = useWorkspacePermission(
+    workspaceId,
+    "issue:delete",
+  );
+  const { canAssignSelf, canAssignOther, canUnassign } =
+    useIssueAssignmentPermissions(workspaceId, issue);
+  const { mutate: assignIssue, isPending: isAssigning } = useAssignIssue();
+  const { mutate: deleteIssue, isPending: isDeleting } = useDeleteIssue();
+
   if (!role) return null;
 
-  const canUpdateIssue =
-    useWorkspacePermission(workspaceId, "issue:update") &&
-    canModifyIssue(role, isCreator);
-  const canDeleteIssue =
-    useWorkspacePermission(workspaceId, "issue:delete") &&
-    canModifyIssue(role, isCreator);
+  const meId = me?.id;
+  const isCreator = Boolean(
+    meId && issue.createdById && meId === issue.createdById,
+  );
 
-  const { canAssignSelf, canAssignOther, canAssign, canUnassign } =
-    useIssueAssignmentPermissions(workspaceId, issue);
+  const canUpdateIssue = hasUpdatePermission && canModifyIssue(role, isCreator);
+  const canDeleteIssue = hasDeletePermission && canModifyIssue(role, isCreator);
 
-  const { mutate: assignIssueMutation, isPending: isAssigning } =
-    useAssignIssue();
-  const { mutate: deleteIssueMutation, isPending: isDeleting } =
-    useDeleteIssue();
+  const actions: ActionConfig[] = [];
 
-  if (!canAssign && !canUnassign && !canUpdateIssue && !canDeleteIssue) {
-    return null;
+  if (canAssignOther) {
+    // Can choose someone: open the picker
+    actions.push({
+      id: "assign",
+      menuLabel: issue.assignedTo ? "Reassign issue" : "Assign issue",
+      icon: <UserPlus />,
+      closeOnClick: false,
+      onSelect: () => setActiveDialog("assign"),
+    });
+  } else if (canAssignSelf && meId) {
+    // Only option is yourself: skip the dialog
+    actions.push({
+      id: "assign",
+      menuLabel: "Assign to me",
+      icon: <UserPlus />,
+      closeOnClick: true,
+      disabled: isAssigning,
+      onSelect: () =>
+        assignIssue({
+          workspaceId,
+          issueId: issue.id,
+          action: "assign",
+          assignToId: meId,
+        }),
+    });
   }
 
-  const actions: ActionConfig[] = [
-    ...(canAssign
-      ? [
-          {
-            id: "assign" as const,
-            menuLabel: "Assign issue",
-            icon: <UserPlus />,
-            closeOnClick: false,
-            onSelect: () => setActiveDialog("assign"),
-          },
-        ]
-      : []),
-    ...(canUnassign
-      ? [
-          {
-            id: "unassign" as const,
-            menuLabel: "Unassign issue",
-            icon: <UserMinus />,
-            closeOnClick: true,
-            disabled: isAssigning,
-            onSelect: () =>
-              assignIssueMutation({
-                workspaceId,
-                issueId: issue.id,
-                action: "unassign",
-                assignToId: null,
-              }),
-          },
-        ]
-      : []),
-    ...(canUpdateIssue
-      ? [
-          {
-            id: "edit" as const,
-            menuLabel: "Edit issue",
-            icon: <Edit />,
-            closeOnClick: false,
-            onSelect: () => setActiveDialog("edit"),
-          },
-        ]
-      : []),
-    ...(canDeleteIssue
-      ? [
-          {
-            id: "delete" as const,
-            menuLabel: "Delete issue",
-            icon: <Trash />,
-            menuVariant: "destructive" as const,
-            closeOnClick: false,
-            onSelect: () => setActiveDialog("delete"),
-          },
-        ]
-      : []),
-  ];
+  if (canUnassign) {
+    actions.push({
+      id: "unassign",
+      menuLabel: "Unassign issue",
+      icon: <UserMinus />,
+      closeOnClick: true,
+      disabled: isAssigning,
+      onSelect: () =>
+        assignIssue({
+          workspaceId,
+          issueId: issue.id,
+          action: "unassign",
+          assignToId: null,
+        }),
+    });
+  }
+
+  if (canUpdateIssue) {
+    actions.push({
+      id: "edit",
+      menuLabel: "Edit issue",
+      icon: <Edit />,
+      closeOnClick: false,
+      onSelect: () => setActiveDialog("edit"),
+    });
+  }
+
+  if (canDeleteIssue) {
+    actions.push({
+      id: "delete",
+      menuLabel: "Delete issue",
+      icon: <Trash />,
+      menuVariant: "destructive",
+      closeOnClick: false,
+      onSelect: () => setActiveDialog("delete"),
+    });
+  }
+
+  if (actions.length === 0) return null;
 
   return (
     <div
@@ -154,7 +167,7 @@ export const IssueActionMenu = ({
 
         <DropdownMenuContent align="end">
           {actions.map((action, index) => (
-            <div key={action.id}>
+            <Fragment key={action.id}>
               {index > 0 && <DropdownMenuSeparator />}
               <DropdownMenuItem
                 variant={action.menuVariant}
@@ -165,12 +178,12 @@ export const IssueActionMenu = ({
                 {action.icon}
                 {action.menuLabel}
               </DropdownMenuItem>
-            </div>
+            </Fragment>
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {canAssign && (
+      {canAssignOther && (
         <AssignIssueDialog
           workspaceId={workspaceId}
           issueId={issue.id}
@@ -203,11 +216,9 @@ export const IssueActionMenu = ({
           confirmVariant="destructive"
           isPending={isDeleting}
           onConfirm={(close) => {
-            deleteIssueMutation(
+            deleteIssue(
               { workspaceId, issueId: issue.id },
-              {
-                onSuccess: () => close(),
-              },
+              { onSuccess: () => close() },
             );
           }}
           isNativeButton={false}
