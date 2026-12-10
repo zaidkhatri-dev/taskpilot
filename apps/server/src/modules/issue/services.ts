@@ -12,6 +12,7 @@ import { AppError } from "@/errors/app-error.js";
 import {
   resolveAssignmentScenario,
   canPerformAssignment,
+  canModifyIssue,
 } from "@repo/shared/utility/issue";
 import { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
 import { isUnchanged } from "@/utils/miscellaneous.js";
@@ -100,6 +101,7 @@ export const updateIssueService = async (
   issueId: string,
   workspaceId: string,
   userId: string,
+  role: WorkspaceMembershipRoles,
   title?: string,
   description?: string | null,
   deadline?: string | null,
@@ -107,7 +109,8 @@ export const updateIssueService = async (
   const existing = await getIssueById(issueId, workspaceId);
   if (!existing) throw new AppError("Issue not found", 404);
 
-  if (existing.createdById !== userId) {
+  const isCreator = existing.createdById === userId;
+  if (!canModifyIssue(role, isCreator)) {
     throw new AppError("You are not authorized to perform this action", 403);
   }
 
@@ -132,11 +135,13 @@ export const deleteIssueService = async (
   issueId: string,
   workspaceId: string,
   userId: string,
+  role: WorkspaceMembershipRoles,
 ) => {
   const issue = await getIssueById(issueId, workspaceId);
   if (!issue) throw new AppError("Issue not found", 404);
 
-  if (issue.createdById !== userId) {
+  const isCreator = issue.createdById === userId;
+  if (!canModifyIssue(role, isCreator)) {
     throw new AppError("You are not authorized to perform this action", 403);
   }
 

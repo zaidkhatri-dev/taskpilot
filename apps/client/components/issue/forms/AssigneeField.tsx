@@ -35,6 +35,9 @@ interface AssigneeFieldProps {
   value: WorkspaceAllUsers | null;
   onChange: (user: WorkspaceAllUsers | null) => void;
   error?: string;
+  canAssignSelf?: boolean;
+  canAssignOther?: boolean;
+  allowUnassign?: boolean;
 }
 
 export const AssigneeField = ({
@@ -42,6 +45,9 @@ export const AssigneeField = ({
   value,
   onChange,
   error,
+  canAssignSelf = true,
+  canAssignOther = true,
+  allowUnassign = true,
 }: AssigneeFieldProps) => {
   const [open, setOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -56,14 +62,36 @@ export const AssigneeField = ({
   } = useWorkspaceAllUsers(
     workspaceId,
     debouncedSearch.trim() || undefined,
-    open,
+    open && canAssignOther,
   );
 
   if (isError && usersError) throw usersError;
 
-  const users = rawUsers.filter((user): user is WorkspaceAllUsers =>
-    Boolean(user),
-  );
+  const selfOption: WorkspaceAllUsers | null = currentUser
+    ? {
+        userId: currentUser.id,
+        firstName: currentUser.firstName,
+        lastName: currentUser.lastName,
+        avatarId: currentUser.avatarId,
+      }
+    : null;
+
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const matchesSelfSearch =
+    !normalizedSearch ||
+    `${selfOption?.firstName ?? ""} ${selfOption?.lastName ?? ""}`
+      .trim()
+      .toLowerCase()
+      .includes(normalizedSearch);
+
+  const users = canAssignOther
+    ? rawUsers.filter(
+        (user): user is WorkspaceAllUsers =>
+          Boolean(user) && (canAssignSelf || user.userId !== currentUser?.id),
+      )
+    : canAssignSelf && selfOption && matchesSelfSearch
+      ? [selfOption]
+      : [];
 
   return (
     <Field data-invalid={!!error}>
@@ -108,7 +136,7 @@ export const AssigneeField = ({
               />
               <ScrollArea className="h-32 -mr-1 pr-2">
                 <CommandList className="max-h-none overflow-visible">
-                  {isLoading ? (
+                  {canAssignOther && isLoading ? (
                     <div className="py-6 text-center text-sm text-muted-foreground">
                       Loading...
                     </div>
@@ -116,7 +144,7 @@ export const AssigneeField = ({
                     <>
                       <CommandEmpty>No members found.</CommandEmpty>
                       <CommandGroup>
-                        {value && (
+                        {allowUnassign && value && (
                           <CommandItem
                             value="unassigned"
                             onSelect={() => {
@@ -133,7 +161,9 @@ export const AssigneeField = ({
                             value={user.userId}
                             onSelect={() => {
                               onChange(
-                                user.userId === value?.userId ? null : user,
+                                allowUnassign && user.userId === value?.userId
+                                  ? null
+                                  : user,
                               );
                               setOpen(false);
                             }}
@@ -167,7 +197,7 @@ export const AssigneeField = ({
             </Command>
           </PopoverContent>
         </Popover>
-        {value && (
+        {allowUnassign && value && (
           <Button
             type="button"
             variant="ghost"

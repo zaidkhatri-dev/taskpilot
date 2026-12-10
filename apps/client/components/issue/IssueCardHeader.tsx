@@ -2,13 +2,15 @@
 
 import { cn } from "cn";
 import { formatShortDate, isDatePast } from "@/lib/utils/formatting";
-import { IssueActionMenu } from "@/components/issue/IssueActionMenu";
-import type { IssueUpdateTarget } from "@/components/issue/forms/UpdateIssueForm";
+import {
+  IssueActionMenu,
+  type IssueActionTarget,
+} from "@/components/issue/IssueActionMenu";
 import { Badge } from "@/components/ui/badge";
 
 export interface IssueCardHeaderProps {
   workspaceId: string;
-  issue: IssueUpdateTarget;
+  issue: IssueActionTarget;
 }
 
 export const IssueCardHeader = ({

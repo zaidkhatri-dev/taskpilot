@@ -20,7 +20,7 @@ export const ASSIGNMENT_PERMISSIONS: Readonly<
   >
 > = {
   "assign:self-unassigned": { owner: "any", admin: "any", member: "any" },
-  "assign:self-takeover": { owner: "any", admin: "any" },
+  "assign:self-takeover": { owner: "any", admin: "any", member: ["creator"] },
   "assign:other": {
     owner: "any",
     admin: "any",

@@ -39,3 +39,12 @@ export const canPerformAssignment = (
     (rule.includes("assignee") && relation.isAssignee)
   );
 };
+
+export const canModifyIssue = (
+  role: WorkspaceMembershipRoles,
+  isCreator: boolean,
+): boolean => {
+  return (
+    role === "owner" || role === "admin" || (role === "member" && isCreator)
+  );
+};

@@ -152,10 +152,16 @@ export const updateIssueController = async (
       throw new Error("Unauthorized access");
     }
 
+    const role = req.workspaceRole;
+    if (!role) {
+      throw new Error("Workspace role not found");
+    }
+
     const data = await updateIssueService(
       issueId,
       workspaceId,
       userId,
+      role,
       title,
       description,
       deadline,
@@ -189,7 +195,12 @@ export const deleteIssueController = async (
       throw new Error("Unauthorized access");
     }
 
-    await deleteIssueService(issueId, workspaceId, userId);
+    const role = req.workspaceRole;
+    if (!role) {
+      throw new Error("Workspace role not found");
+    }
+
+    await deleteIssueService(issueId, workspaceId, userId, role);
 
     const response: DeleteIssueResponse = {
       success: true,
