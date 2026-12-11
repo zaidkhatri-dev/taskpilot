@@ -5,6 +5,7 @@ import type {
   AssignIssueResponse,
   DeleteIssueResponse,
   GetIssueResponse,
+  MoveIssueResponse,
 } from "@repo/shared/contracts/response/issue";
 
 export type AssignIssuePayload =
@@ -67,6 +68,38 @@ export const assignIssue = async (
     );
 
     const result: AssignIssueResponse = await response.json();
+    return result;
+  } catch (error) {
+    throw new Error("Network error, please try again later.", { cause: error });
+  }
+};
+
+export const moveIssue = async (
+  workspaceId: string,
+  issueId: string,
+  sectionId: string,
+  beforeIssueId: string | null,
+  afterIssueId: string | null,
+) => {
+  try {
+    const response = await fetch(
+      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}/move`,
+      {
+        method: "POST",
+        credentials: "include",
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          sectionId,
+          beforeIssueId,
+          afterIssueId,
+        }),
+      },
+    );
+
+    const result: MoveIssueResponse = await response.json();
     return result;
   } catch (error) {
     throw new Error("Network error, please try again later.", { cause: error });

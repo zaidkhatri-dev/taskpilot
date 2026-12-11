@@ -1,7 +1,10 @@
 import { cn } from "cn";
-import { formatShortDate, isDatePast } from "@/lib/utils/formatting";
+import {
+  formatName,
+  formatShortDate,
+  isDatePast,
+} from "@/lib/utils/formatting";
 import type { GetIssueResponse } from "@repo/shared/contracts/response/issue";
-import { Card, CardContent } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { UserIdentityCellWithoutEmail } from "@/components/workspace/UserIdentityCell";
 
@@ -16,11 +19,12 @@ export const IssueDetailContent = ({ issue }: IssueDetailContentProps) => {
 
   return (
     <ScrollArea className="-mr-4 max-h-[60vh] pr-4">
-      <Card className="w-full">
-        <CardContent className="space-y-6">
-          <section className="space-y-2">
+      <div className="space-y-6">
+        <section className="space-y-2">
             <h3 className="text-sm font-medium text-muted-foreground">Title</h3>
-            <p className="whitespace-pre-wrap text-sm">{issue.title}</p>
+            <p className="whitespace-pre-wrap text-sm">
+              {formatName(issue.title)}
+            </p>
           </section>
           <section className="space-y-2">
             <h3 className="text-sm font-medium text-muted-foreground">
@@ -54,8 +58,7 @@ export const IssueDetailContent = ({ issue }: IssueDetailContentProps) => {
             </h3>
             <UserIdentityCellWithoutEmail {...issue.createdBy} size="sm" />
           </section>
-        </CardContent>
-      </Card>
+      </div>
     </ScrollArea>
   );
 };

@@ -201,9 +201,6 @@ export const moveIssue = async (
   const neighborIds = [beforeIssueId, afterIssueId].filter(
     (id): id is string => id !== null,
   );
-  if (neighborIds.length === 0) {
-    return fail(400, "Neighbors required");
-  }
 
   return dbClient.transaction(async (tx) => {
     // 1. Containment: the moved issue must be in this workspace.
@@ -227,19 +224,21 @@ export const moveIssue = async (
     if (!targetSection) return fail(404, "Section not found");
 
     // 3. Load the neighbors, restricted to the target section.
-    const rows = await tx
-      .select({ id: issues.id, position: issues.position })
-      .from(issues)
-      .where(
-        and(
-          inArray(issues.id, neighborIds),
-          eq(issues.sectionId, sectionId),
-        ),
-      );
+    const positions = new Map<string, string>();
+    if (neighborIds.length > 0) {
+      const rows = await tx
+        .select({ id: issues.id, position: issues.position })
+        .from(issues)
+        .where(
+          and(inArray(issues.id, neighborIds), eq(issues.sectionId, sectionId)),
+        );
 
-    const positions = new Map(rows.map((r) => [r.id, r.position]));
-    if (positions.size !== new Set(neighborIds).size) {
-      return fail(404, "Neighbor issue not found");
+      for (const r of rows) {
+        positions.set(r.id, r.position);
+      }
+      if (positions.size !== new Set(neighborIds).size) {
+        return fail(404, "Neighbor issue not found");
+      }
     }
 
     const before = beforeIssueId ? positions.get(beforeIssueId)! : null;

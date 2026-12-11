@@ -49,16 +49,11 @@ export const updateIssueSchema = issueParamsSchema.extend({
   deadline: deadlineSchema.optional(),
 });
 
-export const moveIssueBodySchema = z
-  .object({
-    sectionId: idSchema.shape.id,
-    beforeIssueId: idSchema.shape.id.nullable(),
-    afterIssueId: idSchema.shape.id.nullable(),
-  })
-  .refine((data) => data.beforeIssueId || data.afterIssueId, {
-    message: "At least one of beforeIssueId or afterIssueId must be provided",
-    path: ["beforeIssueId", "afterIssueId"],
-  });
+export const moveIssueBodySchema = z.object({
+  sectionId: idSchema.shape.id,
+  beforeIssueId: idSchema.shape.id.nullable(),
+  afterIssueId: idSchema.shape.id.nullable(),
+});
 
 export const moveIssueSchema = issueParamsSchema.extend(
   moveIssueBodySchema.shape,

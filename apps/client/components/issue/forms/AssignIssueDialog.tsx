@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useParams } from "next/navigation";
 import type { WorkspaceAllUsers } from "@repo/shared/contracts/response/workspace";
 import { Button } from "@/components/ui/button";
 import {
@@ -82,6 +83,7 @@ const AssignIssueDialogBody = ({
       : null,
   );
 
+  const { boardId } = useParams<{ boardId: string }>();
   const { mutate: assignIssueMutation, isPending } = useAssignIssue();
 
   const isUnchanged = selectedUser?.userId === currentAssignee?.id;
@@ -93,6 +95,7 @@ const AssignIssueDialogBody = ({
     assignIssueMutation(
       {
         workspaceId,
+        boardId,
         issueId,
         action: "assign",
         assignToId: selectedUser.userId,

@@ -6,6 +6,7 @@ import {
   assignIssue,
   deleteIssue,
   getIssue,
+  moveIssue,
   type AssignIssuePayload,
 } from "@/lib/services/issue";
 import { useMe } from "@/hooks/user";
@@ -41,6 +42,56 @@ export const useIssue = (
   });
 };
 
+export const useMoveIssue = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({
+      workspaceId,
+      issueId,
+      sectionId,
+      beforeIssueId,
+      afterIssueId,
+    }: {
+      workspaceId: string;
+      boardId: string;
+      issueId: string;
+      sectionId: string;
+      beforeIssueId: string | null;
+      afterIssueId: string | null;
+    }) => {
+      const result = await moveIssue(
+        workspaceId,
+        issueId,
+        sectionId,
+        beforeIssueId,
+        afterIssueId,
+      );
+
+      if (!result.success) {
+        throw new Error(result.message);
+      }
+
+      return result;
+    },
+    onSuccess: (_result, { workspaceId, boardId }) => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.boards.scope(workspaceId, boardId),
+      });
+    },
+    onError: (error, { workspaceId, boardId }) => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.boards.scope(workspaceId, boardId),
+      });
+
+      toast.add({
+        description: error.message || "Failed to move issue",
+        type: "error",
+      });
+    },
+  });
+};
+
 export const useDeleteIssue = () => {
   const queryClient = useQueryClient();
 
@@ -50,6 +101,7 @@ export const useDeleteIssue = () => {
       issueId,
     }: {
       workspaceId: string;
+      boardId: string;
       issueId: string;
     }) => {
       const result = await deleteIssue(workspaceId, issueId);
@@ -60,12 +112,12 @@ export const useDeleteIssue = () => {
 
       return result;
     },
-    onSuccess: (result, { workspaceId, issueId }) => {
+    onSuccess: (result, { workspaceId, boardId, issueId }) => {
       queryClient.removeQueries({
         queryKey: queryKeys.issues.scope(workspaceId, issueId),
       });
       queryClient.invalidateQueries({
-        queryKey: queryKeys.boards.all(workspaceId),
+        queryKey: queryKeys.boards.scope(workspaceId, boardId),
       });
 
       toast.add({
@@ -92,6 +144,7 @@ export const useAssignIssue = () => {
       ...payload
     }: {
       workspaceId: string;
+      boardId: string;
       issueId: string;
     } & AssignIssuePayload) => {
       const result = await assignIssue(workspaceId, issueId, payload);
@@ -102,12 +155,12 @@ export const useAssignIssue = () => {
 
       return result;
     },
-    onSuccess: (result, { workspaceId, issueId, action }) => {
+    onSuccess: (result, { workspaceId, boardId, issueId, action }) => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.issues.scope(workspaceId, issueId),
       });
       queryClient.invalidateQueries({
-        queryKey: queryKeys.boards.all(workspaceId),
+        queryKey: queryKeys.boards.scope(workspaceId, boardId),
       });
 
       toast.add({

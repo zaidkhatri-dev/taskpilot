@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState, type ReactNode } from "react";
+import { useParams } from "next/navigation";
 import { Edit, MoreHorizontal, Trash, UserMinus, UserPlus } from "lucide-react";
 
 import {
@@ -57,6 +58,7 @@ export const IssueActionMenu = ({
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
 
   // All hooks run before any early return
+  const { boardId } = useParams<{ boardId: string }>();
   const { data: me } = useMe();
   const role = useWorkspaceRole(workspaceId);
   const hasUpdatePermission = useWorkspacePermission(
@@ -104,6 +106,7 @@ export const IssueActionMenu = ({
       onSelect: () =>
         assignIssue({
           workspaceId,
+          boardId,
           issueId: issue.id,
           action: "assign",
           assignToId: meId,
@@ -121,6 +124,7 @@ export const IssueActionMenu = ({
       onSelect: () =>
         assignIssue({
           workspaceId,
+          boardId,
           issueId: issue.id,
           action: "unassign",
           assignToId: null,
@@ -217,7 +221,7 @@ export const IssueActionMenu = ({
           isPending={isDeleting}
           onConfirm={(close) => {
             deleteIssue(
-              { workspaceId, issueId: issue.id },
+              { workspaceId, boardId, issueId: issue.id },
               { onSuccess: () => close() },
             );
           }}

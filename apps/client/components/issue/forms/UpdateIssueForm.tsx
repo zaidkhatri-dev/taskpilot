@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import { Edit } from "lucide-react";
+import { useParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import {
@@ -112,6 +113,7 @@ const IssueUpdateFormBody = ({
   issue: IssueUpdateTarget;
   onSuccess: () => void;
 }) => {
+  const { boardId } = useParams<{ boardId: string }>();
   const queryClient = useQueryClient();
   const [state, formAction, isPending] = useActionState(updateIssue, null);
 
@@ -159,7 +161,7 @@ const IssueUpdateFormBody = ({
         queryKey: queryKeys.issues.scope(workspaceId, issue.id),
       });
       queryClient.invalidateQueries({
-        queryKey: queryKeys.boards.all(workspaceId),
+        queryKey: queryKeys.boards.scope(workspaceId, boardId),
       });
       onSuccess();
     } else if (state.message && !state.errors) {
@@ -168,7 +170,7 @@ const IssueUpdateFormBody = ({
         type: "error",
       });
     }
-  }, [state, queryClient, workspaceId, issue.id, onSuccess]);
+  }, [state, queryClient, workspaceId, boardId, issue.id, onSuccess]);
 
   const initialDeadlineDate = initialDeadline
     ? format(initialDeadline, "yyyy-MM-dd")

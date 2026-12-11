@@ -7,16 +7,27 @@ type Issue = Board["sections"][number]["issues"][number];
 
 export interface IssueListProps {
   issues: Issue[];
+  sectionId: string;
   workspaceId: string;
 }
 
-export const IssueList = ({ issues, workspaceId }: IssueListProps) => {
+export const IssueList = ({
+  issues,
+  sectionId,
+  workspaceId,
+}: IssueListProps) => {
   if (issues.length === 0) return null;
 
   return (
     <div className="flex flex-col gap-2">
-      {issues.map((issue) => (
-        <IssueCard key={issue.id} issue={issue} workspaceId={workspaceId} />
+      {issues.map((issue, index) => (
+        <IssueCard
+          key={issue.id}
+          issue={issue}
+          index={index}
+          sectionId={sectionId}
+          workspaceId={workspaceId}
+        />
       ))}
     </div>
   );

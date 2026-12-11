@@ -17,6 +17,7 @@ export const useMoveSection = () => {
       afterSectionId,
     }: {
       workspaceId: string;
+      boardId: string;
       sectionId: string;
       beforeSectionId: string | null;
       afterSectionId: string | null;
@@ -34,14 +35,14 @@ export const useMoveSection = () => {
 
       return result;
     },
-    onSuccess: (_result, { workspaceId }) => {
+    onSuccess: (_result, { workspaceId, boardId }) => {
       queryClient.invalidateQueries({
-        queryKey: queryKeys.boards.all(workspaceId),
+        queryKey: queryKeys.boards.scope(workspaceId, boardId),
       });
     },
-    onError: (error, { workspaceId }) => {
+    onError: (error, { workspaceId, boardId }) => {
       queryClient.invalidateQueries({
-        queryKey: queryKeys.boards.all(workspaceId),
+        queryKey: queryKeys.boards.scope(workspaceId, boardId),
       });
 
       toast.add({
