@@ -17,8 +17,8 @@ export interface WorkspaceUser {
   lastName: string | null;
   avatarId: string | null;
   role: WorkspaceMembershipRoles;
-  joinedOn?: Date;
-  invitedOn?: Date;
+  joinedOn?: string;
+  invitedOn?: string;
 }
 
 export interface WorkspaceUsersResponse {

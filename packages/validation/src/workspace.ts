@@ -4,6 +4,7 @@ import {
   idSchema,
   emailSchema,
   workspaceMembershipRoles,
+  paginationSchema,
 } from "./shared.js";
 
 export const workspaceParamsSchema = z.object({
@@ -25,8 +26,7 @@ export const inviteUserSchema = workspaceParamsSchema.extend({
 
 export const getWorkspaceUsersSchema = workspaceParamsSchema.extend({
   status: z.enum(["pending", "accepted"]).default("accepted"),
-  page: z.coerce.number().int().positive().default(1),
-  limit: z.coerce.number().int().positive().max(100).default(10),
+  ...paginationSchema.shape,
   name: nameSchema100.optional(),
 });
 

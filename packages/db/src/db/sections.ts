@@ -20,8 +20,12 @@ export const sections = pgTable(
       .notNull()
       .references(() => boards.id, { onDelete: "cascade" }),
     position: fractionalKey("position").notNull(),
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp({ withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp({ withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [
     check(TITLE_LENGTH_CHECK, sql`length(${table.title}) between 1 and 200`),

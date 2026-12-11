@@ -76,7 +76,7 @@ export async function onboardUser(
       avatarId,
       firstName,
       lastName,
-      updatedAt: new Date(),
+      updatedAt: new Date().toISOString(),
     })
     .where(
       and(
@@ -109,7 +109,7 @@ export async function updateUser(
       avatarId,
       firstName,
       lastName,
-      updatedAt: new Date(),
+      updatedAt: new Date().toISOString(),
     })
     .where(eq(users.id, userId))
     .returning({

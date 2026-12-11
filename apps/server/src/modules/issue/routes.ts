@@ -4,6 +4,7 @@ import {
   issueParamsSchema,
   assignIssueBodySchema,
   updateIssueSchema,
+  getIssueCommentsSchema,
   moveIssueBodySchema,
 } from "@repo/validation/issue";
 import { inputValidator } from "@/middlewares/input-validator.js";
@@ -68,10 +69,19 @@ router.post(
   moveIssueController,
 );
 
+router.get(
+  ":/issueId/comments",
+  inputValidator({
+    params: issueParamsSchema,
+  }),
+  requireWorkspacePermission("comment:view"),
+);
+
 router.delete(
   "/:issueId",
   inputValidator({
     params: issueParamsSchema,
+    query: getIssueCommentsSchema.pick({ page: true, limit: true }),
   }),
   requireWorkspacePermission("issue:delete"),
   deleteIssueController,

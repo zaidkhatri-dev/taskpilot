@@ -5,6 +5,7 @@ import {
   idSchema,
   nameSchema200,
   nullableIdSchema,
+  paginationSchema,
 } from "./shared.js";
 
 export const createIssueSchema = z.object({
@@ -57,4 +58,8 @@ export const moveIssueBodySchema = z.object({
 
 export const moveIssueSchema = issueParamsSchema.extend(
   moveIssueBodySchema.shape,
+);
+
+export const getIssueCommentsSchema = issueParamsSchema.extend(
+  paginationSchema.shape,
 );

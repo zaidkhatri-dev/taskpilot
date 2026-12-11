@@ -8,6 +8,7 @@ import {
   updateIssueAssignee,
   moveIssue,
   deleteIssue,
+  getIssueComments,
 } from "./repository.js";
 import { AppError } from "@/errors/app-error.js";
 import {
@@ -165,6 +166,15 @@ export const moveIssueService = async (
   }
 
   return result.data;
+};
+
+export const getIssueCommentsService = async (
+  page: number,
+  limit: number,
+  issueId: string,
+  workspaceId: string,
+) => {
+  return await getIssueComments(page, limit, issueId, workspaceId);
 };
 
 export const deleteIssueService = async (

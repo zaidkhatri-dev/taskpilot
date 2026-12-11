@@ -30,7 +30,27 @@ interface GetIssueItem {
   } | null;
 }
 
+interface GetIssueCommentsItem {
+  id: string;
+  content: string;
+  createdAt: string;
+  commentedBy: {
+    id: string;
+    firstName: string | null;
+    lastName: string | null;
+    avatarId: string | null;
+  } | null;
+}
+
+interface GetIssueCommentsResponseData {
+  comments: GetIssueCommentsItem[];
+  page: number;
+  totalPages: number;
+}
+
 export type GetIssueResponse = ApiResponse<GetIssueItem>;
+export type GetIssueCommentsResponse =
+  ApiResponse<GetIssueCommentsResponseData>;
 export type CreateIssueResponse = ApiResponse<IssueItem>;
 export type UpdateIssueResponse = ApiResponse<IssueItem>;
 export type MoveIssueResponse = ApiResponse<IssueItem>;

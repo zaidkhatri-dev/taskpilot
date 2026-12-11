@@ -124,7 +124,7 @@ export const updateBoard = async (
 ) => {
   const [board] = await dbClient
     .update(boards)
-    .set({ ...values, updatedAt: new Date() })
+    .set({ ...values, updatedAt: new Date().toISOString() })
     .where(and(eq(boards.id, boardId), eq(boards.workspaceId, workspaceId)))
     .returning({
       id: boards.id,

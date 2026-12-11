@@ -3,7 +3,7 @@ import { ApiResponse } from "./common.js";
 export interface CommentItem {
   id: string;
   content: string;
-  commentedById: string;
+  commentedById: string | null;
 }
 
 export interface GetCommentItem {
@@ -17,6 +17,6 @@ export interface GetCommentItem {
   } | null;
 }
 
-export type CreateCommentResponse = ApiResponse<CommentItem>;
+export type addCommentResponse = ApiResponse<CommentItem>;
 export type UpdateCommentResponse = ApiResponse<CommentItem>;
 export type GetCommentsResponse = ApiResponse<GetCommentItem[]>;

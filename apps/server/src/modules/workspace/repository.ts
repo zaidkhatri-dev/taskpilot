@@ -77,7 +77,7 @@ export const updateWorkspace = async (workspaceId: string, name: string) => {
     .update(workspaces)
     .set({
       name,
-      updatedAt: new Date(),
+      updatedAt: new Date().toISOString(),
     })
     .where(eq(workspaces.id, workspaceId))
     .returning({ id: workspaces.id, name: workspaces.name });

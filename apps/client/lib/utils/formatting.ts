@@ -11,13 +11,9 @@ export const formatName = (name?: string | null): string => {
     .join(" ");
 };
 
-export const formatDate = (date?: Date | string): string => {
+export const formatDate = (date?: string | null): string => {
   if (!date) return "—";
-  return new Date(date).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  return format(parseISO(date), "MMM d, yyyy");
 };
 
 export const formatShortDate = (date?: string | null): string => {

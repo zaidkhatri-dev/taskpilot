@@ -190,7 +190,7 @@ export const moveSection = async (
     const position = generateKeyBetween(before, after);
     const [updated] = await tx
       .update(sections)
-      .set({ position, updatedAt: new Date() })
+      .set({ position, updatedAt: new Date().toISOString() })
       .where(
         and(eq(sections.id, sectionId), eq(sections.boardId, target.boardId)),
       )

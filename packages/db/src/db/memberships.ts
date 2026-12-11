@@ -6,7 +6,11 @@ import { users } from "./users.js";
 import { workspaces } from "./workspaces.js";
 import { USER_WORKSPACE_IDX, WORKSPACE_OWNER_IDX } from "../constraints.js";
 
-export const WorkspaceMembershipRoles = pgEnum("workspace_role", ["admin", "member", "owner"]);
+export const WorkspaceMembershipRoles = pgEnum("workspace_role", [
+  "admin",
+  "member",
+  "owner",
+]);
 
 export const workspaceMemberships = pgTable(
   "workspace_memberships",
@@ -22,11 +26,17 @@ export const workspaceMemberships = pgTable(
       .references(() => workspaces.id, { onDelete: "cascade" }),
     accepted: boolean("accepted").notNull().default(false),
     role: WorkspaceMembershipRoles("role").notNull().default("member"),
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp({ withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp({ withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [
     uniqueIndex(USER_WORKSPACE_IDX).on(table.userId, table.workspaceId),
-    uniqueIndex(WORKSPACE_OWNER_IDX).on(table.workspaceId, table.role).where(sql`${table.role} = 'owner'`),
+    uniqueIndex(WORKSPACE_OWNER_IDX)
+      .on(table.workspaceId, table.role)
+      .where(sql`${table.role} = 'owner'`),
   ],
 );

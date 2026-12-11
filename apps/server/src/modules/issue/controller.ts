@@ -6,6 +6,7 @@ import {
   assignIssueBodySchema,
   updateIssueSchema,
   moveIssueBodySchema,
+  getIssueCommentsSchema,
 } from "@repo/validation/issue";
 import {
   createIssueService,
@@ -14,12 +15,14 @@ import {
   updateIssueService,
   moveIssueService,
   deleteIssueService,
+  getIssueCommentsService,
 } from "./services.js";
 import type {
   CreateIssueResponse,
   GetIssueResponse,
   AssignIssueResponse,
   UpdateIssueResponse,
+  GetIssueCommentsResponse,
   MoveIssueResponse,
 } from "@repo/shared/contracts/response/issue";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
@@ -218,6 +221,39 @@ export const moveIssueController = async (
     const response: MoveIssueResponse = {
       success: true,
       message: "Issue moved successfully",
+      data,
+    };
+
+    res.json(response);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getIssueCommentsController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { workspaceId, issueId } = req.params as GetTypeFromSchema<
+      typeof issueParamsSchema
+    >;
+
+    const { page, limit } = req.query as unknown as GetTypeFromSchema<
+      typeof getIssueCommentsSchema
+    >;
+
+    const data = await getIssueCommentsService(
+      page,
+      limit,
+      issueId,
+      workspaceId,
+    );
+
+    const response: GetIssueCommentsResponse = {
+      success: true,
+      message: "Issue comments retrieved successfully",
       data,
     };
 

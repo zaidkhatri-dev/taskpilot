@@ -3,12 +3,25 @@ import { issues } from "@repo/db/issues";
 import { sections } from "@repo/db/sections";
 import { boards } from "@repo/db/boards";
 import { users } from "@repo/db/users";
+import { comments } from "@repo/db/comments";
 import { alias } from "drizzle-orm/pg-core";
-import { eq, desc, and, sql, inArray, ne, gt, lt } from "drizzle-orm";
+import {
+  eq,
+  desc,
+  and,
+  sql,
+  inArray,
+  ne,
+  gt,
+  lt,
+  count,
+  type SQL,
+} from "drizzle-orm";
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@repo/config/server";
 import type { CreateIssueParams, MoveIssueResult } from "@/types/issue.js";
 import { fail } from "@/utils/miscellaneous.js";
+import { getPaginationOffset, getTotalPages } from "@/utils/pagination.js";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,
@@ -274,7 +287,7 @@ export const moveIssue = async (
     const position = generateKeyBetween(before, after);
     const [updated] = await tx
       .update(issues)
-      .set({ sectionId, position, updatedAt: new Date() })
+      .set({ sectionId, position, updatedAt: new Date().toISOString() })
       .where(eq(issues.id, issueId))
       .returning({
         id: issues.id,
@@ -289,6 +302,77 @@ export const moveIssue = async (
     if (!updated) return fail(404, "Issue not found");
     return { ok: true, data: updated };
   });
+};
+
+const buildIssueCommentsWhereClause = (issueId: string, workspaceId: string) =>
+  and(
+    eq(comments.issueId, issueId),
+    inArray(
+      comments.issueId,
+      dbClient
+        .select({ id: issues.id })
+        .from(issues)
+        .innerJoin(sections, eq(issues.sectionId, sections.id))
+        .innerJoin(boards, eq(sections.boardId, boards.id))
+        .where(eq(boards.workspaceId, workspaceId)),
+    ),
+  );
+
+const countIssueComments = async (whereClause: SQL | undefined) => {
+  const [result] = await dbClient
+    .select({ total: count() })
+    .from(comments)
+    .where(whereClause);
+
+  return result?.total ?? 0;
+};
+
+const fetchIssueComments = ({
+  whereClause,
+  page,
+  limit,
+}: {
+  whereClause: SQL | undefined;
+  page: number;
+  limit: number;
+}) =>
+  dbClient
+    .select({
+      id: comments.id,
+      content: comments.content,
+      createdAt: comments.createdAt,
+      commentedBy: {
+        id: users.id,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        avatarId: users.avatarId,
+      },
+    })
+    .from(comments)
+    .innerJoin(users, eq(comments.commentedById, users.id))
+    .where(whereClause)
+    .orderBy(desc(comments.createdAt), desc(comments.id))
+    .limit(limit)
+    .offset(getPaginationOffset(page, limit));
+
+export const getIssueComments = async (
+  page: number,
+  limit: number,
+  issueId: string,
+  workspaceId: string,
+) => {
+  const whereClause = buildIssueCommentsWhereClause(issueId, workspaceId);
+
+  const [total, result] = await Promise.all([
+    countIssueComments(whereClause),
+    fetchIssueComments({ whereClause, page, limit }),
+  ]);
+
+  return {
+    comments: result,
+    page,
+    totalPages: getTotalPages(total, limit),
+  };
 };
 
 export const deleteIssue = async (issueId: string, workspaceId: string) => {
