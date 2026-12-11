@@ -188,7 +188,7 @@ const IssueUpdateFormBody = ({
   return (
     <form action={formAction}>
       <DialogHeader className="mb-4">
-        <DialogTitle>Update your current issue</DialogTitle>
+        <DialogTitle>Update your issue</DialogTitle>
       </DialogHeader>
 
       <input type="hidden" name="workspaceId" value={workspaceId} />
@@ -248,7 +248,8 @@ const IssueUpdateFormBody = ({
           className="w-full"
           disabled={isPending || isClean || title.trim().length === 0}
         >
-          {isPending ? <Spinner /> : "Update issue"}
+          {isPending && <Spinner data-icon="inline-start" />}
+          {isPending ? "Updating..." : "Update issue"}
         </Button>
       </DialogFooter>
     </form>

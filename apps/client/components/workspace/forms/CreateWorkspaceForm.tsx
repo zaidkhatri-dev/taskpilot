@@ -134,7 +134,7 @@ function CreateWorkspaceFormBody({ onSuccess }: { onSuccess: () => void }) {
       <DialogFooter>
         <Button type="submit" className="w-full" disabled={isPending}>
           {isPending && <Spinner data-icon="inline-start" />}
-          {isPending ? "Creating..." : "Create"}
+          {isPending ? "Creating..." : "Create workspace"}
         </Button>
       </DialogFooter>
     </form>

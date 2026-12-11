@@ -93,7 +93,7 @@ export const AddCommentForm = ({
       <div className="flex justify-end">
         <Button type="submit" size="sm" disabled={isPending || !content.trim()}>
           {isPending && <Spinner className="size-3.5" />}
-          Comment
+          {isPending ? "Adding..." : "Comment"}
         </Button>
       </div>
     </form>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { CommentListSkeleton } from "@/components/comments/skeletons/CommentListSkeleton";
+import { CommentListSkeleton } from "@/components/comment/skeletons/CommentListSkeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { useIssueComments } from "@/hooks/comment";
 import { CommentItem } from "./CommentItem";

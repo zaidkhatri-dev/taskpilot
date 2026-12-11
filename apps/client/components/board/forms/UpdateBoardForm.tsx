@@ -217,7 +217,7 @@ function UpdateBoardFormBody({
           disabled={isPending || isClean || !name.trim()}
         >
           {isPending && <Spinner data-icon="inline-start" />}
-          {isPending ? "Updating..." : "Update"}
+          {isPending ? "Updating..." : "Update board"}
         </Button>
       </DialogFooter>
     </form>

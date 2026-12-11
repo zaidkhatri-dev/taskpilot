@@ -67,6 +67,7 @@ export const SectionCard = ({
           issues={section.issues}
           sectionId={section.id}
           workspaceId={workspaceId}
+          boardId={boardId}
         />
 
         <CreateIssueForm

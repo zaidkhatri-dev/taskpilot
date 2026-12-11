@@ -165,7 +165,7 @@ function CreateBoardFormBody({
       <DialogFooter>
         <Button type="submit" className="w-full" disabled={isPending}>
           {isPending && <Spinner data-icon="inline-start" />}
-          {isPending ? "Creating..." : "Create"}
+          {isPending ? "Creating..." : "Create board"}
         </Button>
       </DialogFooter>
     </form>

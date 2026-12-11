@@ -196,9 +196,7 @@ const CreateIssueFormBody = ({
             name="description"
             autoComplete="off"
             defaultValue={
-              state?.values?.description
-                ? String(state.values.description)
-                : ""
+              state?.values?.description ? String(state.values.description) : ""
             }
             error={descriptionError}
             helperText="Enter a description for your issue"
@@ -222,7 +220,7 @@ const CreateIssueFormBody = ({
       <DialogFooter>
         <Button type="submit" className="w-full" disabled={isPending}>
           {isPending && <Spinner data-icon="inline-start" />}
-          {isPending ? "Creating..." : "Create"}
+          {isPending ? "Creating..." : "Create issue"}
         </Button>
       </DialogFooter>
     </form>

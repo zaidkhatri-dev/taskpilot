@@ -153,7 +153,7 @@ const UpdateCommentFormBody = ({
   return (
     <form action={formAction} className="space-y-4">
       <DialogHeader>
-        <DialogTitle>Update your current comment</DialogTitle>
+        <DialogTitle>Update your comment</DialogTitle>
       </DialogHeader>
 
       <input type="hidden" name="workspaceId" value={workspaceId} />
@@ -181,7 +181,7 @@ const UpdateCommentFormBody = ({
           disabled={isPending || !trimmedContent || isClean}
         >
           {isPending && <Spinner />}
-          Update comment
+          {isPending ? "Updating..." : "Update comment"}
         </Button>
       </DialogFooter>
     </form>

@@ -1,6 +1,7 @@
 "use client";
 
-import { Trash } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Trash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { UpdateWorkspaceForm } from "@/components/workspace/forms/UpdateWorkspaceForm";
@@ -40,9 +41,22 @@ export const WorkspaceSettings = ({ workspaceId }: WorkspaceSettingsProps) => {
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="min-w-0 truncate text-2xl font-semibold tracking-tight text-foreground">
-          {name}
-        </h1>
+        <div className="flex min-w-0 items-center gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            nativeButton={false}
+            aria-label="Back to workspace"
+            render={
+              <Link href={`/w/${workspaceId}`} className="cursor-default" />
+            }
+          >
+            <ArrowLeft data-icon="inline-start" />
+          </Button>
+          <h1 className="min-w-0 truncate text-2xl font-semibold tracking-tight text-foreground">
+            {name}
+          </h1>
+        </div>
         <div className="flex shrink-0 items-center gap-0.5">
           <UpdateWorkspaceForm workspaceId={workspaceId} />
           {canDeleteWorkspace && (

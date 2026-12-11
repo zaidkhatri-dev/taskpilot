@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 import type { Board } from "@repo/shared/contracts/response/board";
 import { useSortable } from "@dnd-kit/react/sortable";
 import { IssueCardHeader } from "@/components/issue/IssueCardHeader";
-import { IssueDetailDialog } from "@/components/issue/IssueDetailDialog";
 import { Badge } from "@/components/ui/badge";
 import { UserIdentityCellWithoutEmail } from "@/components/workspace/UserIdentityCell";
 import { useMe } from "@/hooks/user";
@@ -20,6 +19,7 @@ export interface IssueCardProps {
   index: number;
   sectionId: string;
   workspaceId: string;
+  boardId: string;
 }
 
 export const IssueCard = ({
@@ -27,8 +27,9 @@ export const IssueCard = ({
   index,
   sectionId,
   workspaceId,
+  boardId,
 }: IssueCardProps) => {
-  const [open, setOpen] = useState(false);
+  const router = useRouter();
   const { data: me } = useMe();
   const role = useWorkspaceRole(workspaceId);
   const hasUpdatePermission = useWorkspacePermission(
@@ -53,60 +54,53 @@ export const IssueCard = ({
     disabled: !canMoveIssue,
   });
 
-  return (
-    <>
-      <div
-        ref={ref}
-        role="button"
-        tabIndex={0}
-        onClick={() => setOpen(true)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setOpen(true);
-          }
-        }}
-        className={cn(
-          "flex cursor-default flex-col gap-2 rounded-xl border border-border/80 bg-card px-4 py-3 shadow-sm transition-all duration-200 hover:border-foreground/25 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          isDragging && "opacity-60 shadow-lg ring-2 ring-primary/30",
-        )}
-      >
-        <IssueCardHeader
-          workspaceId={workspaceId}
-          issue={issue}
-          canMoveIssue={canMoveIssue}
-          handleRef={handleRef}
-        />
-        <p className="h-10 text-sm font-medium line-clamp-2">
-          {formatName(issue.title)}
-        </p>
-        {issue.assignedTo ? (
-          <UserIdentityCellWithoutEmail
-            firstName={issue.assignedTo.firstName}
-            lastName={issue.assignedTo.lastName}
-            avatarId={issue.assignedTo.avatarId}
-            size="sm"
-            className="mt-auto h-6 justify-start text-muted-foreground"
-          />
-        ) : (
-          <div className="mt-auto flex h-6 items-center justify-start">
-            <Badge
-              variant="outline"
-              className="border-amber-500/30 bg-amber-500/10 font-normal text-amber-700 dark:text-amber-400"
-            >
-              Unassigned
-            </Badge>
-          </div>
-        )}
-      </div>
+  const issueDetailHref = `/w/${workspaceId}/b/${boardId}/i/${issue.id}`;
 
-      <IssueDetailDialog
+  return (
+    <div
+      ref={ref}
+      role="button"
+      tabIndex={0}
+      onClick={() => router.push(issueDetailHref)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          router.push(issueDetailHref);
+        }
+      }}
+      className={cn(
+        "flex cursor-default flex-col gap-2 rounded-xl border border-border/80 bg-card px-4 py-3 shadow-sm transition-all duration-200 hover:border-foreground/25 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        isDragging && "opacity-60 shadow-lg ring-2 ring-primary/30",
+      )}
+    >
+      <IssueCardHeader
         workspaceId={workspaceId}
-        issueId={issue.id}
-        open={open}
-        onOpenChange={setOpen}
+        issue={issue}
+        canMoveIssue={canMoveIssue}
+        handleRef={handleRef}
       />
-    </>
+      <p className="h-10 text-sm font-medium line-clamp-2">
+        {formatName(issue.title)}
+      </p>
+      {issue.assignedTo ? (
+        <UserIdentityCellWithoutEmail
+          firstName={issue.assignedTo.firstName}
+          lastName={issue.assignedTo.lastName}
+          avatarId={issue.assignedTo.avatarId}
+          size="sm"
+          className="mt-auto h-6 justify-start text-muted-foreground"
+        />
+      ) : (
+        <div className="mt-auto flex h-6 items-center justify-start">
+          <Badge
+            variant="outline"
+            className="border-amber-500/30 bg-amber-500/10 font-normal text-amber-700 dark:text-amber-400"
+          >
+            Unassigned
+          </Badge>
+        </div>
+      )}
+    </div>
   );
 };
 

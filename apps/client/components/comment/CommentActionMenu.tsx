@@ -7,7 +7,7 @@ import {
   canUpdateComment,
 } from "@repo/shared/utility/comment";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
-import { UpdateCommentForm } from "@/components/comments/forms/UpdateCommentForm";
+import { UpdateCommentForm } from "@/components/comment/forms/UpdateCommentForm";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -92,11 +92,7 @@ export const CommentActionMenu = ({
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Comment actions"
-            >
+            <Button variant="ghost" size="icon-sm" aria-label="Comment actions">
               <EllipsisVertical />
             </Button>
           }

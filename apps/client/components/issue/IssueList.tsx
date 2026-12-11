@@ -9,12 +9,14 @@ export interface IssueListProps {
   issues: Issue[];
   sectionId: string;
   workspaceId: string;
+  boardId: string;
 }
 
 export const IssueList = ({
   issues,
   sectionId,
   workspaceId,
+  boardId,
 }: IssueListProps) => {
   if (issues.length === 0) return null;
 
@@ -27,6 +29,7 @@ export const IssueList = ({
           index={index}
           sectionId={sectionId}
           workspaceId={workspaceId}
+          boardId={boardId}
         />
       ))}
     </div>

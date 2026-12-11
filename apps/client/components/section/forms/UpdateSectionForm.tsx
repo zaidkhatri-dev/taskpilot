@@ -205,7 +205,7 @@ function UpdateSectionFormBody({
           disabled={isPending || isClean || !title.trim()}
         >
           {isPending && <Spinner data-icon="inline-start" />}
-          {isPending ? "Updating..." : "Update"}
+          {isPending ? "Updating..." : "Update section"}
         </Button>
       </DialogFooter>
     </form>

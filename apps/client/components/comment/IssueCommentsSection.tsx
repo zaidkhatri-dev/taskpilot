@@ -23,7 +23,7 @@ export const IssueCommentsSection = ({
       <h3 className="text-sm font-medium text-muted-foreground">Comments</h3>
 
       {canCreateComment && (
-        <div className="sticky top-0 z-10 bg-popover pt-1 pb-2">
+        <div className="sticky top-0 z-10 bg-background pt-1 pb-2">
           <AddCommentForm workspaceId={workspaceId} issueId={issueId} />
         </div>
       )}
