@@ -1,17 +1,7 @@
 import { initDb } from "@repo/db/client";
 import { workspaceMemberships } from "@repo/db/memberships";
 import { serverConfig } from "@repo/config/server";
-import {
-  and,
-  desc,
-  eq,
-  inArray,
-  ilike,
-  or,
-  count,
-  sql,
-  type SQL,
-} from "drizzle-orm";
+import { and, desc, eq, inArray, count, type SQL } from "drizzle-orm";
 import { users } from "@repo/db/users";
 import { workspaces } from "@repo/db/workspaces";
 import { issues } from "@repo/db/issues";
@@ -19,7 +9,13 @@ import { sections } from "@repo/db/sections";
 import type { GetWorkspaceUsersOptions } from "@/types/workspace.js";
 import { boards } from "@repo/db/boards";
 import { comments } from "@repo/db/comments";
-import { getPaginationOffset, getTotalPages } from "@/utils/pagination.js";
+import {
+  getPaginationOffset,
+  getTotalPages,
+  buildUserNameFilter,
+  buildWorkspaceUsersWhereClause,
+  formatWorkspaceUser,
+} from "@/utils/pagination.js";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,
@@ -130,38 +126,6 @@ export const removeUserFromWorkspace = async (
   return result;
 };
 
-const buildUserNameFilter = (name?: string): SQL | undefined => {
-  if (!name) return undefined;
-
-  const tokens = name.trim().split(/\s+/).filter(Boolean);
-  if (tokens.length === 0) return undefined;
-
-  const tokenConditions = tokens.map((token) => {
-    const pattern = `%${token}%`;
-    return or(ilike(users.firstName, pattern), ilike(users.lastName, pattern));
-  });
-
-  return and(...tokenConditions);
-};
-
-const buildWorkspaceUsersWhereClause = ({
-  workspaceId,
-  allowedRoles,
-  isAccepted,
-  name,
-}: {
-  workspaceId: string;
-  allowedRoles: GetWorkspaceUsersOptions["allowedRoles"];
-  isAccepted: boolean;
-  name?: string;
-}) =>
-  and(
-    eq(workspaceMemberships.workspaceId, workspaceId),
-    eq(workspaceMemberships.accepted, isAccepted),
-    inArray(workspaceMemberships.role, [...allowedRoles]),
-    buildUserNameFilter(name),
-  );
-
 const countWorkspaceUsers = async (whereClause: SQL | undefined) => {
   const [result] = await dbClient
     .select({ total: count() })
@@ -206,20 +170,6 @@ const fetchWorkspaceUsers = ({
     .offset(getPaginationOffset(page, limit));
 };
 
-type WorkspaceUserRow = Awaited<ReturnType<typeof fetchWorkspaceUsers>>[number];
-
-const formatWorkspaceUser = (row: WorkspaceUserRow, isAccepted: boolean) => ({
-  userId: row.userId,
-  email: row.email,
-  firstName: row.firstName,
-  lastName: row.lastName,
-  avatarId: row.avatarId,
-  role: row.role,
-  ...(isAccepted
-    ? { joinedOn: row.updatedAt }
-    : { invitedOn: row.createdAt }),
-});
-
 export const getWorkspaceUsers = async ({
   workspaceId,
   allowedRoles,
@@ -254,7 +204,6 @@ export const getWorkspaceUsers = async ({
 
 export const getWorkspaceAllUsers = async (
   workspaceId: string,
-  userId: string,
   name?: string,
 ) => {
   const whereClause = and(
@@ -274,8 +223,8 @@ export const getWorkspaceAllUsers = async (
     .innerJoin(users, eq(workspaceMemberships.userId, users.id))
     .where(whereClause)
     .orderBy(
-      sql`(${users.id} = ${userId}) DESC`,
       desc(workspaceMemberships.updatedAt),
+      desc(workspaceMemberships.userId),
     );
 
   return result;

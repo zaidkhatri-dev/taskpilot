@@ -213,13 +213,7 @@ export const getWorkspaceAllUsersController = async (
       typeof getWorkspaceAllUsersSchema
     >;
 
-    const userId = req.session.userId;
-
-    if (!userId) {
-      throw new Error("User not found");
-    }
-
-    const data = await getWorkspaceAllUsersService(workspaceId, userId, name);
+    const data = await getWorkspaceAllUsersService(workspaceId, name);
 
     const response: GetWorkspaceAllUsersResponse = {
       success: true,
