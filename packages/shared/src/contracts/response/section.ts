@@ -10,4 +10,3 @@ export type GetSectionsResponse = ApiResponse<SectionItem[]>;
 export type CreateSectionResponse = ApiResponse<SectionItem>;
 export type UpdateSectionResponse = ApiResponse<SectionItem>;
 export type MoveSectionResponse = ApiResponse<SectionItem>;
-export type DeleteSectionResponse = ApiResponse<null>;

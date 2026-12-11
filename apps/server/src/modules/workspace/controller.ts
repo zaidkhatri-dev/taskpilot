@@ -34,7 +34,6 @@ import {
   getWorkspaceAllUsersSchema,
 } from "@repo/validation/workspace";
 import { EmptyResponse } from "@repo/shared/contracts/response/common";
-import { getRoleChangeType } from "@/utils/workspace.js";
 
 export const getMyWorkspacesController = async (
   req: Request,

@@ -3,10 +3,10 @@
 import { clientConfig } from "@repo/config/client";
 import type {
   AssignIssueResponse,
-  DeleteIssueResponse,
   GetIssueResponse,
   MoveIssueResponse,
 } from "@repo/shared/contracts/response/issue";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export type AssignIssuePayload =
   | { action: "assign"; assignToId: string }
@@ -41,7 +41,7 @@ export const deleteIssue = async (workspaceId: string, issueId: string) => {
       },
     );
 
-    const result: DeleteIssueResponse = await response.json();
+    const result: EmptyResponse = await response.json();
     return result;
   } catch (error) {
     throw new Error("Network error, please try again later.", { cause: error });

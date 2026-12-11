@@ -20,9 +20,9 @@ import type {
   GetIssueResponse,
   AssignIssueResponse,
   UpdateIssueResponse,
-  DeleteIssueResponse,
   MoveIssueResponse,
 } from "@repo/shared/contracts/response/issue";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export const createIssueController = async (
   req: Request,
@@ -250,7 +250,7 @@ export const deleteIssueController = async (
 
     await deleteIssueService(issueId, workspaceId, userId, role);
 
-    const response: DeleteIssueResponse = {
+    const response: EmptyResponse = {
       success: true,
       message: "Issue deleted successfully",
       data: null,

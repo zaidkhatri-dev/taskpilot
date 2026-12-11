@@ -8,10 +8,10 @@ import {
 } from "@repo/validation/section";
 import {
   CreateSectionResponse,
-  DeleteSectionResponse,
   MoveSectionResponse,
   UpdateSectionResponse,
 } from "@repo/shared/contracts/response/section";
+import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import {
   createSectionService,
   deleteSectionService,
@@ -112,7 +112,7 @@ export const deleteSectionController = async (
 
     await deleteSectionService(sectionId, workspaceId);
 
-    const response: DeleteSectionResponse = {
+    const response: EmptyResponse = {
       success: true,
       message: "Section deleted successfully",
       data: null,
