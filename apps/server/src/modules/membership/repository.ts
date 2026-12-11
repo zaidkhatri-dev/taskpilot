@@ -224,7 +224,7 @@ export const getWorkspaceAllUsers = async (
     .where(whereClause)
     .orderBy(
       desc(workspaceMemberships.updatedAt),
-      desc(workspaceMemberships.userId),
+      desc(workspaceMemberships.id),
     );
 
   return result;

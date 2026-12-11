@@ -119,7 +119,7 @@ export const getIssue = async (issueId: string, workspaceId: string) => {
     .innerJoin(sections, eq(issues.sectionId, sections.id))
     .innerJoin(boards, eq(sections.boardId, boards.id))
     .leftJoin(assignee, eq(issues.assignedToId, assignee.id))
-    .innerJoin(creator, eq(issues.createdById, creator.id))
+    .leftJoin(creator, eq(issues.createdById, creator.id))
     .where(and(eq(issues.id, issueId), eq(boards.workspaceId, workspaceId)));
 
   return issue;
@@ -142,7 +142,7 @@ export const getIssueById = async (issueId: string, workspaceId: string) => {
     .innerJoin(sections, eq(issues.sectionId, sections.id))
     .innerJoin(boards, eq(sections.boardId, boards.id))
     .leftJoin(assignee, eq(issues.assignedToId, assignee.id))
-    .innerJoin(creator, eq(issues.createdById, creator.id))
+    .leftJoin(creator, eq(issues.createdById, creator.id))
     .where(and(eq(issues.id, issueId), eq(boards.workspaceId, workspaceId)));
 
   return issue;
@@ -304,9 +304,13 @@ export const moveIssue = async (
   });
 };
 
-const buildIssueCommentsWhereClause = (issueId: string, workspaceId: string) =>
+const buildIssueCommentsWhereClause = (
+  issueId: string,
+  workspaceId: string,
+  cursor?: string,
+) =>
   and(
-    eq(comments.issueId, issueId),
+    // The comment's issue must be this issue AND live in this workspace
     inArray(
       comments.issueId,
       dbClient
@@ -314,29 +318,21 @@ const buildIssueCommentsWhereClause = (issueId: string, workspaceId: string) =>
         .from(issues)
         .innerJoin(sections, eq(issues.sectionId, sections.id))
         .innerJoin(boards, eq(sections.boardId, boards.id))
-        .where(eq(boards.workspaceId, workspaceId)),
+        .where(
+          and(eq(issues.id, issueId), eq(boards.workspaceId, workspaceId)),
+        ),
     ),
+    // Only rows older than the last one the client already has
+    cursor ? lt(comments.id, cursor) : undefined,
   );
 
-const countIssueComments = async (whereClause: SQL | undefined) => {
-  const [result] = await dbClient
-    .select({ total: count() })
-    .from(comments)
-    .where(whereClause);
-
-  return result?.total ?? 0;
-};
-
-const fetchIssueComments = ({
-  whereClause,
-  page,
-  limit,
-}: {
-  whereClause: SQL | undefined;
-  page: number;
-  limit: number;
-}) =>
-  dbClient
+export const getIssueComments = async (
+  limit: number,
+  issueId: string,
+  workspaceId: string,
+  cursor?: string,
+) => {
+  const rows = await dbClient
     .select({
       id: comments.id,
       content: comments.content,
@@ -349,29 +345,18 @@ const fetchIssueComments = ({
       },
     })
     .from(comments)
-    .innerJoin(users, eq(comments.commentedById, users.id))
-    .where(whereClause)
-    .orderBy(desc(comments.createdAt), desc(comments.id))
-    .limit(limit)
-    .offset(getPaginationOffset(page, limit));
+    .leftJoin(users, eq(comments.commentedById, users.id))
+    .where(buildIssueCommentsWhereClause(issueId, workspaceId, cursor))
+    .orderBy(desc(comments.id))
+    .limit(limit + 1); // one extra row tells us whether there is a next page
 
-export const getIssueComments = async (
-  page: number,
-  limit: number,
-  issueId: string,
-  workspaceId: string,
-) => {
-  const whereClause = buildIssueCommentsWhereClause(issueId, workspaceId);
-
-  const [total, result] = await Promise.all([
-    countIssueComments(whereClause),
-    fetchIssueComments({ whereClause, page, limit }),
-  ]);
+  const items = rows.slice(0, limit);
+  const nextCursor =
+    rows.length > limit ? (items[limit - 1]?.id ?? null) : null;
 
   return {
-    comments: result,
-    page,
-    totalPages: getTotalPages(total, limit),
+    comments: items,
+    nextCursor,
   };
 };
 

@@ -240,15 +240,15 @@ export const getIssueCommentsController = async (
       typeof issueParamsSchema
     >;
 
-    const { page, limit } = req.query as unknown as GetTypeFromSchema<
+    const { cursor, limit } = req.query as unknown as GetTypeFromSchema<
       typeof getIssueCommentsSchema
     >;
 
     const data = await getIssueCommentsService(
-      page,
       limit,
       issueId,
       workspaceId,
+      cursor,
     );
 
     const response: GetIssueCommentsResponse = {

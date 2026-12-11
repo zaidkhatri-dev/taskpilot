@@ -60,6 +60,7 @@ export const moveIssueSchema = issueParamsSchema.extend(
   moveIssueBodySchema.shape,
 );
 
-export const getIssueCommentsSchema = issueParamsSchema.extend(
-  paginationSchema.shape,
-);
+export const getIssueCommentsSchema = issueParamsSchema.extend({
+  cursor: idSchema.shape.id.optional(),
+  limit: paginationSchema.pick({ limit: true }).shape.limit,
+});

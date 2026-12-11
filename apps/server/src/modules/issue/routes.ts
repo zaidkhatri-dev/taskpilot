@@ -15,6 +15,7 @@ import {
   assignIssueController,
   updateIssueController,
   moveIssueController,
+  getIssueCommentsController,
   deleteIssueController,
 } from "./controller.js";
 
@@ -73,15 +74,16 @@ router.get(
   ":/issueId/comments",
   inputValidator({
     params: issueParamsSchema,
+    query: getIssueCommentsSchema.pick({ cursor: true, limit: true }),
   }),
   requireWorkspacePermission("comment:view"),
+  getIssueCommentsController,
 );
 
 router.delete(
   "/:issueId",
   inputValidator({
     params: issueParamsSchema,
-    query: getIssueCommentsSchema.pick({ page: true, limit: true }),
   }),
   requireWorkspacePermission("issue:delete"),
   deleteIssueController,

@@ -169,12 +169,12 @@ export const moveIssueService = async (
 };
 
 export const getIssueCommentsService = async (
-  page: number,
   limit: number,
   issueId: string,
   workspaceId: string,
+  cursor?: string,
 ) => {
-  return await getIssueComments(page, limit, issueId, workspaceId);
+  return await getIssueComments(limit, issueId, workspaceId, cursor);
 };
 
 export const deleteIssueService = async (

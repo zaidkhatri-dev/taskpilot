@@ -44,8 +44,7 @@ interface GetIssueCommentsItem {
 
 interface GetIssueCommentsResponseData {
   comments: GetIssueCommentsItem[];
-  page: number;
-  totalPages: number;
+  nextCursor: string | null;
 }
 
 export type GetIssueResponse = ApiResponse<GetIssueItem>;
