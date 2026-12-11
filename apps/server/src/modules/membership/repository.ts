@@ -8,6 +8,7 @@ import { issues } from "@repo/db/issues";
 import { sections } from "@repo/db/sections";
 import type { GetWorkspaceUsersOptions } from "@/types/workspace.js";
 import { boards } from "@repo/db/boards";
+import { comments } from "@repo/db/comments";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,
@@ -76,6 +77,26 @@ export const removeUserFromWorkspace = async (
             tx
               .select({ id: sections.id })
               .from(sections)
+              .innerJoin(boards, eq(sections.boardId, boards.id))
+              .where(eq(boards.workspaceId, workspaceId)),
+          ),
+        ),
+      );
+
+    await tx
+      .update(comments)
+      .set({
+        commentedById: null,
+      })
+      .where(
+        and(
+          eq(comments.commentedById, userId),
+          inArray(
+            comments.issueId,
+            tx
+              .select({ id: issues.id })
+              .from(issues)
+              .innerJoin(sections, eq(issues.sectionId, sections.id))
               .innerJoin(boards, eq(sections.boardId, boards.id))
               .where(eq(boards.workspaceId, workspaceId)),
           ),

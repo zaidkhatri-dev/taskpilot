@@ -13,9 +13,9 @@ export const comments = pgTable(
       .primaryKey()
       .default(sql`uuidv7()`),
     content: text("content").notNull(),
-    commentedById: uuid("commented_by_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    commentedById: uuid("commented_by_id").references(() => users.id, {
+      onDelete: "cascade",
+    }),
     issueId: uuid("issue_id")
       .notNull()
       .references(() => issues.id, { onDelete: "cascade" }),
