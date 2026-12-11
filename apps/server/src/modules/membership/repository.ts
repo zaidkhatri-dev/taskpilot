@@ -63,23 +63,33 @@ export const removeUserFromWorkspace = async (
       return null;
     }
 
+    const workspaceSections = tx
+      .select({ id: sections.id })
+      .from(sections)
+      .innerJoin(boards, eq(sections.boardId, boards.id))
+      .where(eq(boards.workspaceId, workspaceId));
+
     await tx
       .update(issues)
       .set({
         assignedToId: null,
-        createdById: null,
       })
       .where(
         and(
           eq(issues.assignedToId, userId),
-          inArray(
-            issues.sectionId,
-            tx
-              .select({ id: sections.id })
-              .from(sections)
-              .innerJoin(boards, eq(sections.boardId, boards.id))
-              .where(eq(boards.workspaceId, workspaceId)),
-          ),
+          inArray(issues.sectionId, workspaceSections),
+        ),
+      );
+
+    await tx
+      .update(issues)
+      .set({
+        createdById: null,
+      })
+      .where(
+        and(
+          eq(issues.createdById, userId),
+          inArray(issues.sectionId, workspaceSections),
         ),
       );
 
