@@ -66,6 +66,7 @@ export const UpdateUserForm = () => {
       });
       queryClient.invalidateQueries({ queryKey: queryKeys.users.me });
       queryClient.invalidateQueries({ queryKey: queryKeys.session });
+      queryClient.invalidateQueries({ queryKey: queryKeys.workspaces.base });
     } else {
       toast.add({
         description: state.message,

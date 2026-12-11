@@ -9,6 +9,7 @@ export const queryKeys = {
   session: ["session"] as const,
 
   workspaces: {
+    base: ["workspaces"] as const,
     all: ["workspaces", "list"] as const,
     scope: (workspaceId: string) => ["workspaces", workspaceId] as const,
     usersBase: (workspaceId: string) =>
