@@ -21,43 +21,47 @@ export const IssueDetailContent = ({ issue }: IssueDetailContentProps) => {
     <ScrollArea className="-mr-4 max-h-[60vh] pr-4">
       <div className="space-y-6">
         <section className="space-y-2">
-            <h3 className="text-sm font-medium text-muted-foreground">Title</h3>
-            <p className="whitespace-pre-wrap text-sm">
-              {formatName(issue.title)}
-            </p>
-          </section>
-          <section className="space-y-2">
-            <h3 className="text-sm font-medium text-muted-foreground">
-              Description
-            </h3>
-            <p className="whitespace-pre-wrap text-sm text-muted-foreground">
-              {issue.description || "No description"}
-            </p>
-          </section>
-          <section className="space-y-2">
-            <h3 className="text-sm font-medium text-muted-foreground">
-              Deadline
-            </h3>
-            <p className={cn("text-sm", isOverdue && "text-destructive")}>
-              {issue.deadline ? formatShortDate(issue.deadline) : "No deadline"}
-            </p>
-          </section>
-          <section className="space-y-2">
-            <h3 className="text-sm font-medium text-muted-foreground">
-              Assignee
-            </h3>
-            {issue.assignedTo ? (
-              <UserIdentityCellWithoutEmail {...issue.assignedTo} size="sm" />
-            ) : (
-              <p className="text-sm">Unassigned</p>
-            )}
-          </section>
-          <section className="space-y-2">
-            <h3 className="text-sm font-medium text-muted-foreground">
-              Created By
-            </h3>
+          <h3 className="text-sm font-medium text-muted-foreground">Title</h3>
+          <p className="whitespace-pre-wrap text-sm">
+            {formatName(issue.title)}
+          </p>
+        </section>
+        <section className="space-y-2">
+          <h3 className="text-sm font-medium text-muted-foreground">
+            Description
+          </h3>
+          <p className="whitespace-pre-wrap text-sm text-muted-foreground">
+            {issue.description || "No description"}
+          </p>
+        </section>
+        <section className="space-y-2">
+          <h3 className="text-sm font-medium text-muted-foreground">
+            Deadline
+          </h3>
+          <p className={cn("text-sm", isOverdue && "text-destructive")}>
+            {issue.deadline ? formatShortDate(issue.deadline) : "No deadline"}
+          </p>
+        </section>
+        <section className="space-y-2">
+          <h3 className="text-sm font-medium text-muted-foreground">
+            Assignee
+          </h3>
+          {issue.assignedTo ? (
+            <UserIdentityCellWithoutEmail {...issue.assignedTo} size="sm" />
+          ) : (
+            <p className="text-sm">Unassigned</p>
+          )}
+        </section>
+        <section className="space-y-2">
+          <h3 className="text-sm font-medium text-muted-foreground">
+            Created By
+          </h3>
+          {issue.createdBy ? (
             <UserIdentityCellWithoutEmail {...issue.createdBy} size="sm" />
-          </section>
+          ) : (
+            <p className="text-sm">Former Member</p>
+          )}
+        </section>
       </div>
     </ScrollArea>
   );
