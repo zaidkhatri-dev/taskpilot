@@ -37,6 +37,8 @@ export const queryKeys = {
   issues: {
     scope: (workspaceId: string, issueId: string) =>
       ["workspaces", workspaceId, "issues", issueId] as const,
+    comments: (workspaceId: string, issueId: string) =>
+      ["workspaces", workspaceId, "issues", issueId, "comments"] as const,
   },
 
   users: {

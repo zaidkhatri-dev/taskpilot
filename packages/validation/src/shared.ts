@@ -66,6 +66,6 @@ export const nullableIdSchema = z
 export const contentSchema = z.string("Invalid comment format").trim();
 
 export const paginationSchema = z.object({
-  page: z.number().int().positive().default(1),
-  limit: z.number().int().positive().max(100).default(20),
+  page: z.coerce.number().int().positive().default(1),
+  limit: z.coerce.number().int().positive().max(100).default(20),
 });

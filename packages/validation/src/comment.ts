@@ -6,7 +6,8 @@ export const commentParamsSchema = z.object({
   workspaceId: idSchema.shape.id,
 });
 
-export const addCommentSchema = commentParamsSchema.extend({
+export const addCommentSchema = z.object({
+  workspaceId: idSchema.shape.id,
   issueId: idSchema.shape.id,
   content: contentSchema,
 });

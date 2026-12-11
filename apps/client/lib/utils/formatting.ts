@@ -1,4 +1,4 @@
-import { format, parseISO } from "date-fns";
+import { format, formatDistanceToNow, parseISO } from "date-fns";
 
 export const formatName = (name?: string | null): string => {
   if (!name) return "";
@@ -25,3 +25,6 @@ export const isDatePast = (date: string): boolean => {
   const today = format(new Date(), "yyyy-MM-dd");
   return date < today;
 };
+
+export const formatRelativeTime = (date?: string | null): string =>
+  date ? formatDistanceToNow(parseISO(date), { addSuffix: true }) : "";

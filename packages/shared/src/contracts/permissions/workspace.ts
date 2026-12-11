@@ -25,6 +25,7 @@ export const PERMISSIONS: Readonly<Record<string, WorkspaceMembershipRoles[]>> =
     "comment:create": ["admin", "owner", "member"],
     "comment:update": ["admin", "owner", "member"],
     "comment:delete": ["admin", "owner", "member"],
+    "comment:view": ["admin", "owner", "member"],
   };
 export type Permission = keyof typeof PERMISSIONS;
 

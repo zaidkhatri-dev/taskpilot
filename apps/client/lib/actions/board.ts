@@ -10,7 +10,6 @@ import type {
 import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "../utils/network";
 import { getCookieForServerActions } from "../utils/cookie";
-import { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export const createBoard = async (
   _prevState: FormActionState | null,

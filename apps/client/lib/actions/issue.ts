@@ -30,10 +30,7 @@ export const createIssue = async (
   const result = validateAction(normalizedFormData, createIssueSchema);
 
   if (!result.success) {
-    return {
-      ...result,
-      values: objFormData,
-    };
+    return result;
   }
 
   try {
@@ -97,10 +94,7 @@ export const updateIssue = async (
   const result = validateAction(normalizedFormData, updateIssueSchema);
 
   if (!result.success) {
-    return {
-      ...result,
-      values: objFormData,
-    };
+    return result;
   }
 
   try {

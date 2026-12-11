@@ -28,6 +28,7 @@ export const addComment = async (
   content: string,
   commentedById: string,
 ) => {
+  console.log("Inside addComment repository");
   const [comment] = await dbClient
     .insert(comments)
     .values({

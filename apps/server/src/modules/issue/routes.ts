@@ -71,7 +71,7 @@ router.post(
 );
 
 router.get(
-  ":/issueId/comments",
+  "/:issueId/comments",
   inputValidator({
     params: issueParamsSchema,
     query: getIssueCommentsSchema.pick({ cursor: true, limit: true }),
