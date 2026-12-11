@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useBoard } from "@/hooks/board";
 import { useWorkspacePermission } from "@/hooks/workspace";
 import { SectionList } from "@/components/section/SectionList";
@@ -32,9 +35,22 @@ export const BoardView = ({ workspaceId, boardId }: BoardViewProps) => {
   return (
     <div className="relative flex flex-1 flex-col overflow-hidden">
       <header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b px-6">
-        <h1 className="text-lg font-semibold tracking-tight text-foreground">
-          {formatName(board?.board.name) ?? "Board"}
-        </h1>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            nativeButton={false}
+            aria-label="Back to workspace"
+            render={
+              <Link href={`/w/${workspaceId}`} className="cursor-default" />
+            }
+          >
+            <ArrowLeft data-icon="inline-start" />
+          </Button>
+          <h1 className="text-lg font-semibold tracking-tight text-foreground">
+            {formatName(board?.board.name) ?? "Board"}
+          </h1>
+        </div>
       </header>
 
       <ScrollArea className="flex flex-1 flex-col **:data-[slot=scroll-area-viewport]:flex **:data-[slot=scroll-area-viewport]:flex-col">
