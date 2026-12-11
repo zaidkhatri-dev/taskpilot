@@ -1,6 +1,6 @@
 import { ApiResponse } from "./common.js";
 
-interface IssueItem {
+export interface IssueItem {
   id: string;
   title: string;
   description: string | null;

@@ -6,6 +6,7 @@ import {
   getIssueById,
   updateIssue,
   updateIssueAssignee,
+  moveIssue,
   deleteIssue,
 } from "./repository.js";
 import { AppError } from "@/errors/app-error.js";
@@ -129,6 +130,41 @@ export const updateIssueService = async (
   }
 
   return updated;
+};
+
+export const moveIssueService = async (
+  issueId: string,
+  workspaceId: string,
+  userId: string,
+  role: WorkspaceMembershipRoles,
+  sectionId: string,
+  beforeIssueId: string | null,
+  afterIssueId: string | null,
+) => {
+  const issue = await getIssueById(issueId, workspaceId);
+  if (!issue) throw new AppError("Issue not found", 404);
+
+  const isCreator = issue.createdById === userId;
+  if (!canModifyIssue(role, isCreator)) {
+    throw new AppError("You are not authorized to perform this action", 403);
+  }
+
+  const result = await moveIssue(
+    issueId,
+    workspaceId,
+    sectionId,
+    beforeIssueId,
+    afterIssueId,
+  );
+  if (!result) {
+    throw new AppError("Section not found", 404);
+  }
+
+  if (!result.ok) {
+    throw new AppError(result.message, result.status);
+  }
+
+  return result.data;
 };
 
 export const deleteIssueService = async (

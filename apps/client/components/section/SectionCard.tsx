@@ -2,11 +2,10 @@
 
 import type { Board } from "@repo/shared/contracts/response/board";
 import { useSortable } from "@dnd-kit/react/sortable";
-import { GripVertical, Plus } from "lucide-react";
-import { IssueCard } from "@/components/issue/IssueCard";
+import { Plus } from "lucide-react";
+import { IssueList } from "@/components/issue/IssueList";
 import { CreateIssueForm } from "@/components/issue/forms/CreateIssueForm";
-import { SectionActionMenu } from "@/components/section/SectionActionMenu";
-import { SectionBadge } from "@/components/section/SectionBadge";
+import { SectionCardHeader } from "@/components/section/SectionCardHeader";
 import { Card } from "@/components/ui/card";
 import { useWorkspacePermission } from "@/hooks/workspace";
 import { cn } from "cn";
@@ -44,43 +43,16 @@ export const SectionCard = ({
         isDragging && "opacity-60 shadow-lg ring-2 ring-primary/30",
       )}
     >
-      {/* Section header */}
-      <div className="flex items-center justify-between gap-2 px-1">
-        <div className="flex items-center gap-2">
-          {canUpdateSection && (
-            <button
-              ref={handleRef}
-              type="button"
-              aria-label="Drag section"
-              className="flex cursor-grab items-center justify-center rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground active:cursor-grabbing"
-            >
-              <GripVertical className="size-4" />
-            </button>
-          )}
-          <SectionBadge title={section.title} index={index} />
-          <span className="text-xs text-muted-foreground">
-            {section.issues.length}
-          </span>
-        </div>
-        <SectionActionMenu
-          workspaceId={workspaceId}
-          boardId={boardId}
-          section={{ id: section.id, title: section.title }}
-        />
-      </div>
+      <SectionCardHeader
+        section={section}
+        index={index}
+        workspaceId={workspaceId}
+        boardId={boardId}
+        canUpdateSection={canUpdateSection}
+        handleRef={handleRef}
+      />
 
-      {/* Issue cards */}
-      {section.issues.length > 0 && (
-        <div className="flex flex-col gap-2">
-          {section.issues.map((issue) => (
-            <IssueCard
-              key={issue.id}
-              issue={issue}
-              workspaceId={workspaceId}
-            />
-          ))}
-        </div>
-      )}
+      <IssueList issues={section.issues} workspaceId={workspaceId} />
 
       <CreateIssueForm
         workspaceId={workspaceId}

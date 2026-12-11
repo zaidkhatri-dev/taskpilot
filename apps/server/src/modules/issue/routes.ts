@@ -4,6 +4,7 @@ import {
   issueParamsSchema,
   assignIssueBodySchema,
   updateIssueSchema,
+  moveIssueBodySchema,
 } from "@repo/validation/issue";
 import { inputValidator } from "@/middlewares/input-validator.js";
 import { requireWorkspacePermission } from "@/middlewares/auth.js";
@@ -12,6 +13,7 @@ import {
   getIssueController,
   assignIssueController,
   updateIssueController,
+  moveIssueController,
   deleteIssueController,
 } from "./controller.js";
 
@@ -54,6 +56,16 @@ router.patch(
   }),
   requireWorkspacePermission("issue:update"),
   updateIssueController,
+);
+
+router.post(
+  "/:issueId/move",
+  inputValidator({
+    params: issueParamsSchema,
+    body: moveIssueBodySchema,
+  }),
+  requireWorkspacePermission("issue:update"),
+  moveIssueController,
 );
 
 router.delete(

@@ -41,7 +41,7 @@ export interface IssueUpdateTarget {
   title: string;
   description?: string | null;
   deadline: string | null;
-  createdById?: string;
+  createdById?: string | null;
 }
 
 export interface IssueUpdateFormProps {

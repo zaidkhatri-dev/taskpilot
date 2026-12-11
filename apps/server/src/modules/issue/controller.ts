@@ -5,12 +5,14 @@ import {
   createIssueSchema,
   assignIssueBodySchema,
   updateIssueSchema,
+  moveIssueBodySchema,
 } from "@repo/validation/issue";
 import {
   createIssueService,
   getIssueService,
   assignIssueService,
   updateIssueService,
+  moveIssueService,
   deleteIssueService,
 } from "./services.js";
 import type {
@@ -19,6 +21,7 @@ import type {
   AssignIssueResponse,
   UpdateIssueResponse,
   DeleteIssueResponse,
+  MoveIssueResponse,
 } from "@repo/shared/contracts/response/issue";
 
 export const createIssueController = async (
@@ -170,6 +173,51 @@ export const updateIssueController = async (
     const response: UpdateIssueResponse = {
       success: true,
       message: "Issue updated successfully",
+      data,
+    };
+
+    res.json(response);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const moveIssueController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { workspaceId, issueId } = req.params as GetTypeFromSchema<
+      typeof issueParamsSchema
+    >;
+    const { sectionId, beforeIssueId, afterIssueId } =
+      req.body as GetTypeFromSchema<typeof moveIssueBodySchema>;
+
+    const userId = req.session.userId;
+
+    if (!userId) {
+      throw new Error("Unauthorized access");
+    }
+
+    const role = req.workspaceRole;
+    if (!role) {
+      throw new Error("Workspace role not found");
+    }
+
+    const data = await moveIssueService(
+      issueId,
+      workspaceId,
+      userId,
+      role,
+      sectionId,
+      beforeIssueId,
+      afterIssueId,
+    );
+
+    const response: MoveIssueResponse = {
+      success: true,
+      message: "Issue moved successfully",
       data,
     };
 

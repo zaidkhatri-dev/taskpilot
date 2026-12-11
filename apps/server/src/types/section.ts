@@ -1,4 +1,4 @@
-import { SectionItem } from "@repo/shared/contracts/response/section";
+import type { SectionItem } from "@repo/shared/contracts/response/section";
 
 export type MoveSectionResult =
   | { ok: true; data: SectionItem }

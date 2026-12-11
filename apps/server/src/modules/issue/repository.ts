@@ -4,10 +4,11 @@ import { sections } from "@repo/db/sections";
 import { boards } from "@repo/db/boards";
 import { users } from "@repo/db/users";
 import { alias } from "drizzle-orm/pg-core";
-import { eq, desc, and, sql, inArray } from "drizzle-orm";
+import { eq, desc, and, sql, inArray, ne, gt, lt } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@repo/config/server";
-import type { CreateIssueParams } from "@/types/issue.js";
+import type { CreateIssueParams, MoveIssueResult } from "@/types/issue.js";
+import { fail } from "@/utils/miscellaneous.js";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,
@@ -184,6 +185,111 @@ export const updateIssue = async (
     });
 
   return updated;
+};
+
+export const moveIssue = async (
+  issueId: string,
+  workspaceId: string,
+  sectionId: string,
+  beforeIssueId: string | null,
+  afterIssueId: string | null,
+): Promise<MoveIssueResult> => {
+  // 0. Input sanity (kept here so every caller is protected).
+  if (beforeIssueId === issueId || afterIssueId === issueId) {
+    return fail(400, "An issue cannot be moved relative to itself");
+  }
+  const neighborIds = [beforeIssueId, afterIssueId].filter(
+    (id): id is string => id !== null,
+  );
+  if (neighborIds.length === 0) {
+    return fail(400, "Neighbors required");
+  }
+
+  return dbClient.transaction(async (tx) => {
+    // 1. Containment: the moved issue must be in this workspace.
+    const [target] = await tx
+      .select({ id: issues.id })
+      .from(issues)
+      .innerJoin(sections, eq(issues.sectionId, sections.id))
+      .innerJoin(boards, eq(sections.boardId, boards.id))
+      .where(and(eq(issues.id, issueId), eq(boards.workspaceId, workspaceId)));
+    if (!target) return fail(404, "Issue not found");
+
+    // 2. Containment & lock: target section must be in this workspace; lock it so concurrent moves/creates are serialized.
+    const [targetSection] = await tx
+      .select({ id: sections.id })
+      .from(sections)
+      .innerJoin(boards, eq(sections.boardId, boards.id))
+      .where(
+        and(eq(sections.id, sectionId), eq(boards.workspaceId, workspaceId)),
+      )
+      .for("no key update");
+    if (!targetSection) return fail(404, "Section not found");
+
+    // 3. Load the neighbors, restricted to the target section.
+    const rows = await tx
+      .select({ id: issues.id, position: issues.position })
+      .from(issues)
+      .where(
+        and(
+          inArray(issues.id, neighborIds),
+          eq(issues.sectionId, sectionId),
+        ),
+      );
+
+    const positions = new Map(rows.map((r) => [r.id, r.position]));
+    if (positions.size !== new Set(neighborIds).size) {
+      return fail(404, "Neighbor issue not found");
+    }
+
+    const before = beforeIssueId ? positions.get(beforeIssueId)! : null;
+    const after = afterIssueId ? positions.get(afterIssueId)! : null;
+
+    // 4a. Neighbors out of order.
+    if (before !== null && after !== null && before >= after) {
+      return fail(409, "Section order changed, please refresh");
+    }
+
+    // 4b. Adjacency: nothing else may sit between the neighbors.
+    //     before only  -> nothing after `before` (it must be last)
+    //     after only   -> nothing before `after` (it must be first)
+    //     both         -> nothing strictly between them
+    //     The moved issue itself is excluded: it may currently be in the gap.
+    const [intruder] = await tx
+      .select({ id: issues.id })
+      .from(issues)
+      .where(
+        and(
+          eq(issues.sectionId, sectionId),
+          ne(issues.id, issueId),
+          before !== null ? gt(issues.position, before) : undefined,
+          after !== null ? lt(issues.position, after) : undefined,
+        ),
+      )
+      .limit(1);
+    if (intruder) {
+      return fail(409, "Section order changed, please refresh");
+    }
+
+    // 5. Write.
+    const position = generateKeyBetween(before, after);
+    const [updated] = await tx
+      .update(issues)
+      .set({ sectionId, position, updatedAt: new Date() })
+      .where(eq(issues.id, issueId))
+      .returning({
+        id: issues.id,
+        title: issues.title,
+        description: issues.description,
+        position: issues.position,
+        deadline: issues.deadline,
+        assignedToId: issues.assignedToId,
+        createdById: issues.createdById,
+      });
+
+    if (!updated) return fail(404, "Issue not found");
+    return { ok: true, data: updated };
+  });
 };
 
 export const deleteIssue = async (issueId: string, workspaceId: string) => {
