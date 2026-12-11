@@ -29,6 +29,7 @@ import {
 } from "@/hooks/issue";
 import { useWorkspaceRole, useWorkspacePermission } from "@/hooks/workspace";
 import { canModifyIssue } from "@repo/shared/utility/issue";
+import { formatName } from "@/lib/utils/formatting";
 
 type ActiveDialog = "assign" | "edit" | "delete" | null;
 
@@ -227,8 +228,11 @@ export const IssueActionMenu = ({
           }}
           isNativeButton={false}
         >
-          Are you sure you want to delete &ldquo;{issue.title}&rdquo;? This
-          action cannot be undone.
+          Are you sure you want to delete{" "}
+          <span className="font-semibold text-foreground">
+            {formatName(issue.title)}
+          </span>
+          ? This action cannot be undone.
         </ConfirmationDialog>
       )}
     </div>
