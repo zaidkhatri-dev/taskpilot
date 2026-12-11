@@ -46,10 +46,6 @@ export const moveSectionService = async (
   afterSectionId: string | null,
   workspaceId: string,
 ) => {
-  if (beforeSectionId === sectionId || afterSectionId === sectionId) {
-    throw new AppError("A section cannot be moved relative to itself", 400);
-  }
-
   const result = await moveSection(
     sectionId,
     beforeSectionId,
@@ -61,11 +57,11 @@ export const moveSectionService = async (
     throw new AppError("Section not found", 404);
   }
 
-  if ("status" in result) {
+  if (!result.ok) {
     throw new AppError(result.message, result.status);
   }
 
-  return result;
+  return result.data;
 };
 
 export const deleteSectionService = async (

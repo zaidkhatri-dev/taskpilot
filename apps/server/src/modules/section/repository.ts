@@ -1,9 +1,11 @@
 import { generateKeyBetween } from "fractional-indexing";
 import { sections } from "@repo/db/sections";
 import { boards } from "@repo/db/boards";
-import { eq, desc, and, inArray, ne } from "drizzle-orm";
+import { eq, desc, and, inArray, ne, gt, lt } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@repo/config/server";
+import { MoveSectionResult } from "@/types/section.js";
+import { fail } from "@/utils/section.js";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,
@@ -109,10 +111,20 @@ export const moveSection = async (
   beforeSectionId: string | null,
   afterSectionId: string | null,
   workspaceId: string,
-) => {
+): Promise<MoveSectionResult> => {
+  // 0. Input sanity (kept here so every caller is protected).
+  if (beforeSectionId === sectionId || afterSectionId === sectionId) {
+    return fail(400, "A section cannot be moved relative to itself");
+  }
+  const neighborIds = [beforeSectionId, afterSectionId].filter(
+    (id): id is string => id !== null,
+  );
+  if (neighborIds.length === 0) {
+    return fail(400, "Neighbors required");
+  }
+
   return dbClient.transaction(async (tx) => {
     // 1. Containment: the moved section must be in this workspace.
-    //    boardId is derived from the row, never sent by the client.
     const [target] = await tx
       .select({ boardId: sections.boardId })
       .from(sections)
@@ -120,12 +132,7 @@ export const moveSection = async (
       .where(
         and(eq(sections.id, sectionId), eq(boards.workspaceId, workspaceId)),
       );
-    if (!target) {
-      return {
-        message: "Section not found",
-        status: 404,
-      };
-    }
+    if (!target) return fail(404, "Section not found");
 
     // 2. Lock the board so concurrent moves/creates are serialized.
     await tx
@@ -135,16 +142,6 @@ export const moveSection = async (
       .for("no key update");
 
     // 3. Load the neighbors, restricted to the SAME board.
-    const neighborIds = [beforeSectionId, afterSectionId].filter(
-      (id): id is string => id !== null,
-    );
-
-    if (neighborIds.length === 0) {
-      return {
-        message: "Neighbors required",
-        status: 400,
-      };
-    }
     const rows = await tx
       .select({ id: sections.id, position: sections.position })
       .from(sections)
@@ -157,35 +154,54 @@ export const moveSection = async (
 
     const positions = new Map(rows.map((r) => [r.id, r.position]));
     if (positions.size !== new Set(neighborIds).size) {
-      return {
-        message: "Neighbor section not found",
-        status: 404,
-      };
+      return fail(404, "Neighbor section not found");
     }
 
     const before = beforeSectionId ? positions.get(beforeSectionId)! : null;
     const after = afterSectionId ? positions.get(afterSectionId)! : null;
 
-    // 4. Stale client state: neighbors reordered by someone else.
+    // 4a. Neighbors out of order.
     if (before !== null && after !== null && before >= after) {
-      return {
-        message: "Board order changed, please refresh",
-        status: 409,
-      };
+      return fail(409, "Board order changed, please refresh");
     }
-    const position = generateKeyBetween(before, after);
 
+    // 4b. Adjacency: nothing else may sit between the neighbors.
+    //     before only  -> nothing after `before` (it must be last)
+    //     after only   -> nothing before `after` (it must be first)
+    //     both         -> nothing strictly between them
+    //     The moved section itself is excluded: it may currently be in the gap.
+    const [intruder] = await tx
+      .select({ id: sections.id })
+      .from(sections)
+      .where(
+        and(
+          eq(sections.boardId, target.boardId),
+          ne(sections.id, sectionId),
+          before !== null ? gt(sections.position, before) : undefined,
+          after !== null ? lt(sections.position, after) : undefined,
+        ),
+      )
+      .limit(1);
+    if (intruder) {
+      return fail(409, "Board order changed, please refresh");
+    }
+
+    // 5. Write.
+    const position = generateKeyBetween(before, after);
     const [updated] = await tx
       .update(sections)
       .set({ position, updatedAt: new Date() })
-      .where(eq(sections.id, sectionId))
+      .where(
+        and(eq(sections.id, sectionId), eq(sections.boardId, target.boardId)),
+      )
       .returning({
         id: sections.id,
         title: sections.title,
         position: sections.position,
       });
 
-    return updated;
+    if (!updated) return fail(404, "Section not found");
+    return { ok: true, data: updated };
   });
 };
 
