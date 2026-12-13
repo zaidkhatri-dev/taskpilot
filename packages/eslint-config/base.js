@@ -54,8 +54,6 @@ export default [
       "unicorn/prefer-ternary": ["error", "only-single-line"],
 
       // naming
-      camelcase: ["error", { properties: "never" }],
-      "unicorn/filename-case": ["error", { case: "kebabCase" }],
 
       // @/ aliases instead of relative parent imports
       "no-restricted-imports": ["error", { patterns: [parentImportPattern] }],
