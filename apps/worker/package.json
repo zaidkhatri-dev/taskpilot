@@ -7,7 +7,8 @@
     "dev": "bun --watch src/index.ts",
     "start": "bun dist/index.js",
     "build": "tsc --rootDir ./src --outDir ./dist",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint"
   },
   "dependencies": {
     "@repo/config": "workspace:*",
@@ -19,6 +20,9 @@
     "@repo/typescript-config": "workspace:*",
     "@types/bun": "latest",
     "@types/node": "^26.6.4",
-    "typescript": "^7.0.2"
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "typescript": "^7.0.2",
+    "@repo/eslint-config": "workspace:*"
   }
 }

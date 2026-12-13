@@ -8,11 +8,11 @@ const emailWorker = new Worker<EmailJobData>(
   async (job: Job<EmailJobData>) => {
     const { from, to, subject, html } = job.data;
 
-    console.log(`[worker] Processing job ${job.id} — sending email to ${to}`);
+    console.info(`[worker] Processing job ${job.id} — sending email to ${to}`);
 
     await sendEmail(from, to, subject, html, workerConfig.RESEND_API_KEY);
 
-    console.log(`[worker] Job ${job.id} completed`);
+    console.info(`[worker] Job ${job.id} completed`);
   },
   {
     connection: { url: workerConfig.REDIS_URL },
@@ -25,7 +25,7 @@ const emailWorker = new Worker<EmailJobData>(
 );
 
 emailWorker.on("completed", (job) => {
-  console.log(`[worker] ✓ Job ${job.id} succeeded`);
+  console.info(`[worker] ✓ Job ${job.id} succeeded`);
 });
 
 emailWorker.on("failed", (job, err) => {

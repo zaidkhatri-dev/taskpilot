@@ -1,11 +1,11 @@
 import { emailWorker } from "./worker.js";
 
-console.log("[worker] Starting email worker...");
+console.info("[worker] Starting email worker...");
 
 const shutdown = async (signal: string) => {
-  console.log(`\n[worker] Received ${signal}. Closing worker gracefully...`);
+  console.info(`\n[worker] Received ${signal}. Closing worker gracefully...`);
   await emailWorker.close();
-  console.log("[worker] Worker closed. Exiting.");
+  console.info("[worker] Worker closed. Exiting.");
   process.exit(0);
 };
 
