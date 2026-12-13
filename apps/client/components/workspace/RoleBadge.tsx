@@ -14,7 +14,7 @@ interface RoleBadgeProps {
   role?: WorkspaceMembershipRoles;
 }
 
-export const RoleBadge = ({ role }: RoleBadgeProps) => {
+export function RoleBadge({ role }: RoleBadgeProps) {
   if (!role) return null;
 
   return (
@@ -28,4 +28,4 @@ export const RoleBadge = ({ role }: RoleBadgeProps) => {
       {role}
     </Badge>
   );
-};
+}

@@ -17,12 +17,12 @@ export interface IssueCardHeaderProps {
   handleRef: Ref<HTMLButtonElement>;
 }
 
-export const IssueCardHeader = ({
+export function IssueCardHeader({
   workspaceId,
   issue,
   canMoveIssue,
   handleRef,
-}: IssueCardHeaderProps) => {
+}: IssueCardHeaderProps) {
   const { deadline } = issue;
   const isOverdue = deadline ? isDatePast(deadline) : false;
 
@@ -63,4 +63,4 @@ export const IssueCardHeader = ({
       <IssueActionMenu workspaceId={workspaceId} issue={issue} />
     </div>
   );
-};
+}

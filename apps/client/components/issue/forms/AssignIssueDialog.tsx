@@ -32,7 +32,7 @@ export interface AssignIssueDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-export const AssignIssueDialog = ({
+export function AssignIssueDialog({
   workspaceId,
   issueId,
   currentAssignee,
@@ -40,7 +40,7 @@ export const AssignIssueDialog = ({
   canAssignOther,
   open,
   onOpenChange,
-}: AssignIssueDialogProps) => {
+}: AssignIssueDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-sm">
@@ -55,9 +55,9 @@ export const AssignIssueDialog = ({
       </DialogContent>
     </Dialog>
   );
-};
+}
 
-const AssignIssueDialogBody = ({
+function AssignIssueDialogBody({
   workspaceId,
   issueId,
   currentAssignee,
@@ -71,7 +71,7 @@ const AssignIssueDialogBody = ({
   canAssignSelf: boolean;
   canAssignOther: boolean;
   onSuccess: () => void;
-}) => {
+}) {
   const [selectedUser, setSelectedUser] = useState<WorkspaceAllUsers | null>(
     currentAssignee
       ? {
@@ -88,7 +88,7 @@ const AssignIssueDialogBody = ({
 
   const isUnchanged = selectedUser?.userId === currentAssignee?.id;
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!selectedUser || isUnchanged) return;
 
@@ -132,4 +132,4 @@ const AssignIssueDialogBody = ({
       </DialogFooter>
     </form>
   );
-};
+}

@@ -17,14 +17,14 @@ export interface SectionCardHeaderProps {
   handleRef: Ref<HTMLButtonElement>;
 }
 
-export const SectionCardHeader = ({
+export function SectionCardHeader({
   section,
   index,
   workspaceId,
   boardId,
   canUpdateSection,
   handleRef,
-}: SectionCardHeaderProps) => {
+}: SectionCardHeaderProps) {
   return (
     <div className="flex items-center justify-between gap-2 px-1">
       <div className="flex items-center gap-2">
@@ -50,4 +50,4 @@ export const SectionCardHeader = ({
       />
     </div>
   );
-};
+}

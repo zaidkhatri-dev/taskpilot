@@ -30,9 +30,6 @@ export default [
       // const instead of let
       "prefer-const": "error",
 
-      // arrow functions instead of function declarations/expressions
-      // (Next pages: `const Page = () => ...; export default Page;`)
-      "func-style": ["error", "expression"],
       "prefer-arrow-callback": "error",
 
       // async/await instead of .then() chains

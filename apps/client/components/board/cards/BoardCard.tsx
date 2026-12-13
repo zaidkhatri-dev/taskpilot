@@ -19,11 +19,11 @@ export interface BoardCardProps {
   workspaceId?: string;
 }
 
-export const BoardCard = ({
+export function BoardCard({
   board,
   className,
   workspaceId: propWorkspaceId,
-}: BoardCardProps) => {
+}: BoardCardProps) {
   const params = useParams<{ workspaceId: string }>();
   const workspaceId = propWorkspaceId ?? params?.workspaceId ?? "";
 
@@ -73,6 +73,6 @@ export const BoardCard = ({
       )}
     </Card>
   );
-};
+}
 
 export default BoardCard;

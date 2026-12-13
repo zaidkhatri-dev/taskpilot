@@ -11,10 +11,7 @@ import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "../utils/network";
 import { getCookieForServerActions } from "../utils/cookie";
 
-export const createBoard = async (
-  _prevState: FormActionState | null,
-  formData: FormData,
-): Promise<FormActionState> => {
+export async function createBoard(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
 
   const result = validateAction(objFormData, createBoardSchema);
@@ -56,12 +53,9 @@ export const createBoard = async (
   } catch (error) {
     return handleServerNetworkError(error, objFormData);
   }
-};
+}
 
-export const updateBoard = async (
-  _prevState: FormActionState | null,
-  formData: FormData,
-): Promise<FormActionState> => {
+export async function updateBoard(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
 
   const result = validateAction(objFormData, updateBoardSchema);
@@ -103,4 +97,4 @@ export const updateBoard = async (
   } catch (error) {
     return handleServerNetworkError(error, objFormData);
   }
-};
+}

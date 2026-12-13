@@ -13,7 +13,7 @@ export interface BoardsListProps {
   workspaceId: string;
 }
 
-export const BoardsList = ({ workspaceId }: BoardsListProps) => {
+export function BoardsList({ workspaceId }: BoardsListProps) {
   const canCreateBoard = useWorkspacePermission(workspaceId, "board:create");
 
   const {
@@ -78,4 +78,4 @@ export const BoardsList = ({ workspaceId }: BoardsListProps) => {
       )}
     </div>
   );
-};
+}

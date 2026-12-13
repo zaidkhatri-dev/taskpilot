@@ -4,7 +4,7 @@ import { clientConfig } from "@repo/config/client";
 import type { SessionResponse } from "@repo/shared/contracts/response/auth";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
-export const getSession = async () => {
+export async function getSession() {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/auth/session`,
@@ -20,9 +20,9 @@ export const getSession = async () => {
   } catch (error) {
     throw new Error("Network error, please try again later.");
   }
-};
+}
 
-export const logout = async (): Promise<EmptyResponse> => {
+export async function logout(): Promise<EmptyResponse> {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/auth/logout`,
@@ -37,4 +37,4 @@ export const logout = async (): Promise<EmptyResponse> => {
   } catch (error) {
     throw new Error("Network error, please try again later.");
   }
-};
+}

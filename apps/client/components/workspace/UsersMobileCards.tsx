@@ -18,13 +18,13 @@ export interface UsersMobileCardsProps {
   emptyMessage: string;
 }
 
-export const UsersMobileCards = ({
+export function UsersMobileCards({
   workspaceId,
   users,
   status,
   isPending,
   emptyMessage,
-}: UsersMobileCardsProps) => {
+}: UsersMobileCardsProps) {
   const showActions = status === "accepted";
 
   return (
@@ -77,4 +77,4 @@ export const UsersMobileCards = ({
       )}
     </div>
   );
-};
+}

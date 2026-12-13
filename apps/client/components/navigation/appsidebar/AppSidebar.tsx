@@ -23,7 +23,7 @@ interface AppSidebarProps {
   workspaceId: string;
 }
 
-export const AppSidebar = ({ workspaceId }: AppSidebarProps) => {
+export function AppSidebar({ workspaceId }: AppSidebarProps) {
   const canViewWorkspace = useWorkspacePermission(workspaceId, "user:view");
 
   const pathname = usePathname();
@@ -64,4 +64,4 @@ export const AppSidebar = ({ workspaceId }: AppSidebarProps) => {
       </SidebarFooter>
     </Sidebar>
   );
-};
+}

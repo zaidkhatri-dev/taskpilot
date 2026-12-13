@@ -40,11 +40,11 @@ interface CreateBoardFormProps {
   triggerIsNativeButton?: boolean;
 }
 
-export const CreateBoardForm = ({
+export function CreateBoardForm({
   workspaceId,
   trigger,
   triggerIsNativeButton = true,
-}: CreateBoardFormProps) => {
+}: CreateBoardFormProps) {
   const canCreateBoard = useWorkspacePermission(workspaceId, "board:create");
   const [open, setOpen] = useState(false);
 
@@ -75,7 +75,7 @@ export const CreateBoardForm = ({
       </DialogContent>
     </Dialog>
   );
-};
+}
 
 function CreateBoardFormBody({
   workspaceId,

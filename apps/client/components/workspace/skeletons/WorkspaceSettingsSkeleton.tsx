@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export const WorkspaceSettingsSkeleton = () => {
+export function WorkspaceSettingsSkeleton() {
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
@@ -19,4 +19,4 @@ export const WorkspaceSettingsSkeleton = () => {
       </div>
     </div>
   );
-};
+}

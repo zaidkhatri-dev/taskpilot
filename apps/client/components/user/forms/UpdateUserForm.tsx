@@ -24,7 +24,7 @@ import { formatName } from "@/lib/utils/formatting";
 import { getFieldError } from "@/lib/utils/form";
 import { isUnchanged } from "@/lib/utils/miscellaneous";
 
-export const UpdateUserForm = () => {
+export function UpdateUserForm() {
   const queryClient = useQueryClient();
   const { data: user, isPending: isUserPending, isError, error } = useMe();
 
@@ -327,6 +327,6 @@ export const UpdateUserForm = () => {
       </div>
     </form>
   );
-};
+}
 
 export default UpdateUserForm;

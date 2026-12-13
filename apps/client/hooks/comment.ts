@@ -9,11 +9,7 @@ import { queryKeys } from "@/hooks/keys";
 import { deleteComment, getIssueComments } from "@/lib/services/comment";
 import { toast } from "@/components/ui/toast";
 
-export const useIssueComments = (
-  workspaceId: string,
-  issueId: string,
-  enabled = true,
-) => {
+export function useIssueComments(workspaceId: string, issueId: string, enabled = true) {
   return useInfiniteQuery({
     queryKey: queryKeys.issues.comments(workspaceId, issueId),
     initialPageParam: undefined as string | undefined,
@@ -35,9 +31,9 @@ export const useIssueComments = (
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
     enabled: enabled && Boolean(workspaceId) && Boolean(issueId),
   });
-};
+}
 
-export const useDeleteComment = () => {
+export function useDeleteComment() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -74,4 +70,4 @@ export const useDeleteComment = () => {
       });
     },
   });
-};
+}

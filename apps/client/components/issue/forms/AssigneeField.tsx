@@ -39,7 +39,7 @@ interface AssigneeFieldProps {
   allowUnassign?: boolean;
 }
 
-export const AssigneeField = ({
+export function AssigneeField({
   workspaceId,
   value,
   onChange,
@@ -47,7 +47,7 @@ export const AssigneeField = ({
   canAssignSelf = true,
   canAssignOther = true,
   allowUnassign = true,
-}: AssigneeFieldProps) => {
+}: AssigneeFieldProps) {
   const [open, setOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const debouncedSearch = useDebounce(searchQuery, 400);
@@ -212,4 +212,4 @@ export const AssigneeField = ({
       </div>
     </Field>
   );
-};
+}

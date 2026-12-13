@@ -14,6 +14,7 @@ export default [
       },
     },
     rules: {
+      "func-style": ["error", "expression"],
       "unicorn/filename-case": ["error", { case: "kebabCase" }],
       camelcase: ["error", { properties: "never" }],
       // un-awaited promises in handlers/services fail silently

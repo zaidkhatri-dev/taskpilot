@@ -9,10 +9,10 @@ export interface IssueCommentsSectionProps {
   issueId: string;
 }
 
-export const IssueCommentsSection = ({
+export function IssueCommentsSection({
   workspaceId,
   issueId,
-}: IssueCommentsSectionProps) => {
+}: IssueCommentsSectionProps) {
   const canCreateComment = useWorkspacePermission(
     workspaceId,
     "comment:create",
@@ -31,4 +31,4 @@ export const IssueCommentsSection = ({
       <CommentList workspaceId={workspaceId} issueId={issueId} />
     </section>
   );
-};
+}

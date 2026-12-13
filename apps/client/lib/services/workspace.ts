@@ -21,7 +21,7 @@ export async function getMyWorkspaces() {
 
     const result: GetMyWorkspacesResponse = await response.json();
     return result;
-  } catch (error) {
+  } catch {
     throw new Error("Network error, please try again later.");
   }
 }
@@ -39,7 +39,7 @@ export async function leaveWorkspace(workspaceId: string) {
 
     const result: EmptyResponse = await response.json();
     return result;
-  } catch (error) {
+  } catch {
     throw new Error("Network error, please try again later.");
   }
 }
@@ -51,10 +51,7 @@ export interface GetWorkspaceUsersParams {
   name?: string;
 }
 
-export const getWorkspaceUsers = async (
-  workspaceId: string,
-  params?: GetWorkspaceUsersParams,
-) => {
+export async function getWorkspaceUsers(workspaceId: string, params?: GetWorkspaceUsersParams) {
   try {
     const searchParams = new URLSearchParams();
     if (params?.status) searchParams.set("status", params.status);
@@ -73,15 +70,12 @@ export const getWorkspaceUsers = async (
 
     const result: GetWorkspaceUsersResponse = await response.json();
     return result;
-  } catch (error) {
+  } catch {
     throw new Error("Network error, please try again later.");
   }
-};
+}
 
-export const getWorkspaceAllUsers = async (
-  workspaceId: string,
-  name?: string,
-) => {
+export async function getWorkspaceAllUsers(workspaceId: string, name?: string) {
   try {
     const searchParams = new URLSearchParams();
     if (name) searchParams.set("name", name);
@@ -97,15 +91,12 @@ export const getWorkspaceAllUsers = async (
 
     const result: GetWorkspaceAllUsersResponse = await response.json();
     return result;
-  } catch (error) {
+  } catch {
     throw new Error("Network error, please try again later.");
   }
-};
+}
 
-export const processWorkspaceInvitation = async (
-  workspaceId: string,
-  accepted: boolean,
-) => {
+export async function processWorkspaceInvitation(workspaceId: string, accepted: boolean) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/invitations`,
@@ -127,9 +118,9 @@ export const processWorkspaceInvitation = async (
   } catch (error) {
     throw new Error("Network error, please try again later.");
   }
-};
+}
 
-export const deleteWorkspace = async (workspaceId: string) => {
+export async function deleteWorkspace(workspaceId: string) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}`,
@@ -145,53 +136,58 @@ export const deleteWorkspace = async (workspaceId: string) => {
   } catch (error) {
     throw new Error("Network error, please try again later.");
   }
-};
+}
 
-export const removeWorkspaceUser = async (workspaceId: string, userId: string) => {
+export async function removeWorkspaceUser(workspaceId: string, userId: string) {
   try {
-    const response = await fetch(`${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/remove`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId }),
-      credentials: "include",
-      cache: "no-store",
-    });
+    const response = await fetch(
+      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/remove`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId }),
+        credentials: "include",
+        cache: "no-store",
+      },
+    );
     return (await response.json()) as EmptyResponse;
   } catch {
     throw new Error("Network error, please try again later.");
   }
-};
+}
 
-export const changeWorkspaceUserRole = async (
-  workspaceId: string,
-  userId: string,
-  role: "admin" | "member",
-) => {
+export async function changeWorkspaceUserRole(workspaceId: string, userId: string, role: "admin" | "member") {
   try {
-    const response = await fetch(`${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/change-role`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId, role }),
-      credentials: "include",
-      cache: "no-store",
-    });
+    const response = await fetch(
+      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/change-role`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId, role }),
+        credentials: "include",
+        cache: "no-store",
+      },
+    );
     return (await response.json()) as EmptyResponse;
   } catch {
     throw new Error("Network error, please try again later.");
   }
-};
+}
 
-export const transferWorkspaceOwnership = async (workspaceId: string, userId: string) => {
+export async function transferWorkspaceOwnership(workspaceId: string, userId: string) {
   try {
-    const response = await fetch(`${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/transfer`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId }),
-      credentials: "include",
-      cache: "no-store",
-    });
+    const response = await fetch(
+      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/transfer`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId }),
+        credentials: "include",
+        cache: "no-store",
+      },
+    );
     return (await response.json()) as EmptyResponse;
   } catch {
     throw new Error("Network error, please try again later.");
   }
-};
+}

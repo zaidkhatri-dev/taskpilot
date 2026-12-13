@@ -25,8 +25,8 @@ export async function forwardCookieFromServerToBrowser(res: Response) {
     const rawValue = nameValue.slice(separatorIndex + 1).trim();
     const value = decodeURIComponent(rawValue);
 
-    const getAttribute = (attribute: string) =>
-      attributes
+    function getAttribute(attribute: string) {
+      return attributes
         .find((part) =>
           part.toLowerCase().startsWith(`${attribute.toLowerCase()}=`),
         )
@@ -34,6 +34,7 @@ export async function forwardCookieFromServerToBrowser(res: Response) {
         .slice(1)
         .join("=")
         .trim();
+    }
 
     const sameSite = getAttribute("samesite")?.toLowerCase();
 

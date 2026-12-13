@@ -12,7 +12,7 @@ export interface UserIdentityCellProps {
   className?: string;
 }
 
-export const UserIdentityCell = ({
+export function UserIdentityCell({
   firstName,
   lastName,
   email,
@@ -20,7 +20,7 @@ export const UserIdentityCell = ({
   size = "default",
   suffix,
   className,
-}: UserIdentityCellProps) => {
+}: UserIdentityCellProps) {
   const fullName = formatName(`${firstName ?? ""} ${lastName ?? ""}`);
   const displayName = fullName || (email ? "" : "Unnamed User");
   const label = displayName ? `${displayName}${suffix ?? ""}` : "";
@@ -73,13 +73,13 @@ export const UserIdentityCell = ({
       </div>
     </div>
   );
-};
+}
 
 export type UserIdentityCellWithoutEmailProps = Omit<
   UserIdentityCellProps,
   "email"
 >;
 
-export const UserIdentityCellWithoutEmail = (
-  props: UserIdentityCellWithoutEmailProps,
-) => <UserIdentityCell {...props} email={undefined} />;
+export function UserIdentityCellWithoutEmail(props: UserIdentityCellWithoutEmailProps) {
+  return <UserIdentityCell {...props} email={undefined} />;
+}

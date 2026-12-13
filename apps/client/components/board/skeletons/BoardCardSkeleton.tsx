@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export const BoardCardSkeleton = () => {
+export function BoardCardSkeleton() {
   return (
     <div className="overflow-hidden rounded-2xl border bg-card">
       {/* aspect-video image placeholder */}
@@ -12,4 +12,4 @@ export const BoardCardSkeleton = () => {
       </div>
     </div>
   );
-};
+}

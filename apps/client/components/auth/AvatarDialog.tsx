@@ -26,17 +26,17 @@ export default function AvatarDialog({
   const [open, setOpen] = useState(false);
   const [tempSelected, setTempSelected] = useState(selected || "avatar_01");
 
-  const handleOpenChange = (isOpen: boolean) => {
+  function handleOpenChange(isOpen: boolean) {
     setOpen(isOpen);
     if (isOpen) {
       setTempSelected(selected || "avatar_01");
     }
-  };
+  }
 
-  const handleConfirm = () => {
+  function handleConfirm() {
     setSelected(tempSelected);
     setOpen(false);
-  };
+  }
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>

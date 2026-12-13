@@ -43,7 +43,7 @@ export async function getBoards(workspaceId: string) {
   }
 }
 
-export const deleteBoard = async (workspaceId: string, boardId: string) => {
+export async function deleteBoard(workspaceId: string, boardId: string) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/boards/${boardId}`,
@@ -59,4 +59,4 @@ export const deleteBoard = async (workspaceId: string, boardId: string) => {
   } catch (error) {
     throw new Error("Network error, please try again later.");
   }
-};
+}

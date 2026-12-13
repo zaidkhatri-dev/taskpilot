@@ -29,7 +29,7 @@ export function useSession() {
   });
 }
 
-export const useLogout = () => {
+export function useLogout() {
   const queryClient = useQueryClient();
   const router = useRouter();
 
@@ -46,4 +46,4 @@ export const useLogout = () => {
       });
     },
   });
-};
+}

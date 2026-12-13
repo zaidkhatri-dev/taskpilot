@@ -24,6 +24,7 @@ export default [
 
   {
     rules: {
+      "func-style": ["error", "declaration"],
       // JSX tidiness
       "react/self-closing-comp": "error",
       "react/jsx-no-useless-fragment": "error",

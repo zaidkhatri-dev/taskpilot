@@ -24,7 +24,7 @@ export async function getMe() {
   }
 }
 
-export const getWorkspaceInvitations = async () => {
+export async function getWorkspaceInvitations() {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/users/me/invitations`,
@@ -40,4 +40,4 @@ export const getWorkspaceInvitations = async () => {
   } catch (error) {
     throw new Error("Network error, please try again later.");
   }
-};
+}

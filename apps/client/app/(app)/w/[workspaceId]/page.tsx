@@ -5,7 +5,7 @@ interface WorkspaceBoardsPageProps {
   params: Promise<{ workspaceId: string }>;
 }
 
-const RoutePage = ({ params }: WorkspaceBoardsPageProps) => {
+function RoutePage({ params }: WorkspaceBoardsPageProps) {
   const { workspaceId } = use(params);
 
   return (
@@ -21,6 +21,6 @@ const RoutePage = ({ params }: WorkspaceBoardsPageProps) => {
       </div>
     </div>
   );
-};
+}
 
 export default RoutePage;

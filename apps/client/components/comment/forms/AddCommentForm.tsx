@@ -18,10 +18,10 @@ export interface AddCommentFormProps {
   issueId: string;
 }
 
-export const AddCommentForm = ({
+export function AddCommentForm({
   workspaceId,
   issueId,
-}: AddCommentFormProps) => {
+}: AddCommentFormProps) {
   const canCreateComment = useWorkspacePermission(
     workspaceId,
     "comment:create",
@@ -98,4 +98,4 @@ export const AddCommentForm = ({
       </div>
     </form>
   );
-};
+}

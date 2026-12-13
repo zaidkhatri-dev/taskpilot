@@ -18,7 +18,7 @@ export interface UsersListProps {
 
 const PAGE_SIZE = 10;
 
-export const UsersList = ({ workspaceId }: UsersListProps) => {
+export function UsersList({ workspaceId }: UsersListProps) {
   const [status, setStatus] = useState<UserStatus>("accepted");
   const [page, setPage] = useState(1);
   const [nameInput, setNameInput] = useState("");
@@ -129,4 +129,4 @@ export const UsersList = ({ workspaceId }: UsersListProps) => {
       )}
     </div>
   );
-};
+}

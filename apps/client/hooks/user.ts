@@ -25,7 +25,7 @@ export function useMe() {
   });
 }
 
-export const useWorkspaceInvitations = () => {
+export function useWorkspaceInvitations() {
   return useQuery({
     queryKey: queryKeys.users.invitations,
 
@@ -39,4 +39,4 @@ export const useWorkspaceInvitations = () => {
       return result.data;
     },
   });
-};
+}

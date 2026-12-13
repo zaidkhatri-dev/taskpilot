@@ -22,13 +22,13 @@ export interface IssueCardProps {
   boardId: string;
 }
 
-export const IssueCard = ({
+export function IssueCard({
   issue,
   index,
   sectionId,
   workspaceId,
   boardId,
-}: IssueCardProps) => {
+}: IssueCardProps) {
   const router = useRouter();
   const { data: me } = useMe();
   const role = useWorkspaceRole(workspaceId);
@@ -102,6 +102,6 @@ export const IssueCard = ({
       )}
     </div>
   );
-};
+}
 
 export default IssueCard;

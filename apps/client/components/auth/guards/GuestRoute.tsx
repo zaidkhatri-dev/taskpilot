@@ -9,7 +9,7 @@ export interface GuestRouteProps {
   children: ReactNode;
 }
 
-export const GuestRoute = ({ children }: GuestRouteProps) => {
+export function GuestRoute({ children }: GuestRouteProps) {
   const router = useRouter();
   const { data: session, isPending } = useSession();
 
@@ -25,11 +25,7 @@ export const GuestRoute = ({ children }: GuestRouteProps) => {
   // While loading session or when a user is logged in (about to redirect), show loader
   const isGuest = !isPending && !session;
 
-  if (!isGuest) {
-    return <FullPageLoader />;
-  }
-
-  return children;
-};
+  return !isGuest ? <FullPageLoader /> : children;
+}
 
 export default GuestRoute;

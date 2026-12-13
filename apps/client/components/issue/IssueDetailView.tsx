@@ -17,11 +17,11 @@ export interface IssueDetailViewProps {
   issueId: string;
 }
 
-export const IssueDetailView = ({
+export function IssueDetailView({
   workspaceId,
   boardId,
   issueId,
-}: IssueDetailViewProps) => {
+}: IssueDetailViewProps) {
   const {
     data: issue,
     isPending,
@@ -73,6 +73,6 @@ export const IssueDetailView = ({
       </ScrollArea>
     </div>
   );
-};
+}
 
 export default IssueDetailView;

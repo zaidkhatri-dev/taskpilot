@@ -1,6 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-export const CommentListSkeleton = () => (
+export function CommentListSkeleton() {
+  return (
   <div className="space-y-4">
     {Array.from({ length: 3 }).map((_, index) => (
       <div key={index} className="space-y-2 rounded-lg border p-3">
@@ -14,3 +15,4 @@ export const CommentListSkeleton = () => (
     ))}
   </div>
 );
+}

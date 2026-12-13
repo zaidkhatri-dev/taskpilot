@@ -40,12 +40,12 @@ interface CreateSectionFormProps {
   triggerIsNativeButton?: boolean;
 }
 
-export const CreateSectionForm = ({
+export function CreateSectionForm({
   workspaceId,
   boardId,
   trigger,
   triggerIsNativeButton = true,
-}: CreateSectionFormProps) => {
+}: CreateSectionFormProps) {
   const canCreateSection = useWorkspacePermission(
     workspaceId,
     "section:create",
@@ -80,7 +80,7 @@ export const CreateSectionForm = ({
       </DialogContent>
     </Dialog>
   );
-};
+}
 
 function CreateSectionFormBody({
   workspaceId,

@@ -50,13 +50,13 @@ interface ActionConfig {
   menuVariant?: "destructive";
 }
 
-export const UserActionsMenu = ({
+export function UserActionsMenu({
   workspaceId,
   userId,
   firstName,
   lastName,
   currentRole,
-}: UserActionsMenuProps) => {
+}: UserActionsMenuProps) {
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
 
   const canChangeRole = useWorkspacePermission(workspaceId, "user:change-role");
@@ -236,4 +236,4 @@ export const UserActionsMenu = ({
       )}
     </>
   );
-};
+}

@@ -4,11 +4,7 @@ import { clientConfig } from "@repo/config/client";
 import type { GetIssueCommentsResponse } from "@repo/shared/contracts/response/issue";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
-export const getIssueComments = async (
-  workspaceId: string,
-  issueId: string,
-  cursor?: string,
-) => {
+export async function getIssueComments(workspaceId: string, issueId: string, cursor?: string) {
   try {
     const params = new URLSearchParams();
     if (cursor) {
@@ -30,9 +26,9 @@ export const getIssueComments = async (
   } catch (error) {
     throw new Error("Network error, please try again later.", { cause: error });
   }
-};
+}
 
-export const deleteComment = async (workspaceId: string, commentId: string) => {
+export async function deleteComment(workspaceId: string, commentId: string) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/comments/${commentId}`,
@@ -48,4 +44,4 @@ export const deleteComment = async (workspaceId: string, commentId: string) => {
   } catch (error) {
     throw new Error("Network error, please try again later.", { cause: error });
   }
-};
+}

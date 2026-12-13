@@ -30,13 +30,13 @@ export interface CommentActionMenuProps {
   commentedById: string | null;
 }
 
-export const CommentActionMenu = ({
+export function CommentActionMenu({
   workspaceId,
   issueId,
   commentId,
   commentContent,
   commentedById,
-}: CommentActionMenuProps) => {
+}: CommentActionMenuProps) {
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
 
   const { data: me } = useMe();
@@ -150,4 +150,4 @@ export const CommentActionMenu = ({
       )}
     </div>
   );
-};
+}

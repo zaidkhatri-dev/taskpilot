@@ -23,7 +23,7 @@ export interface WorkspaceBoardsProps {
   workspaceId: string;
 }
 
-export const WorkspaceBoards = ({ workspaceId }: WorkspaceBoardsProps) => {
+export function WorkspaceBoards({ workspaceId }: WorkspaceBoardsProps) {
   const pathname = usePathname();
   const canCreateBoard = useWorkspacePermission(workspaceId, "board:create");
 
@@ -89,4 +89,4 @@ export const WorkspaceBoards = ({ workspaceId }: WorkspaceBoardsProps) => {
       </SidebarGroupContent>
     </SidebarGroup>
   );
-};
+}

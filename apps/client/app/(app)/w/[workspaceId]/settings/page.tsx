@@ -5,7 +5,7 @@ interface SettingsPageProps {
   params: Promise<{ workspaceId: string }>;
 }
 
-const RoutePage = ({ params }: SettingsPageProps) => {
+function RoutePage({ params }: SettingsPageProps) {
   const { workspaceId } = use(params);
 
   return (
@@ -13,6 +13,6 @@ const RoutePage = ({ params }: SettingsPageProps) => {
       <WorkspaceSettings workspaceId={workspaceId} />
     </div>
   );
-};
+}
 
 export default RoutePage;

@@ -16,11 +16,7 @@ import { getAssignmentCapabilities } from "@repo/shared/utility/issue";
 import { checkPermission } from "@repo/shared/utility/workspace";
 import { useMemo } from "react";
 
-export const useIssue = (
-  workspaceId: string,
-  issueId: string,
-  enabled = true,
-) => {
+export function useIssue(workspaceId: string, issueId: string, enabled = true) {
   return useQuery({
     queryKey: queryKeys.issues.scope(workspaceId, issueId),
 
@@ -40,9 +36,9 @@ export const useIssue = (
 
     enabled: enabled && Boolean(workspaceId) && Boolean(issueId),
   });
-};
+}
 
-export const useMoveIssue = () => {
+export function useMoveIssue() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -90,9 +86,9 @@ export const useMoveIssue = () => {
       });
     },
   });
-};
+}
 
-export const useDeleteIssue = () => {
+export function useDeleteIssue() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -132,9 +128,9 @@ export const useDeleteIssue = () => {
       });
     },
   });
-};
+}
 
-export const useAssignIssue = () => {
+export function useAssignIssue() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -179,7 +175,7 @@ export const useAssignIssue = () => {
       });
     },
   });
-};
+}
 
 const NO_ASSIGNMENT = {
   canAssignSelf: false,
@@ -187,10 +183,7 @@ const NO_ASSIGNMENT = {
   canUnassign: false,
 } as const;
 
-export const useIssueAssignmentPermissions = (
-  workspaceId: string | undefined,
-  issue: { createdById?: string | null; assignedTo?: { id: string } | null },
-) => {
+export function useIssueAssignmentPermissions(workspaceId: string | undefined, issue: { createdById?: string | null; assignedTo?: { id: string } | null }) {
   const { data: me } = useMe();
   const role = useWorkspaceRole(workspaceId);
 
@@ -199,9 +192,6 @@ export const useIssueAssignmentPermissions = (
   const assignedToId = issue.assignedTo?.id ?? null;
 
   return useMemo(() => {
-    if (!meId || !role || !checkPermission("issue:assign", role)) {
-      return NO_ASSIGNMENT;
-    }
-    return getAssignmentCapabilities(role, meId, { createdById, assignedToId });
+    return !meId || !role || !checkPermission("issue:assign", role) ? NO_ASSIGNMENT : getAssignmentCapabilities(role, meId, { createdById, assignedToId });
   }, [meId, role, createdById, assignedToId]);
-};
+}

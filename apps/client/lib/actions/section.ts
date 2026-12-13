@@ -14,10 +14,7 @@ import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "../utils/network";
 import { getCookieForServerActions } from "../utils/cookie";
 
-export const createSection = async (
-  _prevState: FormActionState | null,
-  formData: FormData,
-): Promise<FormActionState> => {
+export async function createSection(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
 
   const result = validateAction(objFormData, createSectionSchema);
@@ -59,12 +56,9 @@ export const createSection = async (
   } catch (error) {
     return handleServerNetworkError(error, objFormData);
   }
-};
+}
 
-export const updateSection = async (
-  _prevState: FormActionState | null,
-  formData: FormData,
-): Promise<FormActionState> => {
+export async function updateSection(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
 
   const result = validateAction(objFormData, updateSectionSchema);
@@ -106,4 +100,4 @@ export const updateSection = async (
   } catch (error) {
     return handleServerNetworkError(error, objFormData);
   }
-};
+}

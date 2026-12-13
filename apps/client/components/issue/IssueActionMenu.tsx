@@ -52,10 +52,10 @@ interface ActionConfig {
   onSelect: () => void;
 }
 
-export const IssueActionMenu = ({
+export function IssueActionMenu({
   workspaceId,
   issue,
-}: IssueActionMenuProps) => {
+}: IssueActionMenuProps) {
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
 
   // All hooks run before any early return
@@ -237,4 +237,4 @@ export const IssueActionMenu = ({
       )}
     </div>
   );
-};
+}

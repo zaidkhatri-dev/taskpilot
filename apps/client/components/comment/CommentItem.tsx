@@ -16,11 +16,11 @@ export interface CommentItemProps {
   comment: IssueCommentItem;
 }
 
-export const CommentItem = ({
+export function CommentItem({
   workspaceId,
   issueId,
   comment,
-}: CommentItemProps) => {
+}: CommentItemProps) {
   return (
     <div className="space-y-2 rounded-lg border p-3">
       <div className="flex items-start justify-between gap-2">
@@ -54,4 +54,4 @@ export const CommentItem = ({
       </div>
     </div>
   );
-};
+}

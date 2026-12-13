@@ -47,13 +47,13 @@ interface CreateIssueFormProps {
   triggerIsNativeButton?: boolean;
 }
 
-export const CreateIssueForm = ({
+export function CreateIssueForm({
   workspaceId,
   boardId,
   sectionId,
   trigger,
   triggerIsNativeButton = true,
-}: CreateIssueFormProps) => {
+}: CreateIssueFormProps) {
   const canCreateIssue = useWorkspacePermission(workspaceId, "issue:create");
   const [open, setOpen] = useState(false);
 
@@ -86,7 +86,7 @@ export const CreateIssueForm = ({
       </DialogContent>
     </Dialog>
   );
-};
+}
 
 interface CreateIssueFormBodyProps {
   workspaceId: string;
@@ -95,12 +95,12 @@ interface CreateIssueFormBodyProps {
   onSuccess: () => void;
 }
 
-const CreateIssueFormBody = ({
+function CreateIssueFormBody({
   workspaceId,
   boardId,
   sectionId,
   onSuccess,
-}: CreateIssueFormBodyProps) => {
+}: CreateIssueFormBodyProps) {
   const queryClient = useQueryClient();
   const [state, formAction, isPending] = useActionState(createIssue, null);
 
@@ -225,6 +225,6 @@ const CreateIssueFormBody = ({
       </DialogFooter>
     </form>
   );
-};
+}
 
 export default CreateIssueForm;

@@ -14,10 +14,7 @@ import { clientConfig } from "@repo/config/client";
 import { handleServerNetworkError } from "@/lib/utils/network";
 import { getCookieForServerActions } from "@/lib/utils/cookie";
 
-export const addComment = async (
-  _prevState: FormActionState | null,
-  formData: FormData,
-): Promise<FormActionState> => {
+export async function addComment(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
   const result = validateAction(objFormData, addCommentSchema);
 
@@ -58,12 +55,9 @@ export const addComment = async (
   } catch (error) {
     return handleServerNetworkError(error, objFormData);
   }
-};
+}
 
-export const updateComment = async (
-  _prevState: FormActionState | null,
-  formData: FormData,
-): Promise<FormActionState> => {
+export async function updateComment(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
   const result = validateAction(objFormData, updateCommentSchema);
 
@@ -104,4 +98,4 @@ export const updateComment = async (
   } catch (error) {
     return handleServerNetworkError(error, objFormData);
   }
-};
+}

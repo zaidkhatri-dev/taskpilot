@@ -12,10 +12,10 @@ interface InvitationActionsProps {
   workspaceName: string;
 }
 
-const InvitationActions = ({
+function InvitationActions({
   workspaceId,
   workspaceName,
-}: InvitationActionsProps) => {
+}: InvitationActionsProps) {
   const { mutate: processInvitation, isPending } =
     useProcessWorkspaceInvitation();
 
@@ -62,9 +62,9 @@ const InvitationActions = ({
       </ConfirmationDialog>
     </div>
   );
-};
+}
 
-export const InvitationsList = () => {
+export function InvitationsList() {
   const {
     data: invitations,
     isPending,
@@ -102,4 +102,4 @@ export const InvitationsList = () => {
       )}
     </div>
   );
-};
+}

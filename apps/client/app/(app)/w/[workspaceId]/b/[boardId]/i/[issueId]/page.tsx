@@ -5,7 +5,7 @@ interface IssuePageProps {
   params: Promise<{ workspaceId: string; boardId: string; issueId: string }>;
 }
 
-const RoutePage = ({ params }: IssuePageProps) => {
+function RoutePage({ params }: IssuePageProps) {
   const { workspaceId, boardId, issueId } = use(params);
 
   return (
@@ -15,6 +15,6 @@ const RoutePage = ({ params }: IssuePageProps) => {
       issueId={issueId}
     />
   );
-};
+}
 
 export default RoutePage;

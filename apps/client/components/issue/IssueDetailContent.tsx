@@ -13,7 +13,7 @@ export interface IssueDetailContentProps {
   issue: IssueData;
 }
 
-export const IssueDetailContent = ({ issue }: IssueDetailContentProps) => {
+export function IssueDetailContent({ issue }: IssueDetailContentProps) {
   const isOverdue = issue.deadline ? isDatePast(issue.deadline) : false;
 
   return (
@@ -67,6 +67,6 @@ export const IssueDetailContent = ({ issue }: IssueDetailContentProps) => {
       </div>
     </div>
   );
-};
+}
 
 export default IssueDetailContent;

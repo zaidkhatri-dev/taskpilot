@@ -44,7 +44,7 @@ export interface UpdateCommentFormProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-export const UpdateCommentForm = ({
+export function UpdateCommentForm({
   workspaceId,
   issueId,
   comment,
@@ -52,7 +52,7 @@ export const UpdateCommentForm = ({
   triggerIsNativeButton = true,
   open: controlledOpen,
   onOpenChange,
-}: UpdateCommentFormProps) => {
+}: UpdateCommentFormProps) {
   const canUpdateComment = useWorkspacePermission(
     workspaceId,
     "comment:update",
@@ -102,9 +102,9 @@ export const UpdateCommentForm = ({
       </DialogContent>
     </Dialog>
   );
-};
+}
 
-const UpdateCommentFormBody = ({
+function UpdateCommentFormBody({
   workspaceId,
   issueId,
   comment,
@@ -114,7 +114,7 @@ const UpdateCommentFormBody = ({
   issueId: string;
   comment: CommentUpdateTarget;
   onSuccess: () => void;
-}) => {
+}) {
   const queryClient = useQueryClient();
   const [state, formAction, isPending] = useActionState(updateComment, null);
   const [content, setContent] = useState(comment.content);
@@ -186,4 +186,4 @@ const UpdateCommentFormBody = ({
       </DialogFooter>
     </form>
   );
-};
+}

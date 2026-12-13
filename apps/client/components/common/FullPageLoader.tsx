@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export const FullPageLoader = () => {
+export function FullPageLoader() {
   return (
     <div className="flex min-h-screen w-full items-center justify-center">
       <Image
@@ -13,4 +13,4 @@ export const FullPageLoader = () => {
       />
     </div>
   );
-};
+}

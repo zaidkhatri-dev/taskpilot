@@ -25,13 +25,13 @@ export interface UsersTableProps {
   emptyMessage: string;
 }
 
-export const UsersTable = ({
+export function UsersTable({
   workspaceId,
   users,
   status,
   isPending,
   emptyMessage,
-}: UsersTableProps) => {
+}: UsersTableProps) {
   const showActions = status === "accepted";
 
   return (
@@ -100,4 +100,4 @@ export const UsersTable = ({
       </Table>
     </div>
   );
-};
+}

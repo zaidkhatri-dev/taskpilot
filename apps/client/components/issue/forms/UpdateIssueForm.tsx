@@ -54,14 +54,14 @@ export interface IssueUpdateFormProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-export const IssueUpdateForm = ({
+export function IssueUpdateForm({
   workspaceId,
   issue,
   trigger,
   triggerIsNativeButton = true,
   open: controlledOpen,
   onOpenChange,
-}: IssueUpdateFormProps) => {
+}: IssueUpdateFormProps) {
   const [internalOpen, setInternalOpen] = useState(false);
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : internalOpen;
@@ -102,9 +102,9 @@ export const IssueUpdateForm = ({
       </DialogContent>
     </Dialog>
   );
-};
+}
 
-const IssueUpdateFormBody = ({
+function IssueUpdateFormBody({
   workspaceId,
   issue,
   onSuccess,
@@ -112,7 +112,7 @@ const IssueUpdateFormBody = ({
   workspaceId: string;
   issue: IssueUpdateTarget;
   onSuccess: () => void;
-}) => {
+}) {
   const { boardId } = useParams<{ boardId: string }>();
   const queryClient = useQueryClient();
   const [state, formAction, isPending] = useActionState(updateIssue, null);
@@ -254,4 +254,4 @@ const IssueUpdateFormBody = ({
       </DialogFooter>
     </form>
   );
-};
+}

@@ -11,7 +11,7 @@ export interface CommentListProps {
   issueId: string;
 }
 
-export const CommentList = ({ workspaceId, issueId }: CommentListProps) => {
+export function CommentList({ workspaceId, issueId }: CommentListProps) {
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   const {
@@ -82,4 +82,4 @@ export const CommentList = ({ workspaceId, issueId }: CommentListProps) => {
       )}
     </div>
   );
-};
+}

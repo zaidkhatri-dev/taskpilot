@@ -4,7 +4,7 @@ import { TableCell, TableRow } from "@/components/ui/table";
 
 const ROW_COUNT = 5;
 
-export const UsersTableSkeleton = ({ showActions }: { showActions: boolean }) => {
+export function UsersTableSkeleton({ showActions }: { showActions: boolean }) {
   return (
     <>
       {Array.from({ length: ROW_COUNT }).map((_, i) => (
@@ -29,9 +29,9 @@ export const UsersTableSkeleton = ({ showActions }: { showActions: boolean }) =>
       ))}
     </>
   );
-};
+}
 
-export const UsersCardsSkeleton = () => {
+export function UsersCardsSkeleton() {
   return (
     <>
       {Array.from({ length: ROW_COUNT }).map((_, i) => (
@@ -56,4 +56,4 @@ export const UsersCardsSkeleton = () => {
       ))}
     </>
   );
-};
+}

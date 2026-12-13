@@ -12,12 +12,12 @@ export interface IssueListProps {
   boardId: string;
 }
 
-export const IssueList = ({
+export function IssueList({
   issues,
   sectionId,
   workspaceId,
   boardId,
-}: IssueListProps) => {
+}: IssueListProps) {
   if (issues.length === 0) return null;
 
   return (
@@ -34,4 +34,4 @@ export const IssueList = ({
       ))}
     </div>
   );
-};
+}

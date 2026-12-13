@@ -17,14 +17,14 @@ interface DescriptionFieldProps
   error?: string;
 }
 
-export const DescriptionField = ({
+export function DescriptionField({
   id = "description",
   label = "Description",
   helperText,
   error,
   className,
   ...props
-}: DescriptionFieldProps) => {
+}: DescriptionFieldProps) {
   const errorId = `${id}-error`;
   const descId = `${id}-desc`;
 
@@ -56,4 +56,4 @@ export const DescriptionField = ({
       )}
     </Field>
   );
-};
+}

@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export const UserProfileMenuSkeleton = () => {
+export function UserProfileMenuSkeleton() {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -23,4 +23,4 @@ export const UserProfileMenuSkeleton = () => {
       </SidebarMenuItem>
     </SidebarMenu>
   );
-};
+}

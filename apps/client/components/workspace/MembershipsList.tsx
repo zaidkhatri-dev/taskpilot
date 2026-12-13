@@ -16,10 +16,10 @@ interface LeaveWorkspaceButtonProps {
   workspaceName: string;
 }
 
-const LeaveWorkspaceButton = ({
+function LeaveWorkspaceButton({
   workspaceId,
   workspaceName,
-}: LeaveWorkspaceButtonProps) => {
+}: LeaveWorkspaceButtonProps) {
   const canLeave = useWorkspacePermission(workspaceId, "workspace:leave");
   const { mutate: leave, isPending } = useLeaveWorkspace();
 
@@ -42,9 +42,9 @@ const LeaveWorkspaceButton = ({
       You will lose access to all its boards and tasks.
     </ConfirmationDialog>
   );
-};
+}
 
-export const MembershipsList = () => {
+export function MembershipsList() {
   const { data: workspaces, isPending, isError, error } = useWorkspaces();
 
   if (isError && !workspaces) {
@@ -82,4 +82,4 @@ export const MembershipsList = () => {
       )}
     </div>
   );
-};
+}

@@ -49,7 +49,7 @@ const ROLE_META: Record<Role, { label: string; icon: typeof Crown }> = {
   member: { label: "Member", icon: User },
 };
 
-const getRoleSections = (role: Role): RuleSection[] => {
+function getRoleSections(role: Role): RuleSection[] {
   const isPrivileged = role === "owner" || role === "admin";
 
   return [
@@ -138,9 +138,9 @@ const getRoleSections = (role: Role): RuleSection[] => {
           ],
     },
   ];
-};
+}
 
-export const IssueInfoDialog = ({ workspaceId }: IssueInfoDialogProps) => {
+export function IssueInfoDialog({ workspaceId }: IssueInfoDialogProps) {
   const role = useWorkspaceRole(workspaceId);
 
   if (!role) return null;
@@ -220,4 +220,4 @@ export const IssueInfoDialog = ({ workspaceId }: IssueInfoDialogProps) => {
       </DialogContent>
     </Dialog>
   );
-};
+}

@@ -10,10 +10,10 @@ export interface ProtectedRouteProps {
   requireOnboarding: boolean;
 }
 
-export const ProtectedRoute = ({
+export function ProtectedRoute({
   children,
   requireOnboarding,
-}: ProtectedRouteProps) => {
+}: ProtectedRouteProps) {
   const router = useRouter();
   const { data: session, isPending } = useSession();
 
@@ -43,11 +43,7 @@ export const ProtectedRoute = ({
     session !== undefined &&
     (requireOnboarding ? session.isOnboarded : !session.isOnboarded);
 
-  if (!isAuthorized) {
-    return <FullPageLoader />;
-  }
-
-  return children;
-};
+  return !isAuthorized ? <FullPageLoader /> : children;
+}
 
 export default ProtectedRoute;

@@ -30,10 +30,11 @@ export function validateAction(
   };
 }
 
-export const cleanFormData = (formData: FormData): Record<string, unknown> =>
-  Object.fromEntries(
+export function cleanFormData(formData: FormData): Record<string, unknown> {
+  return Object.fromEntries(
     [...formData].filter(([key]) => !key.startsWith("$ACTION_")),
   );
+}
 
 export function getFieldError(
   errors: FieldError[] | null,

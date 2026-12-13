@@ -22,7 +22,7 @@ import { useMe } from "@/hooks/user";
 import { useLogout } from "@/hooks/auth";
 import { formatName } from "@/lib/utils/formatting";
 
-export const UserProfileMenu = () => {
+export function UserProfileMenu() {
   const { data: user, isPending, isError, error } = useMe();
   const { mutate: handleLogout, isPending: isLoggingOut } = useLogout();
 
@@ -109,4 +109,4 @@ export const UserProfileMenu = () => {
       </SidebarMenuItem>
     </SidebarMenu>
   );
-};
+}

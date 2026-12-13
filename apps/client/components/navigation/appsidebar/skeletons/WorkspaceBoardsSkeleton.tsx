@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const SKELETON_WIDTHS = ["w-3/5", "w-4/5", "w-2/3"];
 
-export const WorkspaceBoardsSkeleton = () => {
+export function WorkspaceBoardsSkeleton() {
   return (
     <>
       {SKELETON_WIDTHS.map((width, index) => (
@@ -16,4 +16,4 @@ export const WorkspaceBoardsSkeleton = () => {
       ))}
     </>
   );
-};
+}

@@ -28,7 +28,7 @@ interface ConfirmationDialogProps {
   isNativeButton?: boolean;
 }
 
-export const ConfirmationDialog = ({
+export function ConfirmationDialog({
   title,
   children,
   trigger,
@@ -40,7 +40,7 @@ export const ConfirmationDialog = ({
   open: controlledOpen,
   onOpenChange: controlledOnOpenChange,
   isNativeButton = true,
-}: ConfirmationDialogProps) => {
+}: ConfirmationDialogProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
 
   const isControlled = controlledOpen !== undefined;
@@ -51,7 +51,7 @@ export const ConfirmationDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      {<DialogTrigger render={trigger} nativeButton={isNativeButton} />}
+      <DialogTrigger render={trigger} nativeButton={isNativeButton} />
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
@@ -70,6 +70,6 @@ export const ConfirmationDialog = ({
       </DialogContent>
     </Dialog>
   );
-};
+}
 
 export default ConfirmationDialog;

@@ -45,7 +45,7 @@ export interface UpdateSectionFormProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-export const UpdateSectionForm = ({
+export function UpdateSectionForm({
   workspaceId,
   boardId,
   section,
@@ -53,7 +53,7 @@ export const UpdateSectionForm = ({
   triggerIsNativeButton = true,
   open,
   onOpenChange,
-}: UpdateSectionFormProps) => {
+}: UpdateSectionFormProps) {
   const canUpdate = useWorkspacePermission(workspaceId, "section:update");
   const [internalOpen, setInternalOpen] = useState(false);
 
@@ -98,7 +98,7 @@ export const UpdateSectionForm = ({
       </DialogContent>
     </Dialog>
   );
-};
+}
 
 function UpdateSectionFormBody({
   workspaceId,

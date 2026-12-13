@@ -45,14 +45,14 @@ export interface UpdateBoardFormProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-export const UpdateBoardForm = ({
+export function UpdateBoardForm({
   workspaceId,
   board,
   trigger,
   triggerIsNativeButton = true,
   open: controlledOpen,
   onOpenChange,
-}: UpdateBoardFormProps) => {
+}: UpdateBoardFormProps) {
   const [internalOpen, setInternalOpen] = useState(false);
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : internalOpen;
@@ -93,7 +93,7 @@ export const UpdateBoardForm = ({
       </DialogContent>
     </Dialog>
   );
-};
+}
 
 function UpdateBoardFormBody({
   workspaceId,

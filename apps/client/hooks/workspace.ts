@@ -28,7 +28,7 @@ import { toast } from "@/components/ui/toast";
 import { useRouter } from "next/navigation";
 import type { WorkspaceItem } from "@repo/shared/contracts/response/workspace";
 
-export const useWorkspaces = () => {
+export function useWorkspaces() {
   return useQuery({
     queryKey: queryKeys.workspaces.all,
 
@@ -42,12 +42,9 @@ export const useWorkspaces = () => {
       return result.data;
     },
   });
-};
+}
 
-export const useWorkspaceUsers = (
-  workspaceId: string,
-  params?: WorkspaceUsersParams,
-) => {
+export function useWorkspaceUsers(workspaceId: string, params?: WorkspaceUsersParams) {
   return useQuery({
     queryKey: queryKeys.workspaces.users(workspaceId, params),
 
@@ -63,13 +60,9 @@ export const useWorkspaceUsers = (
 
     enabled: Boolean(workspaceId),
   });
-};
+}
 
-export const useWorkspaceAllUsers = (
-  workspaceId: string,
-  name?: string,
-  enabled: boolean = true,
-) => {
+export function useWorkspaceAllUsers(workspaceId: string, name?: string, enabled: boolean = true) {
   return useQuery({
     queryKey: queryKeys.workspaces.allUsers(workspaceId, name),
 
@@ -85,35 +78,24 @@ export const useWorkspaceAllUsers = (
 
     enabled: Boolean(workspaceId) && enabled,
   });
-};
+}
 
-export const useWorkspaceRole = (
-  workspaceId?: string,
-): WorkspaceMembershipRoles | undefined => {
+export function useWorkspaceRole(workspaceId?: string): WorkspaceMembershipRoles | undefined {
   const { data: workspaces } = useWorkspaces();
   return workspaces?.find((workspace) => workspace.id === workspaceId)?.role;
-};
+}
 
-export const useWorkspacePermission = (
-  workspaceId: string | undefined,
-  permission: Permission,
-): boolean => {
+export function useWorkspacePermission(workspaceId: string | undefined, permission: Permission): boolean {
   const role = useWorkspaceRole(workspaceId);
-  if (!role) return false;
-  return checkPermission(permission, role);
-};
+  return !role ? false : checkPermission(permission, role);
+}
 
-export const useTargetPermission = (
-  action: TargetedAction,
-  workspaceId: string | undefined,
-  targetRole: WorkspaceMembershipRoles,
-): boolean => {
+export function useTargetPermission(action: TargetedAction, workspaceId: string | undefined, targetRole: WorkspaceMembershipRoles): boolean {
   const role = useWorkspaceRole(workspaceId);
-  if (!role) return false;
-  return checkTargetPermission(action, role, targetRole);
-};
+  return !role ? false : checkTargetPermission(action, role, targetRole);
+}
 
-export const useLeaveWorkspace = () => {
+export function useLeaveWorkspace() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -143,9 +125,9 @@ export const useLeaveWorkspace = () => {
       });
     },
   });
-};
+}
 
-export const useProcessWorkspaceInvitation = () => {
+export function useProcessWorkspaceInvitation() {
   const queryClient = useQueryClient();
   const router = useRouter();
 
@@ -194,9 +176,9 @@ export const useProcessWorkspaceInvitation = () => {
       });
     },
   });
-};
+}
 
-export const useDeleteWorkspace = () => {
+export function useDeleteWorkspace() {
   const queryClient = useQueryClient();
   const router = useRouter();
 
@@ -235,9 +217,9 @@ export const useDeleteWorkspace = () => {
       });
     },
   });
-};
+}
 
-export const useRemoveWorkspaceUser = () => {
+export function useRemoveWorkspaceUser() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -274,9 +256,9 @@ export const useRemoveWorkspaceUser = () => {
       });
     },
   });
-};
+}
 
-export const useChangeWorkspaceUserRole = () => {
+export function useChangeWorkspaceUserRole() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -316,9 +298,9 @@ export const useChangeWorkspaceUserRole = () => {
       });
     },
   });
-};
+}
 
-export const useTransferWorkspaceOwnership = () => {
+export function useTransferWorkspaceOwnership() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -361,4 +343,4 @@ export const useTransferWorkspaceOwnership = () => {
       });
     },
   });
-};
+}

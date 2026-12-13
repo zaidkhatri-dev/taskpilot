@@ -19,7 +19,7 @@ export interface WorkspaceSettingsProps {
   workspaceId: string;
 }
 
-export const WorkspaceSettings = ({ workspaceId }: WorkspaceSettingsProps) => {
+export function WorkspaceSettings({ workspaceId }: WorkspaceSettingsProps) {
   const { data: workspaces, isPending, isError, error } = useWorkspaces();
   const { mutate, isPending: isDeleting } = useDeleteWorkspace();
   const canDeleteWorkspace = useWorkspacePermission(
@@ -104,4 +104,4 @@ export const WorkspaceSettings = ({ workspaceId }: WorkspaceSettingsProps) => {
       </div>
     </div>
   );
-};
+}

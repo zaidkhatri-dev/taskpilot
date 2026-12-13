@@ -12,7 +12,7 @@ export type AssignIssuePayload =
   | { action: "assign"; assignToId: string }
   | { action: "unassign"; assignToId: null };
 
-export const getIssue = async (workspaceId: string, issueId: string) => {
+export async function getIssue(workspaceId: string, issueId: string) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}`,
@@ -28,9 +28,9 @@ export const getIssue = async (workspaceId: string, issueId: string) => {
   } catch (error) {
     throw new Error("Network error, please try again later.", { cause: error });
   }
-};
+}
 
-export const deleteIssue = async (workspaceId: string, issueId: string) => {
+export async function deleteIssue(workspaceId: string, issueId: string) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}`,
@@ -46,13 +46,9 @@ export const deleteIssue = async (workspaceId: string, issueId: string) => {
   } catch (error) {
     throw new Error("Network error, please try again later.", { cause: error });
   }
-};
+}
 
-export const assignIssue = async (
-  workspaceId: string,
-  issueId: string,
-  payload: AssignIssuePayload,
-) => {
+export async function assignIssue(workspaceId: string, issueId: string, payload: AssignIssuePayload) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}/assignment`,
@@ -72,15 +68,9 @@ export const assignIssue = async (
   } catch (error) {
     throw new Error("Network error, please try again later.", { cause: error });
   }
-};
+}
 
-export const moveIssue = async (
-  workspaceId: string,
-  issueId: string,
-  sectionId: string,
-  beforeIssueId: string | null,
-  afterIssueId: string | null,
-) => {
+export async function moveIssue(workspaceId: string, issueId: string, sectionId: string, beforeIssueId: string | null, afterIssueId: string | null) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}/move`,
@@ -104,4 +94,4 @@ export const moveIssue = async (
   } catch (error) {
     throw new Error("Network error, please try again later.", { cause: error });
   }
-};
+}

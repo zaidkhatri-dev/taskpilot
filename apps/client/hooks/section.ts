@@ -6,7 +6,7 @@ import { deleteSection, moveSection } from "@/lib/services/section";
 import { queryKeys } from "@/hooks/keys";
 import { toast } from "@/components/ui/toast";
 
-export const useMoveSection = () => {
+export function useMoveSection() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -51,9 +51,9 @@ export const useMoveSection = () => {
       });
     },
   });
-};
+}
 
-export const useDeleteSection = () => {
+export function useDeleteSection() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -89,4 +89,4 @@ export const useDeleteSection = () => {
       });
     },
   });
-};
+}

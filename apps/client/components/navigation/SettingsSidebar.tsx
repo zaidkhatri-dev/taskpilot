@@ -20,7 +20,7 @@ import {
 
 import { UserProfileMenu } from "@/components/user/UserProfileMenu";
 
-export const SettingsSidebar = () => {
+export function SettingsSidebar() {
   const pathname = usePathname();
 
   return (
@@ -108,4 +108,4 @@ export const SettingsSidebar = () => {
       </SidebarFooter>
     </Sidebar>
   );
-};
+}

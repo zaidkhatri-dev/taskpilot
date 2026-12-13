@@ -4,7 +4,7 @@ export interface SettingsListSkeletonProps {
   variant: "invitations" | "memberships";
 }
 
-export const SettingsListSkeleton = ({ variant }: SettingsListSkeletonProps) => {
+export function SettingsListSkeleton({ variant }: SettingsListSkeletonProps) {
   return (
     <>
       {Array.from({ length: 3 }).map((_, index) => (
@@ -29,4 +29,4 @@ export const SettingsListSkeleton = ({ variant }: SettingsListSkeletonProps) => 
       ))}
     </>
   );
-};
+}

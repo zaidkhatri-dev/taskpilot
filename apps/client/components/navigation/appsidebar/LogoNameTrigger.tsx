@@ -6,7 +6,7 @@ interface LogoNameTriggerProps {
   workspaceId: string;
 }
 
-export const LogoNameTrigger = ({ workspaceId }: LogoNameTriggerProps) => {
+export function LogoNameTrigger({ workspaceId }: LogoNameTriggerProps) {
   return (
     <div className="flex w-full items-center justify-between gap-2 overflow-hidden px-1 py-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0">
       <Link
@@ -30,4 +30,4 @@ export const LogoNameTrigger = ({ workspaceId }: LogoNameTriggerProps) => {
       <SidebarTrigger />
     </div>
   );
-};
+}

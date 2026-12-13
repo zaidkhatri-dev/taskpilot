@@ -5,10 +5,10 @@ interface BoardPageProps {
   params: Promise<{ workspaceId: string; boardId: string }>;
 }
 
-const RoutePage = ({ params }: BoardPageProps) => {
+function RoutePage({ params }: BoardPageProps) {
   const { workspaceId, boardId } = use(params);
 
   return <BoardView workspaceId={workspaceId} boardId={boardId} />;
-};
+}
 
 export default RoutePage;

@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export const UpdateUserFormSkeleton = () => {
+export function UpdateUserFormSkeleton() {
   return (
     <div className="flex w-full max-w-2xl flex-col items-center gap-6">
       <div className="flex flex-col items-center gap-3">
@@ -21,4 +21,4 @@ export const UpdateUserFormSkeleton = () => {
       </div>
     </div>
   );
-};
+}

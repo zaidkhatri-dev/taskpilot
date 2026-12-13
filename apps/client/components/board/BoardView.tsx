@@ -17,7 +17,7 @@ export interface BoardViewProps {
   boardId: string;
 }
 
-export const BoardView = ({ workspaceId, boardId }: BoardViewProps) => {
+export function BoardView({ workspaceId, boardId }: BoardViewProps) {
   const canCreateSection = useWorkspacePermission(
     workspaceId,
     "section:create",
@@ -91,4 +91,4 @@ export const BoardView = ({ workspaceId, boardId }: BoardViewProps) => {
       </div>
     </div>
   );
-};
+}

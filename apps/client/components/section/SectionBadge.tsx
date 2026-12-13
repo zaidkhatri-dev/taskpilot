@@ -7,7 +7,7 @@ export interface SectionBadgeProps {
   index?: number;
 }
 
-export const SectionBadge = ({ title }: SectionBadgeProps) => {
+export function SectionBadge({ title }: SectionBadgeProps) {
   const formattedTitle = formatName(title);
   const style = getSectionStyle(title);
 
@@ -16,4 +16,4 @@ export const SectionBadge = ({ title }: SectionBadgeProps) => {
       {formattedTitle}
     </Badge>
   );
-};
+}

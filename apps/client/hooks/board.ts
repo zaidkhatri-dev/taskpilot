@@ -6,7 +6,7 @@ import { deleteBoard, getBoard, getBoards } from "@/lib/services/board";
 import { queryKeys } from "@/hooks/keys";
 import { toast } from "@/components/ui/toast";
 
-export const useBoard = (workspaceId: string, boardId: string) => {
+export function useBoard(workspaceId: string, boardId: string) {
   return useQuery({
     queryKey: queryKeys.boards.scope(workspaceId, boardId),
 
@@ -22,9 +22,9 @@ export const useBoard = (workspaceId: string, boardId: string) => {
 
     enabled: Boolean(workspaceId) && Boolean(boardId),
   });
-};
+}
 
-export const useWorkspaceBoards = (workspaceId: string) => {
+export function useWorkspaceBoards(workspaceId: string) {
   return useQuery({
     queryKey: queryKeys.boards.all(workspaceId),
 
@@ -40,9 +40,9 @@ export const useWorkspaceBoards = (workspaceId: string) => {
 
     enabled: Boolean(workspaceId),
   });
-};
+}
 
-export const useDeleteBoard = () => {
+export function useDeleteBoard() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -77,4 +77,4 @@ export const useDeleteBoard = () => {
       });
     },
   });
-};
+}

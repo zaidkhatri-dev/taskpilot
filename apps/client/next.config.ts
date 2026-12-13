@@ -1,5 +1,3 @@
-import { clientConfig } from "@repo/config/client";
-
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {

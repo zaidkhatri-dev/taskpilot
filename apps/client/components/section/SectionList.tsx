@@ -29,7 +29,7 @@ interface BoardDropZoneProps {
   children: ReactNode;
 }
 
-const BoardDropZone = ({ children }: BoardDropZoneProps) => {
+function BoardDropZone({ children }: BoardDropZoneProps) {
   const { ref } = useDroppable({
     id: "board",
     accept: "section",
@@ -44,14 +44,14 @@ const BoardDropZone = ({ children }: BoardDropZoneProps) => {
       {children}
     </div>
   );
-};
+}
 
-export const SectionList = ({
+export function SectionList({
   sections,
   workspaceId,
   boardId,
   canCreateSection,
-}: SectionListProps) => {
+}: SectionListProps) {
   const [prevSections, setPrevSections] = useState<Section[]>(sections);
   const [orderedSections, setOrderedSections] = useState<Section[]>(sections);
   const dragSnapshotRef = useRef<Section[] | null>(null);
@@ -63,15 +63,15 @@ export const SectionList = ({
     setOrderedSections(sections);
   }
 
-  const handleDragStart: ComponentProps<
-    typeof DragDropProvider
-  >["onDragStart"] = () => {
+  function handleDragStart() {
     dragSnapshotRef.current = orderedSections;
-  };
+  }
 
-  const handleDragOver: ComponentProps<
-    typeof DragDropProvider
-  >["onDragOver"] = (event) => {
+  function handleDragOver(
+    event: Parameters<
+      NonNullable<ComponentProps<typeof DragDropProvider>["onDragOver"]>
+    >[0],
+  ) {
     const { source, target } = event.operation;
     if (!source || !target || source.type !== "issue") return;
 
@@ -133,9 +133,11 @@ export const SectionList = ({
     });
   };
 
-  const handleDragEnd: ComponentProps<typeof DragDropProvider>["onDragEnd"] = (
-    event,
-  ) => {
+  function handleDragEnd(
+    event: Parameters<
+      NonNullable<ComponentProps<typeof DragDropProvider>["onDragEnd"]>
+    >[0],
+  ) {
     const previousSections = dragSnapshotRef.current ?? orderedSections;
     dragSnapshotRef.current = null;
 
@@ -272,6 +274,6 @@ export const SectionList = ({
       </BoardDropZone>
     </DragDropProvider>
   );
-};
+}
 
 export default SectionList;

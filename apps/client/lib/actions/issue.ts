@@ -11,10 +11,7 @@ import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "../utils/network";
 import { getCookieForServerActions } from "../utils/cookie";
 
-export const createIssue = async (
-  _prevState: FormActionState | null,
-  formData: FormData,
-): Promise<FormActionState> => {
+export async function createIssue(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
 
   const normalizedFormData = {
@@ -67,12 +64,9 @@ export const createIssue = async (
   } catch (error) {
     return handleServerNetworkError(error, objFormData);
   }
-};
+}
 
-export const updateIssue = async (
-  _prevState: FormActionState | null,
-  formData: FormData,
-): Promise<FormActionState> => {
+export async function updateIssue(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
 
   const normalizedFormData = {
@@ -131,4 +125,4 @@ export const updateIssue = async (
   } catch (error) {
     return handleServerNetworkError(error, objFormData);
   }
-};
+}

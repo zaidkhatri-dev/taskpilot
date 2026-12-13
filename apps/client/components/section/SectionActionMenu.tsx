@@ -32,11 +32,11 @@ interface ActionConfig {
   menuVariant?: "destructive";
 }
 
-export const SectionActionMenu = ({
+export function SectionActionMenu({
   workspaceId,
   boardId,
   section,
-}: SectionActionMenuProps) => {
+}: SectionActionMenuProps) {
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null);
 
   const canUpdateSection = useWorkspacePermission(
@@ -151,4 +151,4 @@ export const SectionActionMenu = ({
       )}
     </>
   );
-};
+}

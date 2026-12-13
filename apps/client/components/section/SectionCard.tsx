@@ -20,12 +20,12 @@ export interface SectionCardProps {
   boardId: string;
 }
 
-export const SectionCard = ({
+export function SectionCard({
   section,
   index,
   workspaceId,
   boardId,
-}: SectionCardProps) => {
+}: SectionCardProps) {
   const canUpdateSection = useWorkspacePermission(
     workspaceId,
     "section:update",
@@ -87,6 +87,6 @@ export const SectionCard = ({
       </div>
     </div>
   );
-};
+}
 
 export default SectionCard;
