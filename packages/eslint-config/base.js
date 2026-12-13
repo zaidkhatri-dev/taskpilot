@@ -65,7 +65,7 @@ export default [
       ],
 
       // use the logger / remove debug output
-      "no-console": ["warn", { allow: ["warn", "error"] }],
+      "no-console": ["warn", { allow: ["warn", "error", "info"] }],
     },
   },
 ];

@@ -5,23 +5,11 @@ import { boards } from "@repo/db/boards";
 import { users } from "@repo/db/users";
 import { comments } from "@repo/db/comments";
 import { alias } from "drizzle-orm/pg-core";
-import {
-  eq,
-  desc,
-  and,
-  sql,
-  inArray,
-  ne,
-  gt,
-  lt,
-  count,
-  type SQL,
-} from "drizzle-orm";
+import { eq, desc, and, sql, inArray, ne, gt, lt } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@repo/config/server";
 import type { CreateIssueParams, MoveIssueResult } from "@/types/issue.js";
 import { fail } from "@/utils/miscellaneous.js";
-import { getPaginationOffset, getTotalPages } from "@/utils/pagination.js";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,
@@ -299,8 +287,9 @@ export const moveIssue = async (
         createdById: issues.createdById,
       });
 
-    if (!updated) return fail(404, "Issue not found");
-    return { ok: true, data: updated };
+    return !updated
+      ? fail(404, "Issue not found")
+      : { ok: true, data: updated };
   });
 };
 

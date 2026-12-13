@@ -55,7 +55,7 @@ export const requireWorkspacePermission = (permission: Permission) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
       const workspaceId = req.params.workspaceId as string | undefined;
-      const userId = req.session.userId;
+      const {userId} = req.session;
 
       if (!userId) {
         throw new AppError("Unauthorized access", 401);

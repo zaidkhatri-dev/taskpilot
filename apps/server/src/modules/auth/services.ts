@@ -69,35 +69,37 @@ export const verifyMagicLinkService = async (rawToken: string) => {
 
   const email = key.split(":")[1]!;
 
-  let sessionData = null;
+  const sessionData: {
+    userId: string;
+    email: string;
+    isOnboarded: boolean;
+  } = {
+    userId: "",
+    email: "",
+    isOnboarded: false,
+  };
 
-  let fetchedUser = await getUserByEmail(email);
+  const fetchedUser = await getUserByEmail(email);
 
   if (!fetchedUser) {
-    let user = await createUser(email);
+    const user = await createUser(email);
 
-    sessionData = {
-      userId: user.userId,
-      email: user.email,
-      isOnboarded: false,
-    };
+    sessionData.userId = user.userId;
+    sessionData.email = user.email;
+    sessionData.isOnboarded = false;
   } else if (
     !fetchedUser.avatarId &&
     !fetchedUser.username &&
     !fetchedUser.firstName &&
     !fetchedUser.lastName
   ) {
-    sessionData = {
-      userId: fetchedUser.userId,
-      email: fetchedUser.email,
-      isOnboarded: false,
-    };
+    sessionData.userId = fetchedUser.userId;
+    sessionData.email = fetchedUser.email;
+    sessionData.isOnboarded = false;
   } else {
-    sessionData = {
-      userId: fetchedUser.userId,
-      email: fetchedUser.email,
-      isOnboarded: true,
-    };
+    sessionData.userId = fetchedUser.userId;
+    sessionData.email = fetchedUser.email;
+    sessionData.isOnboarded = true;
   }
 
   await delKey(key);

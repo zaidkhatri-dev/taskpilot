@@ -200,8 +200,9 @@ export const moveSection = async (
         position: sections.position,
       });
 
-    if (!updated) return fail(404, "Section not found");
-    return { ok: true, data: updated };
+    return !updated
+      ? fail(404, "Section not found")
+      : { ok: true, data: updated };
   });
 };
 

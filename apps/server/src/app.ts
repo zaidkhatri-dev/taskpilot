@@ -33,14 +33,14 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(checkIsServerShuttingDown);
 
-app.get("/health", (req: Request, res: Response) => {
+app.get("/health", (_req: Request, res: Response) => {
   res.status(200).json({
     status: "healthy",
     timestamp: Date.now(),
   });
 });
 
-app.get("/logo", (req: Request, res: Response) => {
+app.get("/logo", (_req: Request, res: Response) => {
   res.sendFile(getLogoPath(), (err) => {
     if (err) res.status(404).end();
   });
@@ -49,7 +49,7 @@ app.get("/logo", (req: Request, res: Response) => {
 app.set("trust proxy", 1);
 app.use(sessionHandler);
 
-const API_PREFIX = serverConfig.API_PREFIX;
+const { API_PREFIX } = serverConfig;
 
 app.use(`${API_PREFIX}/auth`, authRoutes);
 

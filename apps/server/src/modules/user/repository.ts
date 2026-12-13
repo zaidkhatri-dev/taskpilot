@@ -12,7 +12,7 @@ const dbClient = initDb({
   DB_SSL: serverConfig.DB_SSL,
 });
 
-export async function getUserById(userId: string) {
+export const getUserById = async (userId: string) => {
   const [user] = await dbClient
     .select({
       id: users.id,
@@ -25,50 +25,15 @@ export async function getUserById(userId: string) {
     .from(users)
     .where(eq(users.id, userId));
   return user;
-}
+};
 
-// export async function getUserByUsername(username: string) {
-//   const [user] = await dbClient
-//     .select({ id: users.id, username: users.username })
-//     .from(users)
-//     .where(eq(users.username, username));
-//   return user;
-// }
-
-// export async function getUserAndTeam(userId: string) {
-//   const result = await dbClient
-//     .select({
-//       username: users.username,
-//       firstname: users.firstName,
-//       lastname: users.lastName,
-//       email: users.email,
-//       avatarId: users.avatarId,
-//       teamName: teams.name,
-//       joiningStatus: teamMemberships.accepted,
-//     })
-//     .from(users)
-//     .innerJoin(teamMemberships, eq(teamMemberships.userId, users.id))
-//     .innerJoin(teams, eq(teamMemberships.teamId, teams.id))
-//     .where(and(eq(users.id, userId), eq(teamMemberships.role, "member")));
-
-//   return result;
-// }
-
-// export async function getUserRole(userId: string) {
-//   const [user] = await dbClient
-//     .select({ role: teamMemberships.role })
-//     .from(teamMemberships)
-//     .where(eq(teamMemberships.userId, userId));
-//   return user;
-// }
-
-export async function onboardUser(
+export const onboardUser = async (
   userId: string,
   username: string,
   avatarId: AvatarId,
   firstName: string,
   lastName: string,
-) {
+) => {
   const [user] = await dbClient
     .update(users)
     .set({
@@ -93,15 +58,15 @@ export async function onboardUser(
     });
 
   return user;
-}
+};
 
-export async function updateUser(
+export const updateUser = async (
   userId: string,
   username?: string,
   avatarId?: AvatarId,
   firstName?: string,
   lastName?: string,
-) {
+) => {
   const [user] = await dbClient
     .update(users)
     .set({
@@ -122,4 +87,4 @@ export async function updateUser(
     });
 
   return user;
-}
+};

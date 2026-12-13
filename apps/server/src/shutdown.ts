@@ -76,11 +76,11 @@ export class GracefulShutdownManager {
    */
   async shutdown(signal: string): Promise<void> {
     if (this.isShuttingDown) {
-      console.log("Shutdown already in progress");
+      console.info("Shutdown already in progress");
       return;
     }
 
-    console.log(`\n[Shutdown] Received ${signal}`);
+    console.info(`\n[Shutdown] Received ${signal}`);
 
     this.isShuttingDown = true;
 
@@ -99,11 +99,11 @@ export class GracefulShutdownManager {
       /**
        * Step 1: Stop accepting new connections.
        */
-      console.log("[Shutdown] Stopping HTTP server...");
+      console.info("[Shutdown] Stopping HTTP server...");
 
       await this.closeServer();
 
-      console.log("[Shutdown] HTTP server stopped");
+      console.info("[Shutdown] HTTP server stopped");
 
       /**
        * Step 2: Run cleanup handlers in reverse order.
@@ -111,7 +111,7 @@ export class GracefulShutdownManager {
       for (let i = this.cleanupHandlers.length - 1; i >= 0; i--) {
         const { name, handler } = this.cleanupHandlers[i]!;
 
-        console.log(`[Shutdown] Cleaning up: ${name}...`);
+        console.info(`[Shutdown] Cleaning up: ${name}...`);
 
         try {
           await Promise.race([
@@ -124,7 +124,7 @@ export class GracefulShutdownManager {
             }),
           ]);
 
-          console.log(`[Shutdown] ${name} cleaned up`);
+          console.info(`[Shutdown] ${name} cleaned up`);
         } catch (error) {
           console.error(
             `[Shutdown] Error cleaning up ${name}:`,
@@ -137,7 +137,7 @@ export class GracefulShutdownManager {
        * Step 3: Close remaining connections.
        */
       if (this.connections.size > 0) {
-        console.log(
+        console.info(
           `[Shutdown] Closing ${this.connections.size} remaining connections`,
         );
 
@@ -148,7 +148,7 @@ export class GracefulShutdownManager {
 
       const duration = Date.now() - startTime;
 
-      console.log(`[Shutdown] Completed in ${duration}ms`);
+      console.info(`[Shutdown] Completed in ${duration}ms`);
 
       clearTimeout(forceShutdownTimer);
 

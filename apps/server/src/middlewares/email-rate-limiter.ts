@@ -10,7 +10,7 @@ export const emailRateLimiter = async (
   next: NextFunction,
 ) => {
   try {
-    const email = req.body.email;
+    const {email} = req.body;
     const LINK_KEY = getMagicLinkKey(email);
 
     const val = await getHValue(LINK_KEY);

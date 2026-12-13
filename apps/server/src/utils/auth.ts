@@ -1,14 +1,3 @@
-import {
-  Permission,
-  PERMISSIONS,
-  TARGET_PERMISSIONS,
-  TargetedAction,
-} from "@repo/shared/contracts/permissions/workspace";
-import type { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
-import {
-  AssignmentScenario,
-  ASSIGNMENT_PERMISSIONS,
-} from "@repo/shared/contracts/permissions/issue";
 import { serverConfig } from "@repo/config/server";
 import { getLogoUrl } from "./logo.js";
 

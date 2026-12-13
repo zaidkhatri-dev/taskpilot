@@ -1,6 +1,6 @@
 import { Request } from "express";
 
-export function regenerateSession(req: Request): Promise<void> {
+export const regenerateSession = (req: Request): Promise<void> => {
   return new Promise((resolve, reject) => {
     req.session.regenerate((err) => {
       if (err) {
@@ -10,9 +10,9 @@ export function regenerateSession(req: Request): Promise<void> {
       }
     });
   });
-}
+};
 
-export function saveSession(req: Request): Promise<void> {
+export const saveSession = (req: Request): Promise<void> => {
   return new Promise((resolve, reject) => {
     req.session.save((err) => {
       if (err) {
@@ -22,4 +22,4 @@ export function saveSession(req: Request): Promise<void> {
       }
     });
   });
-}
+};

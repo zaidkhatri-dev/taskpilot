@@ -1,4 +1,3 @@
-import { readdirSync } from "node:fs";
 import globals from "globals";
 import base from "@repo/eslint-config/base";
 

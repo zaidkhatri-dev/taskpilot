@@ -9,11 +9,11 @@ import { serverConfig } from "@repo/config/server";
 // Requires top-level await support in your module.
 const redisClient = await initRedis(serverConfig.REDIS_URL);
 
-export async function setHValue(
+export const setHValue = async (
   key: string,
   payload: MagicLinkPayload,
   expireIn: number,
-) {
+) => {
   await redisClient
     .multi()
     .hSet(key, {
@@ -22,13 +22,13 @@ export async function setHValue(
     })
     .expire(key, expireIn)
     .exec();
-}
+};
 
-export async function getHValue(key: string) {
+export const getHValue = async (key: string) => {
   return await redisClient.hGetAll(key);
-}
+};
 
-export async function getHValueByToken(token: string) {
+export const getHValueByToken = async (token: string) => {
   let cursor = "0";
 
   do {
@@ -52,11 +52,11 @@ export async function getHValueByToken(token: string) {
   } while (cursor !== "0");
 
   return null;
-}
+};
 
-export async function delKey(key: string) {
+export const delKey = async (key: string) => {
   await redisClient.del(key);
-}
+};
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,
@@ -66,7 +66,7 @@ const dbClient = initDb({
   DB_SSL: serverConfig.DB_SSL,
 });
 
-export async function getUserByEmail(email: string) {
+export const getUserByEmail = async (email: string) => {
   const [user] = await dbClient
     .select({
       userId: users.id,
@@ -80,9 +80,9 @@ export async function getUserByEmail(email: string) {
     .where(eq(users.email, email));
 
   return user;
-}
+};
 
-export async function createUser(email: string) {
+export const createUser = async (email: string) => {
   const [user] = await dbClient.insert(users).values({ email }).returning({
     userId: users.id,
     email: users.email,
@@ -93,4 +93,4 @@ export async function createUser(email: string) {
   }
 
   return user;
-}
+};
