@@ -35,14 +35,16 @@ export function UpdateUserForm() {
   const [lastName, setLastName] = useState<string>("");
   const [username, setUsername] = useState<string>("");
 
+  const [prevUser, setPrevUser] = useState(user);
+
   // Sync local state with fetched user data (once loaded)
-  useEffect(() => {
-    if (!user) return;
+  if (user && user !== prevUser) {
+    setPrevUser(user);
     setSelectedAvatar(user.avatarId ?? "avatar_01");
     setFirstName(formatName(user.firstName));
     setLastName(formatName(user.lastName));
     setUsername(user.username ?? "");
-  }, [user]);
+  }
 
   const firstNameError = getFieldError(state?.errors ?? null, "firstName");
   const lastNameError = getFieldError(state?.errors ?? null, "lastName");

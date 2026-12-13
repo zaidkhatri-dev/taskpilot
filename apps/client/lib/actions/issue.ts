@@ -1,15 +1,15 @@
 "use server";
 
 import { createIssueSchema, updateIssueSchema } from "@repo/validation/issue";
-import { cleanFormData, validateAction } from "../utils/form";
+import { cleanFormData, validateAction } from "@/lib/utils/form";
 import { clientConfig } from "@repo/config/client";
 import type {
   CreateIssueResponse,
   UpdateIssueResponse,
 } from "@repo/shared/contracts/response/issue";
 import type { FormActionState } from "@/types/form";
-import { handleServerNetworkError } from "../utils/network";
-import { getCookieForServerActions } from "../utils/cookie";
+import { handleServerNetworkError } from "@/lib/utils/network";
+import { getCookieForServerActions } from "@/lib/utils/cookie";
 
 export async function createIssue(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);

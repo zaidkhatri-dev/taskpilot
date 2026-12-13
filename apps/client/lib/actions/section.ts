@@ -4,15 +4,15 @@ import {
   createSectionSchema,
   updateSectionSchema,
 } from "@repo/validation/section";
-import { cleanFormData, validateAction } from "../utils/form";
+import { cleanFormData, validateAction } from "@/lib/utils/form";
 import { clientConfig } from "@repo/config/client";
 import type {
   CreateSectionResponse,
   UpdateSectionResponse,
 } from "@repo/shared/contracts/response/section";
 import type { FormActionState } from "@/types/form";
-import { handleServerNetworkError } from "../utils/network";
-import { getCookieForServerActions } from "../utils/cookie";
+import { handleServerNetworkError } from "@/lib/utils/network";
+import { getCookieForServerActions } from "@/lib/utils/cookie";
 
 export async function createSection(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);

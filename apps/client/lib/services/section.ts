@@ -16,12 +16,17 @@ export async function deleteSection(workspaceId: string, sectionId: string) {
 
     const result: EmptyResponse = await response.json();
     return result;
-  } catch (error) {
-    throw new Error("Network error, please try again later.");
+  } catch {
+    throw new Error("Network error, please try again later");
   }
 }
 
-export async function moveSection(workspaceId: string, sectionId: string, beforeSectionId: string | null, afterSectionId: string | null) {
+export async function moveSection(
+  workspaceId: string,
+  sectionId: string,
+  beforeSectionId: string | null,
+  afterSectionId: string | null,
+) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/sections/${sectionId}/move`,
@@ -41,7 +46,7 @@ export async function moveSection(workspaceId: string, sectionId: string, before
 
     const result: EmptyResponse = await response.json();
     return result;
-  } catch (error) {
-    throw new Error("Network error, please try again later.");
+  } catch {
+    throw new Error("Network error, please try again later");
   }
 }

@@ -8,7 +8,7 @@ import {
   changeUserRoleSchema,
   transferOwnershipSchema,
 } from "@repo/validation/workspace";
-import { cleanFormData, validateAction } from "../utils/form";
+import { cleanFormData, validateAction } from "@/lib/utils/form";
 import { clientConfig } from "@repo/config/client";
 import type {
   CreateWorkspaceResponse,
@@ -16,8 +16,8 @@ import type {
   UpdateWorkspaceResponse,
 } from "@repo/shared/contracts/response/workspace";
 import type { FormActionState } from "@/types/form";
-import { handleServerNetworkError } from "../utils/network";
-import { getCookieForServerActions } from "../utils/cookie";
+import { handleServerNetworkError } from "@/lib/utils/network";
+import { getCookieForServerActions } from "@/lib/utils/cookie";
 import { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export async function removeUserFromWorkspace(

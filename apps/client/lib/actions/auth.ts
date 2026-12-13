@@ -4,15 +4,15 @@ import {
   generateMagicLinkSchema,
   verifyMagicLinkSchema,
 } from "@repo/validation/auth";
-import { cleanFormData, validateAction } from "../utils/form";
+import { cleanFormData, validateAction } from "@/lib/utils/form";
 import { clientConfig } from "@repo/config/client";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import type { SessionResponse } from "@repo/shared/contracts/response/auth";
-import { handleServerNetworkError } from "../utils/network";
+import { handleServerNetworkError } from "@/lib/utils/network";
 import {
   forwardCookieFromServerToBrowser,
   getCookieForServerActions,
-} from "../utils/cookie";
+} from "@/lib/utils/cookie";
 import type { FormActionState } from "@/types/form";
 
 export async function generateLink(
@@ -77,8 +77,6 @@ export async function verifyLink(token: string) {
         credentials: "include",
       },
     );
-
-    console.log(response.headers.getSetCookie());
 
     const data: SessionResponse = await response.json();
 

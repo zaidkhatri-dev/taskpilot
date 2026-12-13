@@ -14,12 +14,7 @@ export function useSession() {
     queryFn: async () => {
       const result = await getSession();
 
-      if (!result.success || !result.data) {
-        // Return null so consumers can distinguish "no session" from an error
-        return null;
-      }
-
-      return result.data;
+      return !result.success || !result.data ? null : result.data;
     },
 
     // Re-fetch on window focus so session state stays in sync

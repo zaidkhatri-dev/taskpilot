@@ -15,10 +15,20 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { getFieldError } from "@/lib/utils/form";
 import { generateLink } from "@/lib/actions/auth";
 import { toast } from "@/components/ui/toast";
+import type { FormActionState } from "@/types/form";
 
 export default function SignInForm() {
-  const [state, formAction, isPending] = useActionState(generateLink, null);
   const [emailCount, setEmailCount] = useState(0);
+  const [state, formAction, isPending] = useActionState(
+    async (prevState: FormActionState | null, formData: FormData) => {
+      const result = await generateLink(prevState, formData);
+      if (result.success) {
+        setEmailCount((prev) => prev + 1);
+      }
+      return result;
+    },
+    null,
+  );
 
   const emailError = getFieldError(state?.errors ?? null, "email");
 
@@ -32,12 +42,11 @@ export default function SignInForm() {
     if (state.submissionId === handledSubmissionIdRef.current) return;
     handledSubmissionIdRef.current = state.submissionId;
 
-    if (state.success) {
-      setEmailCount((prev) => prev + 1);
-      toast.add({ description: state.message, type: "success" });
-    } else {
-      toast.add({ description: state.message, type: "error", priority: "high" });
-    }
+    toast.add(
+      state.success
+        ? { description: state.message, type: "success" }
+        : { description: state.message, type: "error", priority: "high" },
+    );
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state?.submissionId]);
 

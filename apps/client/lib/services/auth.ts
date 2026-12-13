@@ -17,8 +17,8 @@ export async function getSession() {
 
     const result: SessionResponse = await response.json();
     return result;
-  } catch (error) {
-    throw new Error("Network error, please try again later.");
+  } catch {
+    throw new Error("Network error, please try again later");
   }
 }
 
@@ -34,7 +34,7 @@ export async function logout(): Promise<EmptyResponse> {
 
     const result: EmptyResponse = await response.json();
     return result;
-  } catch (error) {
-    throw new Error("Network error, please try again later.");
+  } catch {
+    throw new Error("Network error, please try again later");
   }
 }

@@ -19,8 +19,8 @@ export async function getMe() {
 
     const result: GetMeResponse = await response.json();
     return result;
-  } catch (error) {
-    throw new Error("Network error, please try again later.");
+  } catch {
+    throw new Error("Network error, please try again later");
   }
 }
 
@@ -37,7 +37,7 @@ export async function getWorkspaceInvitations() {
 
     const result: GetWorkspaceInvitationsResponse = await response.json();
     return result;
-  } catch (error) {
-    throw new Error("Network error, please try again later.");
+  } catch {
+    throw new Error("Network error, please try again later");
   }
 }

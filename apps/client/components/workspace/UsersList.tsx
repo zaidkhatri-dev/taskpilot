@@ -39,13 +39,13 @@ export function UsersList({ workspaceId }: UsersListProps) {
     ? `No ${status} members match "${debouncedName}".`
     : `No ${status} members found.`;
 
-  const handleTabChange = (newStatus: UserStatus) => {
+  function handleTabChange(newStatus: UserStatus) {
     setStatus(newStatus);
     setPage(1);
     setNameInput("");
   };
 
-  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  function handleNameChange(e: React.ChangeEvent<HTMLInputElement>) {
     setNameInput(e.target.value);
     setPage(1);
   };

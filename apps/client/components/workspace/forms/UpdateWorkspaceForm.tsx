@@ -2,7 +2,6 @@
 
 import {
   useActionState,
-  useCallback,
   useEffect,
   useRef,
   useState,
@@ -43,7 +42,9 @@ export function UpdateWorkspaceForm({ workspaceId }: { workspaceId: string }) {
   );
   const [open, setOpen] = useState(false);
 
-  const handleSuccess = useCallback(() => setOpen(false), []);
+  function handleSuccess() {
+    setOpen(false);
+  }
 
   if (isError && !workspaces) throw error;
   if (!canUpdateWorkspace) return null;

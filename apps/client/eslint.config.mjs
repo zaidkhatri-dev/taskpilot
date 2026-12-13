@@ -15,7 +15,7 @@ const nextVitalsDeduped = nextVitals.map((config) => {
   return config;
 });
 
-export default [
+const eslintConfig = [
   ...base,
   ...nextVitalsDeduped,
   ...pluginQuery.configs["flat/recommended"],
@@ -50,3 +50,5 @@ export default [
     rules: { "no-restricted-syntax": "off" },
   },
 ];
+
+export default eslintConfig;

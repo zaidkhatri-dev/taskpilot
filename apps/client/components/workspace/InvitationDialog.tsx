@@ -43,7 +43,19 @@ interface InvitationDialogProps {
 
 export function InvitationDialog({ workspaceId }: InvitationDialogProps) {
   const [open, setOpen] = useState(false);
-  const [state, formAction, isPending] = useActionState(inviteUser, null);
+  const [state, formAction, isPending] = useActionState(
+    async (
+      prevState: Parameters<typeof inviteUser>[0],
+      formData: FormData,
+    ) => {
+      const result = await inviteUser(prevState, formData);
+      if (result.success) {
+        setOpen(false);
+      }
+      return result;
+    },
+    null,
+  );
   const queryClient = useQueryClient();
   const currentUserRole = useWorkspaceRole(workspaceId);
   const canInvite = useTargetPermission("user:invite", workspaceId, "member");
@@ -54,13 +66,9 @@ export function InvitationDialog({ workspaceId }: InvitationDialogProps) {
       : [];
 
   const [selectedRole, setSelectedRole] = useState<WorkspaceMembershipRoles>("member");
-
-  // Keep selectedRole valid if availableRoles changes
-  useEffect(() => {
-    if (!availableRoles.includes(selectedRole)) {
-      setSelectedRole(availableRoles[0] ?? "member");
-    }
-  }, [availableRoles, selectedRole]);
+  const effectiveRole = availableRoles.includes(selectedRole)
+    ? selectedRole
+    : (availableRoles[0] ?? "member");
 
   const emailError = getFieldError(state?.errors ?? null, "email");
   const roleError = getFieldError(state?.errors ?? null, "role");
@@ -76,7 +84,6 @@ export function InvitationDialog({ workspaceId }: InvitationDialogProps) {
     handledSubmissionIdRef.current = state.submissionId;
 
     if (state.success) {
-      setOpen(false);
       toast.add({
         description: state.message,
         type: "success",
@@ -110,7 +117,7 @@ export function InvitationDialog({ workspaceId }: InvitationDialogProps) {
       <DialogContent className="sm:max-w-sm">
         <form noValidate action={formAction} className="flex flex-col gap-6">
           <input type="hidden" name="workspaceId" value={workspaceId} />
-          <input type="hidden" name="role" value={selectedRole} />
+          <input type="hidden" name="role" value={effectiveRole} />
 
           <DialogHeader>
             <DialogTitle>Invite to Workspace</DialogTitle>
@@ -156,7 +163,7 @@ export function InvitationDialog({ workspaceId }: InvitationDialogProps) {
                     />
                   }
                 >
-                  <span className="capitalize">{selectedRole}</span>
+                  <span className="capitalize">{effectiveRole}</span>
                   <ChevronDown className="size-4 shrink-0 opacity-60" />
                 </DropdownMenuTrigger>
 
@@ -169,7 +176,7 @@ export function InvitationDialog({ workspaceId }: InvitationDialogProps) {
                       Roles
                     </DropdownMenuLabel>
                     {availableRoles.map((role) => {
-                      const isSelected = role === selectedRole;
+                      const isSelected = role === effectiveRole;
                       return (
                         <DropdownMenuItem
                           key={role}

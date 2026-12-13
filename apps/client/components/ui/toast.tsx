@@ -133,13 +133,8 @@ function ToastClose({
 }
 
 function ToastIcon({ type }: { type: string | undefined }) {
-  let icon: React.ReactNode = null
-
-  if (type === "success") {
-    icon = (
-      <CircleCheckIcon aria-hidden="true" />
-    )
-  }
+  let icon: React.ReactNode =
+    type === "success" ? <CircleCheckIcon aria-hidden="true" /> : null
 
   if (type === "info") {
     icon = (

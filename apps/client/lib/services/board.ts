@@ -20,8 +20,8 @@ export async function getBoard(workspaceId: string, boardId: string) {
 
     const result: GetBoardResponse = await response.json();
     return result;
-  } catch (error) {
-    throw new Error("Network error, please try again later.");
+  } catch {
+    throw new Error("Network error, please try again later");
   }
 }
 
@@ -38,8 +38,8 @@ export async function getBoards(workspaceId: string) {
 
     const result: GetBoardsResponse = await response.json();
     return result;
-  } catch (error) {
-    throw new Error("Network error, please try again later.");
+  } catch {
+    throw new Error("Network error, please try again later");
   }
 }
 
@@ -57,6 +57,6 @@ export async function deleteBoard(workspaceId: string, boardId: string) {
     const result: EmptyResponse = await response.json();
     return result;
   } catch (error) {
-    throw new Error("Network error, please try again later.");
+    throw new Error("Network error, please try again later.", { cause: error });
   }
 }

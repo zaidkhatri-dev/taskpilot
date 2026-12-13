@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 import { formatName } from "@/lib/utils/formatting";
 import { getBoardCoverImage } from "@/lib/utils/image";
-import { BoardActionMenu } from "../BoardActionMenu";
+import { BoardActionMenu } from "@/components/board/BoardActionMenu";
 
 export interface BoardCardProps {
   board: BoardItem;

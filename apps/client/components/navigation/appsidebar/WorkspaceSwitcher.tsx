@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ChevronsUpDown, EllipsisIcon, Plus } from "lucide-react";
-import { useEffect, useState } from "react";
+import { EllipsisIcon, Plus } from "lucide-react";
+import { useState } from "react";
 
 import {
   SidebarMenu,

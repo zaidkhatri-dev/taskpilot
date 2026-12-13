@@ -98,7 +98,7 @@ function CreateWorkspaceFormBody({ onSuccess }: { onSuccess: () => void }) {
         priority: "high",
       });
     }
-  }, [state?.submissionId, onSuccess, queryClient, router]);
+  }, [state, onSuccess, queryClient, router]);
 
   return (
     <form noValidate action={formAction} className="flex flex-col gap-6">
