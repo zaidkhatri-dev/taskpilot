@@ -1,5 +1,5 @@
 import { AppError } from "@/errors/app-error.js";
-import type { ErrorMapper } from "@/types/error.js";
+import type { ErrorMapper } from "@app-types/error.js";
 
 export const appErrorMapper = (err: AppError): ErrorMapper => {
   return {

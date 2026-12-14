@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "bun --watch src/index.ts",
     "start": "bun dist/index.js",
-    "build": "tsc --rootDir ./src --outDir ./dist",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "bun test src"
   },
   "dependencies": {
     "@repo/config": "workspace:*",
@@ -18,12 +19,12 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@types/bun": "latest",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.4",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
-    "typescript": "^7.0.2",
-    "@repo/eslint-config": "workspace:*"
+    "typescript": "^7.0.2"
   }
 }

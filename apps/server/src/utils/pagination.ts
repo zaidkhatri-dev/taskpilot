@@ -3,7 +3,7 @@ import { users } from "@repo/db/users";
 import type {
   GetWorkspaceUsersOptions,
   WorkspaceUserRow,
-} from "@/types/workspace.js";
+} from "@app-types/workspace.js";
 import { workspaceMemberships } from "@repo/db/memberships";
 import { eq, inArray } from "drizzle-orm";
 

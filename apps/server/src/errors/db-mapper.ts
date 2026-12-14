@@ -1,4 +1,4 @@
-import { ErrorMapper } from "@/types/error.js";
+import { ErrorMapper } from "@app-types/error.js";
 import { DatabaseError } from "pg";
 import {
   CONTENT_NOT_EMPTY,

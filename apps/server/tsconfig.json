@@ -1,13 +1,15 @@
 {
   "extends": "@repo/typescript-config/base.json",
   "compilerOptions": {
+    "types": ["node", "bun"],
     "paths": {
       "@/*": ["./src/*"],
       "@middlewares/*": ["./src/middlewares/*"],
       "@utils/*": ["./src/utils/*"],
       "@errors/*": ["./src/errors/*"],
       "@modules/*": ["./src/modules/*"],
-      "@types/*": ["./src/types/*"]
+      "@app-types/*": ["./src/types/*"]
     }
-  }
+  },
+  "include": ["src"]
 }

@@ -28,8 +28,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts",
-    "components/main/sidebar/AppSidebarFooter"
+    "**/*.mts"
   ],
   "exclude": ["node_modules"]
 }

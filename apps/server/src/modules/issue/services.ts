@@ -1,5 +1,5 @@
 import { getUserWorkspaceMembershipFromIds } from "@/modules/membership/repository.js";
-import type { CreateIssueParams } from "@/types/issue.js";
+import type { CreateIssueParams } from "@app-types/issue.js";
 import {
   createIssue,
   getIssue,

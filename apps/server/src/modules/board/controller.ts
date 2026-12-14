@@ -18,7 +18,7 @@ import {
   deleteBoardService,
   getBoardService,
 } from "./services.js";
-import { GetTypeFromSchema } from "@/types/validation.js";
+import { GetTypeFromSchema } from "@app-types/validation.js";
 
 export const getBoardsController = async (
   req: Request,

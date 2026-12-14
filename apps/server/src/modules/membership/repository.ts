@@ -6,7 +6,7 @@ import { users } from "@repo/db/users";
 import { workspaces } from "@repo/db/workspaces";
 import { issues } from "@repo/db/issues";
 import { sections } from "@repo/db/sections";
-import type { GetWorkspaceUsersOptions } from "@/types/workspace.js";
+import type { GetWorkspaceUsersOptions } from "@app-types/workspace.js";
 import { boards } from "@repo/db/boards";
 import { comments } from "@repo/db/comments";
 import {

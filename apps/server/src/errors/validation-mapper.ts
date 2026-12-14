@@ -1,4 +1,4 @@
-import type { ErrorMapper } from "@/types/error.js";
+import type { ErrorMapper } from "@app-types/error.js";
 import type { ZodError } from "zod";
 
 export const validationErrorMapper = (err: ZodError): ErrorMapper => {

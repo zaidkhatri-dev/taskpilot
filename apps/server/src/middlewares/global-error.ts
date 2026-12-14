@@ -1,7 +1,7 @@
 import { appErrorMapper } from "@/errors/app-mapper.js";
 import { dbErrorMapper } from "@/errors/db-mapper.js";
 import { validationErrorMapper } from "@/errors/validation-mapper.js";
-import type { ErrorMapper } from "@/types/error.js";
+import type { ErrorMapper } from "@app-types/error.js";
 import { AppError } from "@/errors/app-error.js";
 import type { NextFunction, Request, Response } from "express";
 import { DatabaseError } from "pg";

@@ -1,4 +1,4 @@
-import { GetTypeFromSchema } from "@/types/validation.js";
+import { GetTypeFromSchema } from "@app-types/validation.js";
 import { Request, Response, NextFunction } from "express";
 import {
   createSectionSchema,

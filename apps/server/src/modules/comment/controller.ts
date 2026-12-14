@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import type { GetTypeFromSchema } from "@/types/validation.js";
+import type { GetTypeFromSchema } from "@app-types/validation.js";
 import {
   commentParamsSchema,
   addCommentSchema,

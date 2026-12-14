@@ -20,7 +20,7 @@ import type {
   GetWorkspaceUsersResponse,
   GetWorkspaceAllUsersResponse,
 } from "@repo/shared/contracts/response/workspace";
-import { GetTypeFromSchema } from "@/types/validation.js";
+import { GetTypeFromSchema } from "@app-types/validation.js";
 import {
   workspaceParamsSchema,
   updateWorkspaceSchema,

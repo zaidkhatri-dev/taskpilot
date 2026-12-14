@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { GetTypeFromSchema } from "@/types/validation.js";
+import { GetTypeFromSchema } from "@app-types/validation.js";
 import {
   issueParamsSchema,
   createIssueSchema,
