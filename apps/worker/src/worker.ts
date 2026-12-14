@@ -1,5 +1,5 @@
 import { Worker, type Job } from "bullmq";
-import { workerConfig } from "@repo/config/worker";
+import { workerConfig } from "./config.js";
 import { sendEmail } from "@repo/email/send";
 import { EmailJobData } from "@repo/shared/contracts/jobs/email";
 

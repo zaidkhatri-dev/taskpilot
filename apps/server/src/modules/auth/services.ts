@@ -8,7 +8,7 @@ import {
   createUser,
 } from "./repository.js";
 import { getEmailQueue } from "@repo/email/queue";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import { getMagicLinkKey } from "@/utils/redis.js";
 import { generateMagicLink, getLinkEmailBody } from "@/utils/auth.js";
 import { EmailJobData } from "@repo/shared/contracts/jobs/email";

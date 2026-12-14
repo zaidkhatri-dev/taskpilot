@@ -3,7 +3,7 @@ import type { MagicLinkPayload } from "@/types/redis.js";
 import { users } from "@repo/db/users";
 import { initDb } from "@repo/db/client";
 import { eq } from "drizzle-orm";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 
 // Connect before using Redis.
 // Requires top-level await support in your module.

@@ -1,6 +1,6 @@
 import { getMagicLinkKey } from "@/utils/redis.js";
 import { getHValue } from "@modules/auth/repository.js";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import { AppError } from "@/errors/app-error.js";
 import type { NextFunction, Request, Response } from "express";
 
@@ -10,7 +10,7 @@ export const emailRateLimiter = async (
   next: NextFunction,
 ) => {
   try {
-    const {email} = req.body;
+    const { email } = req.body;
     const LINK_KEY = getMagicLinkKey(email);
 
     const val = await getHValue(LINK_KEY);

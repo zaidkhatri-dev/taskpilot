@@ -9,7 +9,7 @@ import {
   transferOwnershipSchema,
 } from "@repo/validation/workspace";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@repo/config/client";
+import { clientConfig } from "@/config";
 import type {
   CreateWorkspaceResponse,
   GetMyWorkspacesResponse,

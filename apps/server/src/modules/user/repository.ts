@@ -1,7 +1,7 @@
 import { users } from "@repo/db/users";
 import { initDb } from "@repo/db/client";
 import { eq, and, isNull } from "drizzle-orm";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import type { AvatarId } from "@repo/shared/contracts/user/avatar";
 
 const dbClient = initDb({

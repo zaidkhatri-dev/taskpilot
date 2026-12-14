@@ -10,11 +10,14 @@ import type {
 } from "@repo/shared/contracts/response/comment";
 import type { FormActionState } from "@/types/form";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@repo/config/client";
+import { clientConfig } from "@/config";
 import { handleServerNetworkError } from "@/lib/utils/network";
 import { getCookieForServerActions } from "@/lib/utils/cookie";
 
-export async function addComment(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
+export async function addComment(
+  _prevState: FormActionState | null,
+  formData: FormData,
+): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
   const result = validateAction(objFormData, addCommentSchema);
 
@@ -57,7 +60,10 @@ export async function addComment(_prevState: FormActionState | null, formData: F
   }
 }
 
-export async function updateComment(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
+export async function updateComment(
+  _prevState: FormActionState | null,
+  formData: FormData,
+): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
   const result = validateAction(objFormData, updateCommentSchema);
 

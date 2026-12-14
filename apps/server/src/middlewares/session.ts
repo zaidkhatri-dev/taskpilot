@@ -1,4 +1,4 @@
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import { initRedis } from "@repo/redis/client";
 import { RedisStore } from "connect-redis";
 import { getSessionKey } from "@/utils/redis.js";

@@ -1,6 +1,6 @@
 "use client";
 
-import { clientConfig } from "@repo/config/client";
+import { clientConfig } from "@/config";
 import type {
   AssignIssueResponse,
   GetIssueResponse,
@@ -48,7 +48,11 @@ export async function deleteIssue(workspaceId: string, issueId: string) {
   }
 }
 
-export async function assignIssue(workspaceId: string, issueId: string, payload: AssignIssuePayload) {
+export async function assignIssue(
+  workspaceId: string,
+  issueId: string,
+  payload: AssignIssuePayload,
+) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}/assignment`,
@@ -70,7 +74,13 @@ export async function assignIssue(workspaceId: string, issueId: string, payload:
   }
 }
 
-export async function moveIssue(workspaceId: string, issueId: string, sectionId: string, beforeIssueId: string | null, afterIssueId: string | null) {
+export async function moveIssue(
+  workspaceId: string,
+  issueId: string,
+  sectionId: string,
+  beforeIssueId: string | null,
+  afterIssueId: string | null,
+) {
   try {
     const response = await fetch(
       `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}/move`,

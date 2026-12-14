@@ -1,6 +1,6 @@
 import { initDb } from "@repo/db/client";
 import { workspaceMemberships } from "@repo/db/memberships";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import { and, desc, eq, inArray, count, type SQL } from "drizzle-orm";
 import { users } from "@repo/db/users";
 import { workspaces } from "@repo/db/workspaces";

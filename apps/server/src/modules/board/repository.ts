@@ -1,5 +1,5 @@
 import { initDb } from "@repo/db/client";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import { boards } from "@repo/db/boards";
 import { and, eq, asc } from "drizzle-orm";
 import { sections } from "@repo/db/sections";

@@ -1,0 +1,8 @@
+{
+  "CORS_ORIGIN": "https://app.example.com",
+  "EMAIL_VERIFICATION_BASE_URL": "https://app.example.com/verify",
+  "SERVER_URL": "https://api.example.com",
+  "SENDER_EMAIL": "login@taskpilot.work.gd",
+  "OTEL_EXPORTER_OTLP_ENDPOINT": "https://otel.example.com/v1/traces",
+  "DB_SSL": true
+}

@@ -7,7 +7,7 @@ import { comments } from "@repo/db/comments";
 import { alias } from "drizzle-orm/pg-core";
 import { eq, desc, and, sql, inArray, ne, gt, lt } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import type { CreateIssueParams, MoveIssueResult } from "@/types/issue.js";
 import { fail } from "@/utils/miscellaneous.js";
 

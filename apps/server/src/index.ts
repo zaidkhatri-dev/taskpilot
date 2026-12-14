@@ -1,7 +1,7 @@
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import { closeDb } from "@repo/db/client";
 import { closeRedis } from "@repo/redis/client";
-import { GracefulShutdownManager } from "./shutdown.js";
+import { GracefulShutdownManager } from "@/shutdown.js";
 import app from "./app.js";
 import { roomWss } from "./ws.js";
 

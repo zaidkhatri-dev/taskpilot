@@ -2,7 +2,7 @@
 
 import { createBoardSchema, updateBoardSchema } from "@repo/validation/board";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@repo/config/client";
+import { clientConfig } from "@/config";
 import type {
   CreateBoardResponse,
   UpdateBoardResponse,
@@ -11,7 +11,10 @@ import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "@/lib/utils/network";
 import { getCookieForServerActions } from "@/lib/utils/cookie";
 
-export async function createBoard(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
+export async function createBoard(
+  _prevState: FormActionState | null,
+  formData: FormData,
+): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
 
   const result = validateAction(objFormData, createBoardSchema);
@@ -55,7 +58,10 @@ export async function createBoard(_prevState: FormActionState | null, formData: 
   }
 }
 
-export async function updateBoard(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
+export async function updateBoard(
+  _prevState: FormActionState | null,
+  formData: FormData,
+): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
 
   const result = validateAction(objFormData, updateBoardSchema);

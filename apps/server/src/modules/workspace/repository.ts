@@ -3,7 +3,7 @@ import { workspaces } from "@repo/db/workspaces";
 import { workspaceMemberships } from "@repo/db/memberships";
 import { users } from "@repo/db/users";
 import { eq, and } from "drizzle-orm";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,

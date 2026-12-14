@@ -1,39 +1,44 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # Dependencies
-node_modules
+node_modules/
 .pnp
-.pnp.js
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Local env files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Testing
-coverage
-
-# Turbo
-.turbo
-.turbo-clone-temp
-
-# Vercel
-.vercel
-
-# Build Outputs
+# Build outputs
 .next/
 out/
-build
-dist
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+*.tgz
 
+# Testing
+coverage/
+*.lcov
 
-# Debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Env files
+.env
+.env.*
+!.env.example
 
-# Misc
+# Caches and tooling
+.cache/
+.eslintcache
+.turbo/
+.turbo-clone-temp/
+.vercel
+
+# Logs
+logs/
+*.log
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Editors, OS and keys
+.idea/
 .DS_Store
 *.pem

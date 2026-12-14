@@ -1,6 +1,6 @@
 "use client";
 
-import { clientConfig } from "@repo/config/client";
+import { clientConfig } from "@/config";
 import type { SessionResponse } from "@repo/shared/contracts/response/auth";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 

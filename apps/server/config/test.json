@@ -1,0 +1,8 @@
+{
+  "CORS_ORIGIN": "http://localhost:3000",
+  "EMAIL_VERIFICATION_BASE_URL": "http://localhost:3000/verify",
+  "SERVER_URL": "http://localhost:8000",
+  "SENDER_EMAIL": "login@taskpilot.work.gd",
+  "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4318/v1/traces",
+  "DB_SSL": false
+}

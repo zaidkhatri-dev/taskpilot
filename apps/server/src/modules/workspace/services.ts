@@ -27,7 +27,7 @@ import {
 import { EmailJobData } from "@repo/shared/contracts/jobs/email";
 import { TARGET_PERMISSIONS } from "@repo/shared/contracts/permissions/workspace";
 import type { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import { getEmailQueue } from "@repo/email/queue";
 
 export const getMyWorkspacesService = async (userId: string) => {

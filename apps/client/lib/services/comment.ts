@@ -1,10 +1,14 @@
 "use client";
 
-import { clientConfig } from "@repo/config/client";
+import { clientConfig } from "@/config";
 import type { GetIssueCommentsResponse } from "@repo/shared/contracts/response/issue";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
-export async function getIssueComments(workspaceId: string, issueId: string, cursor?: string) {
+export async function getIssueComments(
+  workspaceId: string,
+  issueId: string,
+  cursor?: string,
+) {
   try {
     const params = new URLSearchParams();
     if (cursor) {

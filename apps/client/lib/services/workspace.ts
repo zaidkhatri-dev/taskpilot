@@ -1,6 +1,6 @@
 "use client";
 
-import { clientConfig } from "@repo/config/client";
+import { clientConfig } from "@/config";
 import type {
   GetMyWorkspacesResponse,
   GetWorkspaceAllUsersResponse,

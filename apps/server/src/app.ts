@@ -5,7 +5,7 @@ import { globalErrorHandler } from "@middlewares/global-error.js";
 import { sessionHandler } from "@middlewares/session.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import authRoutes from "@modules/auth/routes.js";
 import userRoutes from "@modules/user/routes.js";
 import boardRoutes from "@modules/board/routes.js";

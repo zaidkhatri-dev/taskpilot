@@ -3,7 +3,7 @@ import { sections } from "@repo/db/sections";
 import { boards } from "@repo/db/boards";
 import { eq, desc, and, inArray, ne, gt, lt } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import { MoveSectionResult } from "@/types/section.js";
 import { fail } from "@/utils/miscellaneous.js";
 

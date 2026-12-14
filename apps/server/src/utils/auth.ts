@@ -1,4 +1,4 @@
-import { serverConfig } from "@repo/config/server";
+import { serverConfig } from "@/config.js";
 import { getLogoUrl } from "./logo.js";
 
 export const generateMagicLink = (token: string) => {

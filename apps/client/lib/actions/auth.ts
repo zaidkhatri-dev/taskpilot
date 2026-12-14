@@ -5,7 +5,7 @@ import {
   verifyMagicLinkSchema,
 } from "@repo/validation/auth";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@repo/config/client";
+import { clientConfig } from "@/config";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import type { SessionResponse } from "@repo/shared/contracts/response/auth";
 import { handleServerNetworkError } from "@/lib/utils/network";

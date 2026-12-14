@@ -5,7 +5,7 @@ import {
   updateSectionSchema,
 } from "@repo/validation/section";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@repo/config/client";
+import { clientConfig } from "@/config";
 import type {
   CreateSectionResponse,
   UpdateSectionResponse,
@@ -14,7 +14,10 @@ import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "@/lib/utils/network";
 import { getCookieForServerActions } from "@/lib/utils/cookie";
 
-export async function createSection(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
+export async function createSection(
+  _prevState: FormActionState | null,
+  formData: FormData,
+): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
 
   const result = validateAction(objFormData, createSectionSchema);
@@ -58,7 +61,10 @@ export async function createSection(_prevState: FormActionState | null, formData
   }
 }
 
-export async function updateSection(_prevState: FormActionState | null, formData: FormData): Promise<FormActionState> {
+export async function updateSection(
+  _prevState: FormActionState | null,
+  formData: FormData,
+): Promise<FormActionState> {
   const objFormData = cleanFormData(formData);
 
   const result = validateAction(objFormData, updateSectionSchema);
