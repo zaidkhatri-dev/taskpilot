@@ -2,8 +2,11 @@
   "name": "@repo/db",
   "type": "module",
   "scripts": {
-    "build": "tsc --rootDir ./src --outDir ./dist",
-    "typecheck": "tsc --noEmit"
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
   },
   "exports": {
     "./client": {
@@ -45,7 +48,7 @@
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
-    "@types/node": "^26.6.4",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^1.0.0-rc.4",
     "typescript": "^7.0.2"
