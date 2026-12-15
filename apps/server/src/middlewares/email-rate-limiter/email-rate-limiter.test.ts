@@ -2,7 +2,14 @@ import { beforeEach, expect, mock, test } from "bun:test";
 import type { NextFunction, Request, Response } from "express";
 
 const getHValue = mock();
-void mock.module("@modules/auth/repository.js", () => ({ getHValue }));
+void mock.module("@modules/auth/repository.js", () => ({
+  getHValue,
+  getHValueByToken: mock(),
+  setHValue: mock(),
+  delKey: mock(),
+  getUserByEmail: mock(),
+  createUser: mock(),
+}));
 
 const { emailRateLimiter } = await import("./email-rate-limiter.js");
 const { serverConfig } = await import("@/config.js");
