@@ -1,6 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { AppError } from "@/errors/app-error/app-error.js";
-import { createMockNext, createMockReq, createMockRes } from "@/middlewares/test-utils.js";
+import {
+  createMockNext,
+  createMockReq,
+  createMockRes,
+} from "@/middlewares/test-utils.js";
 import { checkIsServerShuttingDown } from "./graceful-shutdown.js";
 
 describe("checkIsServerShuttingDown", () => {

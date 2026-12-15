@@ -1,4 +1,4 @@
 export interface MagicLinkPayload {
-    token: string;
-    count: number;
+  token: string;
+  count: number;
 }

@@ -2,7 +2,11 @@ import { describe, expect, test } from "bun:test";
 import { DatabaseError } from "pg";
 import { z } from "zod";
 import { AppError } from "@/errors/app-error/app-error.js";
-import { createMockNext, createMockReq, createMockRes } from "@/middlewares/test-utils.js";
+import {
+  createMockNext,
+  createMockReq,
+  createMockRes,
+} from "@/middlewares/test-utils.js";
 import { globalErrorHandler } from "./global-error.js";
 
 describe("globalErrorHandler", () => {

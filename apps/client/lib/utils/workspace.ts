@@ -27,5 +27,3 @@ export function isRoleChangeValid(currentRole: string, targetRole: string) {
 
   return false;
 }
-
-

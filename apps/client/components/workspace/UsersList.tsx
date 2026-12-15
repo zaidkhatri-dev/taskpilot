@@ -43,12 +43,12 @@ export function UsersList({ workspaceId }: UsersListProps) {
     setStatus(newStatus);
     setPage(1);
     setNameInput("");
-  };
+  }
 
   function handleNameChange(e: React.ChangeEvent<HTMLInputElement>) {
     setNameInput(e.target.value);
     setPage(1);
-  };
+  }
 
   return (
     <div className="flex flex-col gap-4">

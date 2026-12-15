@@ -9,7 +9,11 @@ import { queryKeys } from "@/hooks/keys";
 import { deleteComment, getIssueComments } from "@/lib/services/comment";
 import { toast } from "@/components/ui/toast";
 
-export function useIssueComments(workspaceId: string, issueId: string, enabled = true) {
+export function useIssueComments(
+  workspaceId: string,
+  issueId: string,
+  enabled = true,
+) {
   return useInfiniteQuery({
     queryKey: queryKeys.issues.comments(workspaceId, issueId),
     initialPageParam: undefined as string | undefined,

@@ -80,6 +80,8 @@ export type UserIdentityCellWithoutEmailProps = Omit<
   "email"
 >;
 
-export function UserIdentityCellWithoutEmail(props: UserIdentityCellWithoutEmailProps) {
+export function UserIdentityCellWithoutEmail(
+  props: UserIdentityCellWithoutEmailProps,
+) {
   return <UserIdentityCell {...props} email={undefined} />;
 }

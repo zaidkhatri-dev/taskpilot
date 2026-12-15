@@ -1,6 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { z, ZodError } from "zod";
-import { createMockNext, createMockReq, createMockRes } from "@/middlewares/test-utils.js";
+import {
+  createMockNext,
+  createMockReq,
+  createMockRes,
+} from "@/middlewares/test-utils.js";
 import { inputValidator } from "./input-validator.js";
 
 describe("inputValidator", () => {

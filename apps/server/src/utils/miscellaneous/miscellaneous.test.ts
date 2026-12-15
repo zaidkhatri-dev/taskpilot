@@ -39,12 +39,8 @@ describe("miscellaneous", () => {
 
     test("handles null and undefined values without coercing them to strings", () => {
       expect(isUnchanged({ assignee: null }, { assignee: null })).toBe(true);
-      expect(isUnchanged({ assignee: null }, { assignee: "null" })).toBe(
-        false,
-      );
-      expect(isUnchanged({ assignee: "null" }, { assignee: null })).toBe(
-        false,
-      );
+      expect(isUnchanged({ assignee: null }, { assignee: "null" })).toBe(false);
+      expect(isUnchanged({ assignee: "null" }, { assignee: null })).toBe(false);
       expect(isUnchanged({ assignee: null }, { assignee: undefined })).toBe(
         false,
       );

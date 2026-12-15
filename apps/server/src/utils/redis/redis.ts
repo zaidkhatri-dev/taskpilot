@@ -1,7 +1,7 @@
 export const getMagicLinkKey = (email: string) => {
-    return `link:${email}`
-}
+  return `link:${email}`;
+};
 
 export const getSessionKey = (token: string) => {
-    return `session:${token}`
-}
+  return `session:${token}`;
+};

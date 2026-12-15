@@ -10,8 +10,10 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "cn";
 
-interface DescriptionFieldProps
-  extends Omit<React.ComponentProps<"textarea">, "children"> {
+interface DescriptionFieldProps extends Omit<
+  React.ComponentProps<"textarea">,
+  "children"
+> {
   label?: string;
   helperText?: string;
   error?: string;

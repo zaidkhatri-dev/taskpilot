@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  useRef,
-  useState,
-  type ComponentProps,
-  type ReactNode,
-} from "react";
+import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { Board } from "@repo/shared/contracts/response/board";
 import { DragDropProvider, useDroppable } from "@dnd-kit/react";
 import { isSortable } from "@dnd-kit/react/sortable";
@@ -131,7 +126,7 @@ export function SectionList({
       next[targetSectionIndex]!.issues.splice(targetIssueIndex, 0, removed);
       return next;
     });
-  };
+  }
 
   function handleDragEnd(
     event: Parameters<
@@ -235,7 +230,7 @@ export function SectionList({
         },
       },
     );
-  };
+  }
 
   return (
     <DragDropProvider

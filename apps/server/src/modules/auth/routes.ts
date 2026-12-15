@@ -11,7 +11,11 @@ import {
   logoutController,
 } from "./controller.js";
 import { emailRateLimiter } from "@/middlewares/email-rate-limiter/email-rate-limiter.js";
-import { requireGuest, requireAuth, requireOnboarding } from "@/middlewares/auth/auth.js";
+import {
+  requireGuest,
+  requireAuth,
+  requireOnboarding,
+} from "@/middlewares/auth/auth.js";
 
 const router: Router = Router();
 

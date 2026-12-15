@@ -79,6 +79,7 @@ bun install
 Configure environment variables across the respective workspaces:
 
 #### 1. Server (`apps/server/.env`)
+
 ```env
 PORT=8000
 NODE_ENV=development
@@ -92,12 +93,14 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318/v1/traces
 ```
 
 #### 2. Client (`apps/client/.env`)
+
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 NEXT_PUBLIC_REDIRECT_DELAY=1500
 ```
 
 #### 3. Worker (`apps/worker/.env`)
+
 ```env
 REDIS_URL=redis://localhost:6379
 RESEND_API_KEY=re_your_resend_api_key
@@ -162,6 +165,7 @@ bun run format
 ## 📐 Architecture & Coding Guidelines
 
 The project follows strict modularity and domain separation conventions:
+
 - **Dependency Boundaries**: Packages (`packages/*`) export types and functions for apps; packages must not import from other packages.
 - **Contracts First**: Shared interfaces, request/response models, and types live in `@repo/contracts`.
 - **Validation**: Shared validation schemas live in `@repo/validation`.

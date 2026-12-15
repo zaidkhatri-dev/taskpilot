@@ -6,19 +6,19 @@ const nodeEnvSchema = z
   .enum(["development", "production", "test"])
   .default("development");
 
-function fail(message: string): never {
+const fail = (message: string): never => {
   console.error(`Invalid configuration:\n${message}`);
   process.exit(1);
-}
+};
 
 /**
  * settings: non-secret. config/<NODE_ENV>.json, overridable by env vars.
  * secrets: read from env vars only.
  */
-export function loadConfig<S extends z.ZodObject, K extends z.ZodObject>(
+export const loadConfig = <S extends z.ZodObject, K extends z.ZodObject>(
   settings: S,
   secrets: K,
-) {
+): { NODE_ENV: z.infer<typeof nodeEnvSchema> } & z.infer<S> & z.infer<K> => {
   const NODE_ENV = nodeEnvSchema.parse(process.env.NODE_ENV);
   const path = resolve(process.cwd(), "config", `${NODE_ENV}.json`);
   if (!existsSync(path)) fail(`Missing ${path}`);
@@ -34,4 +34,4 @@ export function loadConfig<S extends z.ZodObject, K extends z.ZodObject>(
   if (!k.success) fail(z.prettifyError(k.error));
 
   return { NODE_ENV, ...(s.data as z.output<S>), ...(k.data as z.output<K>) };
-}
+};

@@ -1,8 +1,14 @@
-import { Resend } from 'resend';
+import { Resend } from "resend";
 
-export async function sendEmail(from: string, to: string, subject: string, htmlBody: string, apiKey: string) {
-    const resend = new Resend(apiKey);
-    const { data, error } = await resend.emails.send({
+export async function sendEmail(
+  from: string,
+  to: string,
+  subject: string,
+  htmlBody: string,
+  apiKey: string,
+) {
+  const resend = new Resend(apiKey);
+  const { data, error } = await resend.emails.send({
     from,
     to,
     subject,
@@ -10,7 +16,7 @@ export async function sendEmail(from: string, to: string, subject: string, htmlB
   });
 
   if (error) {
-    throw error
+    throw error;
   }
 
   return data;

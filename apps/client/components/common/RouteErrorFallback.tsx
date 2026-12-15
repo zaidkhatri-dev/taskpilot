@@ -7,10 +7,7 @@ export interface RouteErrorFallbackProps {
   reset: () => void;
 }
 
-export function RouteErrorFallback({
-  error,
-  reset,
-}: RouteErrorFallbackProps) {
+export function RouteErrorFallback({ error, reset }: RouteErrorFallbackProps) {
   const errorMessage =
     error.message?.trim() ||
     "An unexpected error occurred while loading this page.";

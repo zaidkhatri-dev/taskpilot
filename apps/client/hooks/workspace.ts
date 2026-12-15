@@ -44,7 +44,10 @@ export function useWorkspaces() {
   });
 }
 
-export function useWorkspaceUsers(workspaceId: string, params?: WorkspaceUsersParams) {
+export function useWorkspaceUsers(
+  workspaceId: string,
+  params?: WorkspaceUsersParams,
+) {
   return useQuery({
     queryKey: queryKeys.workspaces.users(workspaceId, params),
 
@@ -62,7 +65,11 @@ export function useWorkspaceUsers(workspaceId: string, params?: WorkspaceUsersPa
   });
 }
 
-export function useWorkspaceAllUsers(workspaceId: string, name?: string, enabled: boolean = true) {
+export function useWorkspaceAllUsers(
+  workspaceId: string,
+  name?: string,
+  enabled: boolean = true,
+) {
   return useQuery({
     queryKey: queryKeys.workspaces.allUsers(workspaceId, name),
 
@@ -80,17 +87,26 @@ export function useWorkspaceAllUsers(workspaceId: string, name?: string, enabled
   });
 }
 
-export function useWorkspaceRole(workspaceId?: string): WorkspaceMembershipRoles | undefined {
+export function useWorkspaceRole(
+  workspaceId?: string,
+): WorkspaceMembershipRoles | undefined {
   const { data: workspaces } = useWorkspaces();
   return workspaces?.find((workspace) => workspace.id === workspaceId)?.role;
 }
 
-export function useWorkspacePermission(workspaceId: string | undefined, permission: Permission): boolean {
+export function useWorkspacePermission(
+  workspaceId: string | undefined,
+  permission: Permission,
+): boolean {
   const role = useWorkspaceRole(workspaceId);
   return !role ? false : checkPermission(permission, role);
 }
 
-export function useTargetPermission(action: TargetedAction, workspaceId: string | undefined, targetRole: WorkspaceMembershipRoles): boolean {
+export function useTargetPermission(
+  action: TargetedAction,
+  workspaceId: string | undefined,
+  targetRole: WorkspaceMembershipRoles,
+): boolean {
   const role = useWorkspaceRole(workspaceId);
   return !role ? false : checkTargetPermission(action, role, targetRole);
 }

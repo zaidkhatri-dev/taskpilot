@@ -9,8 +9,7 @@ interface GlobalErrorProps {
 
 export default function GlobalError({ error, reset }: GlobalErrorProps) {
   const errorMessage =
-    error.message?.trim() ||
-    "An unexpected error occurred. Please try again.";
+    error.message?.trim() || "An unexpected error occurred. Please try again.";
 
   return (
     <html>
@@ -32,4 +31,3 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
     </html>
   );
 }
-

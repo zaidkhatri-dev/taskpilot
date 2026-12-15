@@ -106,7 +106,7 @@ export const assignIssueController = async (
       typeof assignIssueBodySchema
     >;
 
-    const {userId} = req.session;
+    const { userId } = req.session;
 
     if (!userId) {
       throw new Error("Unauthorized access");
@@ -152,7 +152,7 @@ export const updateIssueController = async (
       typeof updateIssueSchema
     >;
 
-    const {userId} = req.session;
+    const { userId } = req.session;
 
     if (!userId) {
       throw new Error("Unauthorized access");
@@ -197,7 +197,7 @@ export const moveIssueController = async (
     const { sectionId, beforeIssueId, afterIssueId } =
       req.body as GetTypeFromSchema<typeof moveIssueBodySchema>;
 
-    const {userId} = req.session;
+    const { userId } = req.session;
 
     if (!userId) {
       throw new Error("Unauthorized access");
@@ -273,7 +273,7 @@ export const deleteIssueController = async (
       typeof issueParamsSchema
     >;
 
-    const {userId} = req.session;
+    const { userId } = req.session;
 
     if (!userId) {
       throw new Error("Unauthorized access");

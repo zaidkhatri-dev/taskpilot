@@ -44,10 +44,7 @@ interface InvitationDialogProps {
 export function InvitationDialog({ workspaceId }: InvitationDialogProps) {
   const [open, setOpen] = useState(false);
   const [state, formAction, isPending] = useActionState(
-    async (
-      prevState: Parameters<typeof inviteUser>[0],
-      formData: FormData,
-    ) => {
+    async (prevState: Parameters<typeof inviteUser>[0], formData: FormData) => {
       const result = await inviteUser(prevState, formData);
       if (result.success) {
         setOpen(false);
@@ -65,7 +62,8 @@ export function InvitationDialog({ workspaceId }: InvitationDialogProps) {
       ? TARGET_PERMISSIONS["user:invite"][currentUserRole]
       : [];
 
-  const [selectedRole, setSelectedRole] = useState<WorkspaceMembershipRoles>("member");
+  const [selectedRole, setSelectedRole] =
+    useState<WorkspaceMembershipRoles>("member");
   const effectiveRole = availableRoles.includes(selectedRole)
     ? selectedRole
     : (availableRoles[0] ?? "member");

@@ -47,7 +47,7 @@ export default function SignInForm() {
         ? { description: state.message, type: "success" }
         : { description: state.message, type: "error", priority: "high" },
     );
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state?.submissionId]);
 
   return (
@@ -63,7 +63,9 @@ export default function SignInForm() {
               type="email"
               name="email"
               required
-              defaultValue={state?.values?.email ? String(state.values.email) : ""}
+              defaultValue={
+                state?.values?.email ? String(state.values.email) : ""
+              }
               aria-invalid={!!emailError}
               aria-describedby={emailError ? "email-error" : "email-desc"}
             />

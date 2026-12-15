@@ -38,7 +38,8 @@ const eslintConfig = [
         "error",
         {
           selector: "Property[key.name='queryKey'] > ArrayExpression",
-          message: "Define query keys in @/hooks/keys.ts instead of inline arrays.",
+          message:
+            "Define query keys in @/hooks/keys.ts instead of inline arrays.",
         },
       ],
     },

@@ -3,7 +3,8 @@
   "type": "module",
   "scripts": {
     "build": "tsc --rootDir ./src --outDir ./dist",
-    "typecheck": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "lint": "eslint"
   },
   "exports": {
     "./client": {
@@ -12,9 +13,12 @@
     }
   },
   "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/ioredis": "^5.0.0",
     "@types/redis": "^4.0.11",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {

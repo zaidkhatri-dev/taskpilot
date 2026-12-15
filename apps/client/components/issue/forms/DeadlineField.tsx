@@ -23,11 +23,7 @@ interface DeadlineFieldProps {
   error?: string;
 }
 
-export function DeadlineField({
-  value,
-  onChange,
-  error,
-}: DeadlineFieldProps) {
+export function DeadlineField({ value, onChange, error }: DeadlineFieldProps) {
   const [open, setOpen] = useState(false);
 
   return (

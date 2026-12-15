@@ -13,12 +13,16 @@
   },
   "scripts": {
     "build": "tsc --rootDir ./src --outDir ./dist",
-    "typecheck": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "lint": "eslint"
   },
   "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
     "@types/bun": "latest",
     "@types/node": "^22.0.0",
-    "@repo/typescript-config": "workspace:*",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {

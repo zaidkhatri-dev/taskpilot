@@ -104,7 +104,7 @@ function AssignIssueDialogBody({
         onSuccess: () => onSuccess(),
       },
     );
-  };
+  }
 
   return (
     <form onSubmit={handleSubmit}>

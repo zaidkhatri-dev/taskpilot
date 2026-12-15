@@ -183,7 +183,10 @@ const NO_ASSIGNMENT = {
   canUnassign: false,
 } as const;
 
-export function useIssueAssignmentPermissions(workspaceId: string | undefined, issue: { createdById?: string | null; assignedTo?: { id: string } | null }) {
+export function useIssueAssignmentPermissions(
+  workspaceId: string | undefined,
+  issue: { createdById?: string | null; assignedTo?: { id: string } | null },
+) {
   const { data: me } = useMe();
   const role = useWorkspaceRole(workspaceId);
 
@@ -192,6 +195,8 @@ export function useIssueAssignmentPermissions(workspaceId: string | undefined, i
   const assignedToId = issue.assignedTo?.id ?? null;
 
   return useMemo(() => {
-    return !meId || !role || !checkPermission("issue:assign", role) ? NO_ASSIGNMENT : getAssignmentCapabilities(role, meId, { createdById, assignedToId });
+    return !meId || !role || !checkPermission("issue:assign", role)
+      ? NO_ASSIGNMENT
+      : getAssignmentCapabilities(role, meId, { createdById, assignedToId });
   }, [meId, role, createdById, assignedToId]);
 }

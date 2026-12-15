@@ -7,7 +7,7 @@
     "dev": "bun --watch src/index.ts",
     "start": "bun dist/index.js",
     "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit",
+    "check-types": "tsc --noEmit",
     "lint": "eslint",
     "test": "bun test src"
   },

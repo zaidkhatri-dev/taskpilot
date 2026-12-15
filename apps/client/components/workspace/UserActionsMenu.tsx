@@ -72,9 +72,7 @@ export function UserActionsMenu({
   const targetRole: "admin" | "member" =
     currentRole === "admin" ? "member" : "admin";
   const isPromotion = targetRole === "admin";
-  const changeRoleLabel = isPromotion
-    ? "Promote to Admin"
-    : "Demote to Member";
+  const changeRoleLabel = isPromotion ? "Promote to Admin" : "Demote to Member";
 
   const canChangeRoleForUser =
     canChangeRole && isRoleChangeValid(currentRole, targetRole);
