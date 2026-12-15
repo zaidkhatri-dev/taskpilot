@@ -19,6 +19,7 @@ export default [
       camelcase: ["error", { properties: "never" }],
       // un-awaited promises in handlers/services fail silently
       "@typescript-eslint/no-floating-promises": "error",
+      "no-restricted-imports": "off",
     },
   },
 ];

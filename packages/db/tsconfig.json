@@ -4,7 +4,7 @@
     "types": ["node"],
     "noEmit": true,
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src", "drizzle.config.ts"]

@@ -18,6 +18,8 @@ export const canDeleteComment = (
   userId: string,
   role: WorkspaceMembershipRoles,
 ) => {
-  if (PRIVILEGED_ROLES.has(role)) return true;
-  return commentedById !== null && commentedById === userId;
+  return (
+    PRIVILEGED_ROLES.has(role) ||
+    (commentedById !== null && commentedById === userId)
+  );
 };

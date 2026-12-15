@@ -1,12 +1,12 @@
 import { Resend } from "resend";
 
-export async function sendEmail(
+export const sendEmail = async (
   from: string,
   to: string,
   subject: string,
   htmlBody: string,
   apiKey: string,
-) {
+) => {
   const resend = new Resend(apiKey);
   const { data, error } = await resend.emails.send({
     from,
@@ -20,4 +20,4 @@ export async function sendEmail(
   }
 
   return data;
-}
+};
