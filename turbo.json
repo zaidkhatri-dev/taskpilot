@@ -17,8 +17,12 @@
       "cache": false,
       "persistent": true
     },
-    "test": {
-      "cache": false
+    "test:unit": {
+      "dependsOn": ["^build"]
+    },
+    "test:integration": {
+      "cache": false,
+      "dependsOn": ["^build"]
     }
   }
 }

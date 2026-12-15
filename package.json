@@ -8,9 +8,11 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,jsonc,md,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,jsonc,md,yml,yaml}\"",
     "check-types": "turbo run check-types",
-    "check": "bun run format && turbo run lint check-types",
-    "verify": "bun run format:check && turbo run lint check-types test build",
-    "test": "turbo run test"
+    "check": "bun run format && turbo run lint check-types test:unit",
+    "test:unit": "turbo run test:unit",
+    "test:integration": "turbo run test:integration --concurrency=1",
+    "test": "bun run test:unit && bun run test:integration",
+    "verify": "bun run format:check && turbo run lint check-types build && bun run test"
   },
   "devDependencies": {
     "prettier": "3.9.6",
