@@ -1,4 +1,4 @@
-import { AppError } from "@/errors/app-error.js";
+import { AppError } from "@/errors/app-error/app-error.js";
 import { isUnchanged } from "@/utils/miscellaneous/miscellaneous.js";
 import {
   createBoard,

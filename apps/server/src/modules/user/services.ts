@@ -3,7 +3,7 @@ import {
   onboardUser,
   updateUser,
 } from "@/modules/user/repository.js";
-import { AppError } from "@/errors/app-error.js";
+import { AppError } from "@/errors/app-error/app-error.js";
 import type { AvatarId } from "@repo/shared/contracts/user/avatar";
 import { isUnchanged } from "@/utils/miscellaneous/miscellaneous.js";
 import { getWorkspaceInvitations } from "@/modules/membership/repository.js";

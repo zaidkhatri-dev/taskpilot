@@ -1,7 +1,7 @@
 import { getMagicLinkKey } from "@/utils/redis/redis.js";
 import { getHValue } from "@modules/auth/repository.js";
 import { serverConfig } from "@/config.js";
-import { AppError } from "@/errors/app-error.js";
+import { AppError } from "@/errors/app-error/app-error.js";
 import type { NextFunction, Request, Response } from "express";
 
 export const emailRateLimiter = async (

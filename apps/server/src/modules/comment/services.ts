@@ -5,7 +5,7 @@ import {
   getIssueById,
   updateComment,
 } from "./repository.js";
-import { AppError } from "@/errors/app-error.js";
+import { AppError } from "@/errors/app-error/app-error.js";
 import { isUnchanged } from "@/utils/miscellaneous/miscellaneous.js";
 import type { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
 import {

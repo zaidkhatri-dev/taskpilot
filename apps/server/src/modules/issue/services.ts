@@ -10,7 +10,7 @@ import {
   deleteIssue,
   getIssueComments,
 } from "./repository.js";
-import { AppError } from "@/errors/app-error.js";
+import { AppError } from "@/errors/app-error/app-error.js";
 import {
   resolveAssignmentScenario,
   canPerformAssignment,

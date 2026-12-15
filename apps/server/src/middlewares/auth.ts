@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { AppError } from "@/errors/app-error.js";
+import { AppError } from "@/errors/app-error/app-error.js";
 import { Permission } from "@repo/shared/contracts/permissions/workspace";
 import { checkPermission } from "@repo/shared/utility/workspace";
 import { getUserWorkspaceMembershipFromIds } from "@/modules/membership/repository.js";
@@ -55,7 +55,7 @@ export const requireWorkspacePermission = (permission: Permission) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
       const workspaceId = req.params.workspaceId as string | undefined;
-      const {userId} = req.session;
+      const { userId } = req.session;
 
       if (!userId) {
         throw new AppError("Unauthorized access", 401);

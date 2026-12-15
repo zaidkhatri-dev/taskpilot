@@ -72,9 +72,10 @@ describe("pagination", () => {
       email: "jane@example.com",
       firstName: "Jane",
       lastName: "Doe",
-      avatarId: "avatar-1",
+      avatarId: "avatar_01",
       role: "admin" as WorkspaceMembershipRoles,
-      updatedAt: new Date("2026-01-05T00:00:00.000Z"),
+      updatedAt: "2026-01-05T00:00:00.000Z",
+      createdAt: "2026-01-01T00:00:00.000Z",
     };
 
     test("includes joinedOn from updatedAt when isAccepted is true", () => {
@@ -84,7 +85,7 @@ describe("pagination", () => {
         email: "jane@example.com",
         firstName: "Jane",
         lastName: "Doe",
-        avatarId: "avatar-1",
+        avatarId: "avatar_01",
         role: "admin",
         joinedOn: baseRow.updatedAt,
       });
@@ -98,7 +99,7 @@ describe("pagination", () => {
         email: "jane@example.com",
         firstName: "Jane",
         lastName: "Doe",
-        avatarId: "avatar-1",
+        avatarId: "avatar_01",
         role: "admin",
         invitedOn: baseRow.createdAt,
       });

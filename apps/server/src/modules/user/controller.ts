@@ -14,7 +14,7 @@ import type {
   UpdateMeResponse,
 } from "@repo/shared/contracts/response/user";
 import { regenerateSession, saveSession } from "@/utils/session/session.js";
-import { AppError } from "@/errors/app-error.js";
+import { AppError } from "@/errors/app-error/app-error.js";
 
 export const onboardingController = async (
   req: Request,

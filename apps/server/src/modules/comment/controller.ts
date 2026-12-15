@@ -10,7 +10,6 @@ import type {
   UpdateCommentResponse,
 } from "@repo/shared/contracts/response/comment";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
-import { AppError } from "@/errors/app-error.js";
 import {
   addCommentService,
   deleteCommentService,
@@ -103,13 +102,13 @@ export const deleteCommentController = async (
     const { userId } = req.session;
 
     if (!userId) {
-      throw new AppError("Unauthorized access", 401);
+      throw new Error("Unauthorized access");
     }
 
     const userWorkspaceRole = req.workspaceRole;
 
     if (!userWorkspaceRole) {
-      throw new AppError("Workspace role not found", 403);
+      throw new Error("Workspace role not found");
     }
 
     await deleteCommentService(
