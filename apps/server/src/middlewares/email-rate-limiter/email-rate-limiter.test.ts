@@ -2,12 +2,9 @@ import { beforeEach, expect, mock, test } from "bun:test";
 import type { NextFunction, Request, Response } from "express";
 
 const getHValue = mock();
-mock.module("@modules/auth/repository.js", () => ({ getHValue }));
-mock.module("@/utils/redis/redis.js", () => ({
-  getMagicLinkKey: (email: string) => `magic:${email}`,
-}));
+void mock.module("@modules/auth/repository.js", () => ({ getHValue }));
 
-const { emailRateLimiter } = await import("./email-rate-limiter.js"); // your file name
+const { emailRateLimiter } = await import("./email-rate-limiter.js");
 const { serverConfig } = await import("@/config.js");
 const { AppError } = await import("@/errors/app-error/app-error.js");
 
