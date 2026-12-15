@@ -19,12 +19,12 @@ export const emailRateLimiter = async (
       if (Number(val.count) >= serverConfig.RATE_LIMIT_PER_EMAIL) {
         throw new AppError(
           "You have requested too many emails, please try again later",
-          400,
+          429,
         );
       }
     }
+    next();
   } catch (error) {
     next(error);
   }
-  next();
 };
