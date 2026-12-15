@@ -28,7 +28,7 @@ export const createIssueService = async (params: CreateIssueParams) => {
     );
 
     if (!membership) {
-      throw new Error("User is not a member of this workspace");
+      throw new AppError("User is not a member of this workspace", 400);
     }
   }
 

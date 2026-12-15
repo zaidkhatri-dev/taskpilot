@@ -13,7 +13,7 @@ const mockCreateUser = mock();
 const mockEmailAdd = mock();
 const mockGetEmailQueue = mock(() => ({ add: mockEmailAdd }));
 
-void mock.module("./repository.js", () => ({
+void void mock.module("./repository.js", () => ({
   getHValue: mockGetHValue,
   getHValueByToken: mockGetHValueByToken,
   setHValue: mockSetHValue,
@@ -22,7 +22,7 @@ void mock.module("./repository.js", () => ({
   createUser: mockCreateUser,
 }));
 
-void mock.module("@repo/email/queue", () => ({
+void void mock.module("@repo/email/queue", () => ({
   getEmailQueue: mockGetEmailQueue,
 }));
 

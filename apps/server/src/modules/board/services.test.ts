@@ -8,7 +8,7 @@ const mockGetBoardWithSectionsAndIssues = mock();
 const mockUpdateBoard = mock();
 const mockDeleteBoard = mock();
 
-void mock.module("./repository.js", () => ({
+void void mock.module("./repository.js", () => ({
   createBoard: mockCreateBoard,
   getBoards: mockGetBoards,
   getBoard: mockGetBoard,
