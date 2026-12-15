@@ -91,9 +91,7 @@ const makeIssue = (overrides: Partial<IssueFixture> = {}): IssueFixture => ({
   ...overrides,
 });
 
-const makeGetIssueResult = (
-  overrides: Record<string, unknown> = {},
-) => ({
+const makeGetIssueResult = (overrides: Record<string, unknown> = {}) => ({
   id: ISSUE_ID,
   title: "Fix bug",
   description: null,

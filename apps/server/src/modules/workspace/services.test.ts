@@ -145,7 +145,9 @@ describe("workspace services", () => {
     });
 
     it("throws 403 AppError when actor lacks permission to remove target role", async () => {
-      mockGetUserWorkspaceMembershipFromIds.mockResolvedValue({ role: "owner" });
+      mockGetUserWorkspaceMembershipFromIds.mockResolvedValue({
+        role: "owner",
+      });
 
       const err = await removeUserFromWorkspaceService(
         "admin",
@@ -383,11 +385,9 @@ describe("workspace services", () => {
     it("throws 404 AppError when target user is not in workspace", async () => {
       mockGetUserWorkspaceMembershipFromIds.mockResolvedValue(null);
 
-      const err = await changeUserRoleService(
-        "ws-1",
-        "user-2",
-        "admin",
-      ).catch((e) => e);
+      const err = await changeUserRoleService("ws-1", "user-2", "admin").catch(
+        (e) => e,
+      );
 
       expect(err).toBeInstanceOf(AppError);
       expect(err.statusCode).toBe(404);
@@ -395,13 +395,13 @@ describe("workspace services", () => {
     });
 
     it("throws 400 AppError when role change is invalid", async () => {
-      mockGetUserWorkspaceMembershipFromIds.mockResolvedValue({ role: "admin" });
+      mockGetUserWorkspaceMembershipFromIds.mockResolvedValue({
+        role: "admin",
+      });
 
-      const err = await changeUserRoleService(
-        "ws-1",
-        "user-2",
-        "admin",
-      ).catch((e) => e);
+      const err = await changeUserRoleService("ws-1", "user-2", "admin").catch(
+        (e) => e,
+      );
 
       expect(err).toBeInstanceOf(AppError);
       expect(err.statusCode).toBe(400);
@@ -459,7 +459,9 @@ describe("workspace services", () => {
     });
 
     it("transfers ownership when target user is an admin", async () => {
-      mockGetUserWorkspaceMembershipFromIds.mockResolvedValue({ role: "admin" });
+      mockGetUserWorkspaceMembershipFromIds.mockResolvedValue({
+        role: "admin",
+      });
       mockTransferOwnership.mockResolvedValue(undefined);
 
       await expect(
