@@ -11,7 +11,7 @@ import {
 import type { SessionResponse } from "@repo/shared/contracts/response/auth";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import { regenerateSession, saveSession } from "@/utils/session/session.js";
-import { sessionCookieOptions } from "@/middlewares/session.js";
+import { sessionCookieOptions } from "@/middlewares/session/session.js";
 
 export const generateMagicLinkController = async (
   req: Request,

@@ -1,4 +1,4 @@
-import { inputValidator } from "@/middlewares/input-validator.js";
+import { inputValidator } from "@/middlewares/input-validator/input-validator.js";
 import {
   generateMagicLinkSchema,
   verifyMagicLinkSchema,
@@ -10,8 +10,8 @@ import {
   verifyMagicLinkController,
   logoutController,
 } from "./controller.js";
-import { emailRateLimiter } from "@/middlewares/email-rate-limiter.js";
-import { requireGuest, requireAuth, requireOnboarding } from "@/middlewares/auth.js";
+import { emailRateLimiter } from "@/middlewares/email-rate-limiter/email-rate-limiter.js";
+import { requireGuest, requireAuth, requireOnboarding } from "@/middlewares/auth/auth.js";
 
 const router: Router = Router();
 

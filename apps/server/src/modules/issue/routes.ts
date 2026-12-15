@@ -7,8 +7,8 @@ import {
   getIssueCommentsSchema,
   moveIssueBodySchema,
 } from "@repo/validation/issue";
-import { inputValidator } from "@/middlewares/input-validator.js";
-import { requireWorkspacePermission } from "@/middlewares/auth.js";
+import { inputValidator } from "@/middlewares/input-validator/input-validator.js";
+import { requireWorkspacePermission } from "@/middlewares/auth/auth.js";
 import {
   createIssueController,
   getIssueController,

@@ -13,7 +13,7 @@ import {
   transferOwnershipController,
   getWorkspaceAllUsersController,
 } from "./controller.js";
-import { inputValidator } from "@/middlewares/input-validator.js";
+import { inputValidator } from "@/middlewares/input-validator/input-validator.js";
 import {
   workspaceParamsSchema,
   createWorkspaceSchema,
@@ -26,7 +26,7 @@ import {
   transferOwnershipSchema,
   getWorkspaceAllUsersSchema,
 } from "@repo/validation/workspace";
-import { requireWorkspacePermission } from "@/middlewares/auth.js";
+import { requireWorkspacePermission } from "@/middlewares/auth/auth.js";
 
 const router: Router = Router();
 

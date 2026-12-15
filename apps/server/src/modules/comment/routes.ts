@@ -1,11 +1,11 @@
 import { Router } from "express";
-import { inputValidator } from "@/middlewares/input-validator.js";
+import { inputValidator } from "@/middlewares/input-validator/input-validator.js";
 import {
   commentParamsSchema,
   addCommentSchema,
   updateCommentSchema,
 } from "@repo/validation/comment";
-import { requireWorkspacePermission } from "@/middlewares/auth.js";
+import { requireWorkspacePermission } from "@/middlewares/auth/auth.js";
 import {
   addCommentController,
   deleteCommentController,

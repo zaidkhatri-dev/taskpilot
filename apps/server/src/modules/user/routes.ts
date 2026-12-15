@@ -1,4 +1,4 @@
-import { inputValidator } from "@/middlewares/input-validator.js";
+import { inputValidator } from "@/middlewares/input-validator/input-validator.js";
 import { onboardingSchema, updateMeSchema } from "@repo/validation/user";
 import { Router } from "express";
 import {
@@ -7,7 +7,7 @@ import {
   updateMeController,
   getWorkspaceInvitationsController,
 } from "./controller.js";
-import { requireOnboarding } from "@/middlewares/auth.js";
+import { requireOnboarding } from "@/middlewares/auth/auth.js";
 
 const router: Router = Router();
 

@@ -1,8 +1,8 @@
 import express from "express";
 import type { Express, Request, Response } from "express";
-import { checkIsServerShuttingDown } from "@middlewares/graceful-shutdown.js";
-import { globalErrorHandler } from "@middlewares/global-error.js";
-import { sessionHandler } from "@middlewares/session.js";
+import { checkIsServerShuttingDown } from "@middlewares/graceful-shutdown/graceful-shutdown.js";
+import { globalErrorHandler } from "@middlewares/global-error/global-error.js";
+import { sessionHandler } from "@middlewares/session/session.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import { serverConfig } from "@/config.js";
@@ -13,7 +13,7 @@ import workspaceRoutes from "@modules/workspace/routes.js";
 import sectionRoutes from "@modules/section/routes.js";
 import issueRoutes from "@modules/issue/routes.js";
 import commentRoutes from "@modules/comment/routes.js";
-import { requireAuth, requireOnboarding } from "@middlewares/auth.js";
+import { requireAuth, requireOnboarding } from "@middlewares/auth/auth.js";
 import { getLogoPath } from "@/utils/logo/logo.js";
 
 const app: Express = express();

@@ -6,13 +6,13 @@ import {
   deleteBoardController,
   getBoardController,
 } from "./controller.js";
-import { inputValidator } from "@/middlewares/input-validator.js";
+import { inputValidator } from "@/middlewares/input-validator/input-validator.js";
 import {
   boardParamsSchema,
   createBoardSchema,
   updateBoardSchema,
 } from "@repo/validation/board";
-import { requireWorkspacePermission } from "@/middlewares/auth.js";
+import { requireWorkspacePermission } from "@/middlewares/auth/auth.js";
 
 const router: Router = Router({ mergeParams: true });
 
