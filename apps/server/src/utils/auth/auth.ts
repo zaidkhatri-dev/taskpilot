@@ -1,11 +1,12 @@
 import { serverConfig } from "@/config.js";
-import { getLogoUrl } from "./logo.js";
+import { getLogoUrl } from "@/utils/logo/logo.js";
 
-export const getWorkspaceInvitationEmailBody = (
-  email: string,
-  link: string,
-  workspaceName: string,
-) => {
+export const generateMagicLink = (token: string) => {
+  return `${serverConfig.EMAIL_VERIFICATION_BASE_URL}?token=${token}`;
+};
+
+export const getLinkEmailBody = (email: string, link: string) => {
+  const expiryMinutes = Math.floor(serverConfig.AUTH_TOKEN_EXPIRY_TIME / 60);
   const logoUrl = getLogoUrl(serverConfig.SERVER_URL);
 
   return `
@@ -14,11 +15,11 @@ export const getWorkspaceInvitationEmailBody = (
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workspace Invitation - ${serverConfig.APP_NAME}</title>
+  <title>Sign in to ${serverConfig.APP_NAME}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #fbfbfb; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #171717; line-height: 1.6; -webkit-font-smoothing: antialiased;">
   <div style="display: none; font-size: 1px; color: #ffffff; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden;">
-    You've been invited to join a workspace on ${serverConfig.APP_NAME}.
+    Sign in securely to your ${serverConfig.APP_NAME} account with one click.
   </div>
 
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #fbfbfb; padding: 48px 16px;">
@@ -47,7 +48,7 @@ export const getWorkspaceInvitationEmailBody = (
 
               <!-- Header / Title -->
               <h1 style="margin: 0 0 20px 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: #171717;">
-                Workspace Invitation
+                Sign in to ${serverConfig.APP_NAME}
               </h1>
 
               <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.6; color: #737373;">
@@ -55,7 +56,7 @@ export const getWorkspaceInvitationEmailBody = (
               </p>
 
               <p style="margin: 0 0 24px 0; font-size: 14px; line-height: 1.6; color: #737373;">
-                You have been invited to join a workspace <strong style="color: #171717; font-weight: 600;">${workspaceName.toUpperCase()}</strong> with your email <strong style="color: #171717; font-weight: 600;">${email}</strong>.
+                We received a sign-in request for <strong style="color: #171717; font-weight: 600;">${email}</strong>. Click the button below to authenticate your account. This link expires in <strong style="color: #171717; font-weight: 600;">${expiryMinutes} minutes</strong> and can only be used once.
               </p>
 
               <!-- CTA Button -->
@@ -63,7 +64,7 @@ export const getWorkspaceInvitationEmailBody = (
                 <tr>
                   <td align="center" style="border-radius: 10px; background-color: #171717;">
                     <a href="${link}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 12px 24px; font-size: 14px; font-weight: 500; color: #fafafa; background-color: #171717; text-decoration: none; border-radius: 10px; border: 1px solid #171717; -webkit-text-size-adjust: none;">
-                      Accept Invitation
+                      Sign in to ${serverConfig.APP_NAME}
                     </a>
                   </td>
                 </tr>
@@ -82,7 +83,7 @@ export const getWorkspaceInvitationEmailBody = (
               <hr style="border: none; border-top: 1px solid #ebebeb; margin: 24px 0;" />
 
               <p style="margin: 0 0 20px 0; font-size: 12px; color: #a1a1a1; line-height: 1.5;">
-                If you did not expect this invitation, you can safely ignore this email.
+                If you did not request this email, you can safely ignore it. Your account is completely safe.
               </p>
 
               <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #737373;">
@@ -98,28 +99,4 @@ export const getWorkspaceInvitationEmailBody = (
 </body>
 </html>
   `;
-};
-
-export const isRoleChangeValid = (currentRole: string, newRole: string) => {
-  if (currentRole === "admin" && newRole === "member") {
-    return true;
-  }
-
-  if (currentRole === "member" && newRole === "admin") {
-    return true;
-  }
-
-  return false;
-};
-
-export const getRoleChangeType = (currentRole: string, newRole: string) => {
-  if (currentRole === "admin" && newRole === "member") {
-    return "demoted";
-  }
-
-  if (currentRole === "member" && newRole === "admin") {
-    return "promoted";
-  }
-
-  return "changed";
 };

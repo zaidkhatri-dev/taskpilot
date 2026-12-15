@@ -9,7 +9,7 @@ import { eq, desc, and, sql, inArray, ne, gt, lt } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@/config.js";
 import type { CreateIssueParams, MoveIssueResult } from "@app-types/issue.js";
-import { fail } from "@/utils/miscellaneous.js";
+import { fail } from "@/utils/miscellaneous/miscellaneous.js";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,

@@ -5,7 +5,7 @@ import { eq, desc, and, inArray, ne, gt, lt } from "drizzle-orm";
 import { initDb } from "@repo/db/client";
 import { serverConfig } from "@/config.js";
 import { MoveSectionResult } from "@app-types/section.js";
-import { fail } from "@/utils/miscellaneous.js";
+import { fail } from "@/utils/miscellaneous/miscellaneous.js";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,

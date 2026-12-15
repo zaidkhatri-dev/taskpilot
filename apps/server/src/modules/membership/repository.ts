@@ -15,7 +15,7 @@ import {
   buildUserNameFilter,
   buildWorkspaceUsersWhereClause,
   formatWorkspaceUser,
-} from "@/utils/pagination.js";
+} from "@/utils/pagination/pagination.js";
 
 const dbClient = initDb({
   DATABASE_URL: serverConfig.DATABASE_URL,

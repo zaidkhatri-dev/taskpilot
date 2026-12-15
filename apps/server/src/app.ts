@@ -14,7 +14,7 @@ import sectionRoutes from "@modules/section/routes.js";
 import issueRoutes from "@modules/issue/routes.js";
 import commentRoutes from "@modules/comment/routes.js";
 import { requireAuth, requireOnboarding } from "@middlewares/auth.js";
-import { getLogoPath } from "@/utils/logo.js";
+import { getLogoPath } from "@/utils/logo/logo.js";
 
 const app: Express = express();
 

@@ -1,4 +1,4 @@
-import { getMagicLinkKey } from "@/utils/redis.js";
+import { getMagicLinkKey } from "@/utils/redis/redis.js";
 import { getHValue } from "@modules/auth/repository.js";
 import { serverConfig } from "@/config.js";
 import { AppError } from "@/errors/app-error.js";

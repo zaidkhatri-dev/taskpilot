@@ -1,4 +1,4 @@
-import { generateRandomToken, hashToken } from "@utils/crypto.js";
+import { generateRandomToken, hashToken } from "@/utils/crypto/crypto.js";
 import {
   getHValue,
   getHValueByToken,
@@ -9,8 +9,8 @@ import {
 } from "./repository.js";
 import { getEmailQueue } from "@repo/email/queue";
 import { serverConfig } from "@/config.js";
-import { getMagicLinkKey } from "@/utils/redis.js";
-import { generateMagicLink, getLinkEmailBody } from "@/utils/auth.js";
+import { getMagicLinkKey } from "@/utils/redis/redis.js";
+import { generateMagicLink, getLinkEmailBody } from "@/utils/auth/auth.js";
 import { EmailJobData } from "@repo/shared/contracts/jobs/email";
 import { MagicLinkPayload } from "@app-types/redis.js";
 import { AppError } from "@/errors/app-error.js";

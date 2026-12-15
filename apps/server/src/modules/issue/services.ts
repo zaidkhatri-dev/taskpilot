@@ -17,7 +17,7 @@ import {
   canModifyIssue,
 } from "@repo/shared/utility/issue";
 import { WorkspaceMembershipRoles } from "@repo/shared/contracts/permissions/roles";
-import { isUnchanged } from "@/utils/miscellaneous.js";
+import { isUnchanged } from "@/utils/miscellaneous/miscellaneous.js";
 
 export const createIssueService = async (params: CreateIssueParams) => {
   const { assignedToId, workspaceId } = params;

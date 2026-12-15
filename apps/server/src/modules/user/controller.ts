@@ -13,7 +13,7 @@ import type {
   GetWorkspaceInvitationsResponse,
   UpdateMeResponse,
 } from "@repo/shared/contracts/response/user";
-import { regenerateSession, saveSession } from "@/utils/session.js";
+import { regenerateSession, saveSession } from "@/utils/session/session.js";
 import { AppError } from "@/errors/app-error.js";
 
 export const onboardingController = async (
