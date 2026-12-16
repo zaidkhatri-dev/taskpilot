@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-
+  output: "standalone",
   redirects() {
     return [
       {
