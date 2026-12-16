@@ -1,15 +1,12 @@
 # syntax=docker/dockerfile:1
 
-# Build from the monorepo root:
-#   docker build -f apps/server/Dockerfile -t taskpilot-server .
-
-FROM oven/bun:1.3.14-alpine AS base
+FROM oven/bun:1.4.5-alpine AS base
 WORKDIR /app
 
 # 1. Prune the monorepo down to what the server needs
 FROM base AS pruner
 COPY . .
-RUN bunx turbo@2.10.13 prune server --docker
+RUN bunx turbo prune server --docker
 
 # 2. Install dependencies, then build workspace packages and the server
 FROM base AS builder
@@ -22,11 +19,10 @@ RUN mkdir -p apps/server/public
 RUN bunx turbo run build --filter=server
 
 # 3. Runtime
-FROM oven/bun:1.3.14-alpine AS runner
+FROM oven/bun:1.4.5-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV PORT=8000
 
 # Copy the whole built workspace. Bun's linked node_modules layout keeps
 # symlinks inside each app and package, so copying everything is the safe way.

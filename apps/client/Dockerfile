@@ -1,17 +1,12 @@
 # syntax=docker/dockerfile:1
 
-# Build from the monorepo root:
-#   docker build -f apps/client/Dockerfile \
-#     --build-arg NEXT_PUBLIC_API_URL=https://api.example.com/api/v1 \
-#     -t taskpilot-client .
-
-FROM oven/bun:1.3.14-alpine AS base
+FROM oven/bun:1.4.5-alpine AS base
 WORKDIR /app
 
 # 1. Prune the monorepo down to what the client needs
 FROM base AS pruner
 COPY . .
-RUN bunx turbo@2.10.13 prune client --docker
+RUN bunx turbo prune client --docker
 
 # 2. Install dependencies, then build workspace packages and the Next.js app
 FROM base AS builder

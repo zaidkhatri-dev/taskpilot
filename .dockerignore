@@ -1,9 +1,26 @@
+# Dependencies
 node_modules
 **/node_modules
+
+# Version control
 .git
-.turbo
+.gitignore
+
+# Build artifacts
 **/dist
 **/.next
+.turbo
+
+# Environment files
 **/.env
 **/.env.*
+
+# Allow example environment files
 !**/.env.example
+
+# Logs
+**/*.log
+
+# OS files
+.DS_Store
+Thumbs.db
