@@ -1,3 +1,4 @@
+name: taskpilot_dev
 services:
   redis:
     image: redis:8.12-alpine
