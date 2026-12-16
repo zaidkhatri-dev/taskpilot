@@ -1,1 +1,0 @@
-DROP INDEX "board_workspace_idx";

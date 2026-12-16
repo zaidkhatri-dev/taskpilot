@@ -1,9 +1,9 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "40de5eea-f630-4579-8fae-f66c751863e2",
+  "id": "dfef17ac-f052-4d1f-b4df-4e35da7fb256",
   "prevIds": [
-    "272faf51-092b-4380-904b-41424a0fb13c"
+    "00000000-0000-0000-0000-000000000000"
   ],
   "ddl": [
     {
@@ -196,7 +196,7 @@
     {
       "type": "uuid",
       "typeSchema": null,
-      "notNull": true,
+      "notNull": false,
       "dimensions": 0,
       "default": null,
       "generated": null,
@@ -311,6 +311,19 @@
       "table": "issues"
     },
     {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "created_by_id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "issues"
+    },
+    {
       "type": "text collate \"C\"",
       "typeSchema": null,
       "notNull": true,
@@ -319,6 +332,19 @@
       "generated": null,
       "identity": null,
       "name": "position",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "issues"
+    },
+    {
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "deadline",
       "entityType": "columns",
       "schema": "public",
       "table": "issues"
@@ -725,7 +751,7 @@
       "with": "",
       "method": "btree",
       "concurrently": false,
-      "name": "issues_section_id_position_idx",
+      "name": "issue_section_id_position_idx",
       "entityType": "indexes",
       "schema": "public",
       "table": "issues"
@@ -809,7 +835,7 @@
       "with": "",
       "method": "btree",
       "concurrently": false,
-      "name": "sections_board_id_position_idx",
+      "name": "section_board_id_position_idx",
       "entityType": "indexes",
       "schema": "public",
       "table": "sections"
@@ -895,6 +921,23 @@
       "onUpdate": "NO ACTION",
       "onDelete": "SET NULL",
       "name": "issues_assigned_to_id_users_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "issues"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "created_by_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "name": "issues_created_by_id_users_id_fkey",
       "entityType": "fks",
       "schema": "public",
       "table": "issues"
