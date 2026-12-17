@@ -211,7 +211,9 @@ describe("section services", () => {
     it("resolves when section is deleted", async () => {
       resolves(mockDeleteSection, makeSection());
 
-      expect(deleteSectionService(SECTION_ID, WS)).resolves.toBeUndefined();
+      await expect(
+        deleteSectionService(SECTION_ID, WS),
+      ).resolves.toBeUndefined();
       expect(mockDeleteSection).toHaveBeenCalledWith(SECTION_ID, WS);
     });
   });

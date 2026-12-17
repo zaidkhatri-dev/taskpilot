@@ -226,7 +226,7 @@ describe("comment services", () => {
       mockGetCommentById.mockResolvedValue(makeComment());
       mockDeleteComment.mockResolvedValue(makeComment());
 
-      expect(
+      await expect(
         deleteCommentService("comment-1", "user-1", "member", "ws-1"),
       ).resolves.toBeUndefined();
       expect(mockDeleteComment).toHaveBeenCalledWith("comment-1", "ws-1");
@@ -238,7 +238,7 @@ describe("comment services", () => {
       );
       mockDeleteComment.mockResolvedValue(makeComment());
 
-      expect(
+      await expect(
         deleteCommentService("comment-1", "admin-1", "admin", "ws-1"),
       ).resolves.toBeUndefined();
       expect(mockDeleteComment).toHaveBeenCalledWith("comment-1", "ws-1");

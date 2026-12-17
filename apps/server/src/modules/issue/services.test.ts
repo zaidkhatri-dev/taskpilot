@@ -593,7 +593,7 @@ describe("issue services", () => {
       resolves(mockGetIssueById, makeIssue());
       resolves(mockDeleteIssue, makeIssue());
 
-      expect(
+      await expect(
         deleteIssueService(ISSUE_ID, WS, "user-1", "member"),
       ).resolves.toBeUndefined();
       expect(mockDeleteIssue).toHaveBeenCalledWith(ISSUE_ID, WS);
@@ -603,7 +603,7 @@ describe("issue services", () => {
       resolves(mockGetIssueById, makeIssue({ createdById: "other-user" }));
       resolves(mockDeleteIssue, makeIssue());
 
-      expect(
+      await expect(
         deleteIssueService(ISSUE_ID, WS, "owner-1", "owner"),
       ).resolves.toBeUndefined();
       expect(mockDeleteIssue).toHaveBeenCalledWith(ISSUE_ID, WS);

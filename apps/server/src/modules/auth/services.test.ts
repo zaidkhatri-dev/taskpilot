@@ -93,7 +93,7 @@ describe("auth services", () => {
     it("throws 400 AppError when token is not found", async () => {
       mockGetHValueByToken.mockResolvedValue(null);
 
-      expect(verifyMagicLinkService("raw-token")).rejects.toMatchObject({
+      await expect(verifyMagicLinkService("raw-token")).rejects.toMatchObject({
         message: "The link is invalid or has expired",
         statusCode: 400,
       });
