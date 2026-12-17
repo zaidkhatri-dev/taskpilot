@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, mock, test } from "bun:test";
-import { AppError } from "@/errors/app-error/app-error.js";
+import type { Request } from "express";
 import {
   createMockNext,
   createMockReq,
   createMockRes,
-} from "@/middlewares/test-utils.js";
+  expectNextAppError,
+  expectNextCalled,
+} from "@/utils/test/middleware-test-utils.js";
 import { requireAuth, requireGuest, requireOnboarding } from "./auth.js";
 
 const mockGetMembership = mock(async () => null as { role: string } | null);
@@ -14,6 +16,14 @@ void mock.module("@/modules/membership/repository.js", () => ({
 }));
 
 const { requireWorkspacePermission } = await import("./auth.js");
+
+// ---------- helpers & fixtures ----------
+
+const WS = "ws-1";
+const USER_ID = "u1";
+const EMAIL = "a@b.com";
+
+// ---------- tests ----------
 
 describe("auth middlewares", () => {
   const res = createMockRes();
@@ -25,13 +35,13 @@ describe("auth middlewares", () => {
   describe("requireAuth", () => {
     test("calls next() when session has userId and email", () => {
       const req = createMockReq({
-        session: { userId: "u1", email: "a@b.com" } as never,
+        session: { userId: USER_ID, email: EMAIL } as never,
       });
       const next = createMockNext();
 
       requireAuth(req, res, next);
 
-      expect(next).toHaveBeenCalledWith();
+      expectNextCalled(next);
     });
 
     test("forwards 401 AppError when session is missing userId or email", () => {
@@ -40,9 +50,7 @@ describe("auth middlewares", () => {
 
       requireAuth(req, res, next);
 
-      const err = next.mock.calls[0]?.[0] as AppError;
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(401);
+      expectNextAppError(next, 401);
     });
   });
 
@@ -53,7 +61,7 @@ describe("auth middlewares", () => {
 
       requireOnboarding(req, res, next);
 
-      expect(next).toHaveBeenCalledWith();
+      expectNextCalled(next);
     });
 
     test("forwards 403 AppError when isOnboarded is falsy", () => {
@@ -62,9 +70,7 @@ describe("auth middlewares", () => {
 
       requireOnboarding(req, res, next);
 
-      const err = next.mock.calls[0]?.[0] as AppError;
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(403);
+      expectNextAppError(next, 403);
     });
   });
 
@@ -75,75 +81,61 @@ describe("auth middlewares", () => {
 
       requireGuest(req, res, next);
 
-      expect(next).toHaveBeenCalledWith();
+      expectNextCalled(next);
     });
 
     test("forwards 401 AppError when user is already authenticated", () => {
-      const req = createMockReq({ session: { userId: "u1" } as never });
+      const req = createMockReq({ session: { userId: USER_ID } as never });
       const next = createMockNext();
 
       requireGuest(req, res, next);
 
-      const err = next.mock.calls[0]?.[0] as AppError;
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(401);
+      expectNextAppError(next, 401);
     });
   });
 
   describe("requireWorkspacePermission", () => {
-    test("forwards 401 when userId is missing", async () => {
+    const runPermission = async (reqOverrides: Partial<Request> = {}) => {
       const mw = requireWorkspacePermission("board:view");
-      const req = createMockReq({ params: { workspaceId: "ws-1" } });
+      const req = createMockReq(reqOverrides);
       const next = createMockNext();
-
       await mw(req, res, next);
+      return { req, next };
+    };
 
-      const err = next.mock.calls[0]?.[0] as AppError;
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(401);
+    test("forwards 401 when userId is missing", async () => {
+      const { next } = await runPermission({ params: { workspaceId: WS } });
+
+      expectNextAppError(next, 401);
     });
 
     test("forwards 400 when workspaceId param is missing", async () => {
-      const mw = requireWorkspacePermission("board:view");
-      const req = createMockReq({ session: { userId: "u1" } as never });
-      const next = createMockNext();
+      const { next } = await runPermission({
+        session: { userId: USER_ID } as never,
+      });
 
-      await mw(req, res, next);
-
-      const err = next.mock.calls[0]?.[0] as AppError;
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(400);
+      expectNextAppError(next, 400);
     });
 
     test("forwards 403 when user is not a workspace member", async () => {
       mockGetMembership.mockResolvedValueOnce(null);
-      const mw = requireWorkspacePermission("board:view");
-      const req = createMockReq({
-        params: { workspaceId: "ws-1" },
-        session: { userId: "u1" } as never,
+      const { next } = await runPermission({
+        params: { workspaceId: WS },
+        session: { userId: USER_ID } as never,
       });
-      const next = createMockNext();
 
-      await mw(req, res, next);
-
-      const err = next.mock.calls[0]?.[0] as AppError;
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(403);
+      expectNextAppError(next, 403);
     });
 
     test("sets req.workspaceRole and calls next() when permitted", async () => {
       mockGetMembership.mockResolvedValueOnce({ role: "admin" });
-      const mw = requireWorkspacePermission("board:view");
-      const req = createMockReq({
-        params: { workspaceId: "ws-1" },
-        session: { userId: "u1" } as never,
+      const { req, next } = await runPermission({
+        params: { workspaceId: WS },
+        session: { userId: USER_ID } as never,
       });
-      const next = createMockNext();
-
-      await mw(req, res, next);
 
       expect(req.workspaceRole).toBe("admin");
-      expect(next).toHaveBeenCalledWith();
+      expectNextCalled(next);
     });
   });
 });

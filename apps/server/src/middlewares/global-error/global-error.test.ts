@@ -1,22 +1,39 @@
 import { describe, expect, test } from "bun:test";
+import type { Response } from "express";
 import { DatabaseError } from "pg";
 import { z } from "zod";
 import { AppError } from "@/errors/app-error/app-error.js";
-import {
-  createMockNext,
-  createMockReq,
-  createMockRes,
-} from "@/middlewares/test-utils.js";
+import { createMockContext } from "@/utils/test/middleware-test-utils.js";
 import { globalErrorHandler } from "./global-error.js";
+
+// ---------- helpers & fixtures ----------
+
+const runHandler = (err: Error, resOverrides: Partial<Response> = {}) => {
+  const { req, res, next } = createMockContext({}, resOverrides);
+  globalErrorHandler(err, req, res, next);
+  return { res, next };
+};
+
+const expectErrorResponse = (
+  res: Response,
+  statusCode: number,
+  message: string,
+) => {
+  expect(res.status).toHaveBeenCalledWith(statusCode);
+  expect(res.json).toHaveBeenCalledWith({
+    success: false,
+    message,
+    data: null,
+  });
+};
+
+// ---------- tests ----------
 
 describe("globalErrorHandler", () => {
   test("delegates to next(err) when headers are already sent", () => {
     const err = new Error("late error");
-    const req = createMockReq();
-    const res = createMockRes({ headersSent: true });
-    const next = createMockNext();
 
-    globalErrorHandler(err, req, res, next);
+    const { res, next } = runHandler(err, { headersSent: true });
 
     expect(next).toHaveBeenCalledTimes(1);
     expect(next).toHaveBeenCalledWith(err);
@@ -30,18 +47,9 @@ describe("globalErrorHandler", () => {
     expect(parsed.success).toBe(false);
     if (parsed.success) return;
 
-    const req = createMockReq();
-    const res = createMockRes();
-    const next = createMockNext();
+    const { res } = runHandler(parsed.error);
 
-    globalErrorHandler(parsed.error, req, res, next);
-
-    expect(res.status).toHaveBeenCalledWith(422);
-    expect(res.json).toHaveBeenCalledWith({
-      success: false,
-      message: "Title is required",
-      data: null,
-    });
+    expectErrorResponse(res, 422, "Title is required");
   });
 
   test("unwraps DatabaseError from err.cause", () => {
@@ -50,49 +58,24 @@ describe("globalErrorHandler", () => {
     dbErr.constraint = "users_email_key";
     const wrapped = new Error("query failed", { cause: dbErr });
 
-    const req = createMockReq();
-    const res = createMockRes();
-    const next = createMockNext();
+    const { res } = runHandler(wrapped);
 
-    globalErrorHandler(wrapped, req, res, next);
-
-    expect(res.status).toHaveBeenCalledWith(409);
-    expect(res.json).toHaveBeenCalledWith({
-      success: false,
-      message: "An account with this email already exists.",
-      data: null,
-    });
+    expectErrorResponse(res, 409, "An account with this email already exists.");
   });
 
   test("maps AppError using its statusCode and message", () => {
     const err = new AppError("Not found", 404);
-    const req = createMockReq();
-    const res = createMockRes();
-    const next = createMockNext();
 
-    globalErrorHandler(err, req, res, next);
+    const { res } = runHandler(err);
 
-    expect(res.status).toHaveBeenCalledWith(404);
-    expect(res.json).toHaveBeenCalledWith({
-      success: false,
-      message: "Not found",
-      data: null,
-    });
+    expectErrorResponse(res, 404, "Not found");
   });
 
   test("maps unknown errors to 500 generic response", () => {
     const err = new Error("unexpected");
-    const req = createMockReq();
-    const res = createMockRes();
-    const next = createMockNext();
 
-    globalErrorHandler(err, req, res, next);
+    const { res } = runHandler(err);
 
-    expect(res.status).toHaveBeenCalledWith(500);
-    expect(res.json).toHaveBeenCalledWith({
-      success: false,
-      message: "Something went wrong",
-      data: null,
-    });
+    expectErrorResponse(res, 500, "Something went wrong");
   });
 });

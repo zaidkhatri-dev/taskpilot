@@ -1,10 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { z, ZodError } from "zod";
 import {
-  createMockNext,
-  createMockReq,
-  createMockRes,
-} from "@/middlewares/test-utils.js";
+  createMockContext,
+  expectNextCalled,
+} from "@/utils/test/middleware-test-utils.js";
 import { inputValidator } from "./input-validator.js";
 
 describe("inputValidator", () => {
@@ -14,32 +13,27 @@ describe("inputValidator", () => {
       query: z.object({ page: z.coerce.number().int().positive() }),
       body: z.object({ name: z.string().trim() }),
     });
-
-    const req = createMockReq({
+    const { req, res, next } = createMockContext({
       params: { id: "ws-1" },
-      query: { page: "2" } as unknown as typeof req.query,
+      query: { page: "2" } as never,
       body: { name: "  TaskPilot  " },
     });
-    const res = createMockRes();
-    const next = createMockNext();
 
     middleware(req, res, next);
 
     expect(req.params).toEqual({ id: "ws-1" });
     expect(req.query).toEqual({ page: 2 } as never);
     expect(req.body).toEqual({ name: "TaskPilot" });
-    expect(next).toHaveBeenCalledTimes(1);
-    expect(next).toHaveBeenCalledWith();
+    expectNextCalled(next);
   });
 
   test("forwards ZodError to next() when validation fails", () => {
     const middleware = inputValidator({
-      body: z.object({ email: z.string().email() }),
+      body: z.object({ email: z.email() }),
     });
-
-    const req = createMockReq({ body: { email: "invalid" } });
-    const res = createMockRes();
-    const next = createMockNext();
+    const { req, res, next } = createMockContext({
+      body: { email: "invalid" },
+    });
 
     middleware(req, res, next);
 

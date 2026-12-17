@@ -1,10 +1,21 @@
 import { describe, it, expect, mock, beforeEach } from "bun:test";
-import { AppError } from "@/errors/app-error/app-error.js";
+import {
+  expectAppError,
+  resetMocks,
+  resolves,
+} from "@/utils/test/services-test-utils.js";
 
 const mockGetUserById = mock();
 const mockOnboardUser = mock();
 const mockUpdateUser = mock();
 const mockGetWorkspaceInvitations = mock();
+
+const allMocks = [
+  mockGetUserById,
+  mockOnboardUser,
+  mockUpdateUser,
+  mockGetWorkspaceInvitations,
+];
 
 void mock.module("@/modules/user/repository.js", () => ({
   getUserById: mockGetUserById,
@@ -18,77 +29,77 @@ void mock.module("@/modules/membership/repository.js", () => ({
 
 const { onboardingService, updateMeService } = await import("./services.js");
 
+// ---------- helpers & fixtures ----------
+
+const USER_ID = "user-1";
+const ACCOUNT_NOT_FOUND = "Your account was not found";
+const ONBOARDING_ARGS = [
+  USER_ID,
+  "jdoe",
+  "avatar-1" as never,
+  "Jane",
+  "Doe",
+] as const;
+
+const makeUser = (overrides: Record<string, unknown> = {}) => ({
+  id: USER_ID,
+  email: "jane@example.com",
+  username: "jdoe",
+  avatarId: "avatar_01" as const,
+  firstName: "Jane",
+  lastName: "Doe",
+  ...overrides,
+});
+
+// ---------- tests ----------
+
 describe("user services", () => {
   beforeEach(() => {
-    mockGetUserById.mockReset();
-    mockOnboardUser.mockReset();
-    mockUpdateUser.mockReset();
-    mockGetWorkspaceInvitations.mockReset();
+    resetMocks(...allMocks);
   });
 
   describe("onboardingService", () => {
     it("throws 400 AppError when onboardUser returns null", async () => {
-      mockOnboardUser.mockResolvedValue(null);
+      resolves(mockOnboardUser, null);
 
-      const err = await onboardingService(
-        "user-1",
-        "jdoe",
-        "avatar-1" as never,
-        "Jane",
-        "Doe",
-      ).catch((e) => e);
-
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(400);
-      expect(err.message).toBe("Failed to create your account");
+      await expectAppError(
+        () => onboardingService(...ONBOARDING_ARGS),
+        400,
+        "Failed to create your account",
+      );
     });
 
     it("returns sessionData when onboarding succeeds", async () => {
-      mockOnboardUser.mockResolvedValue({
-        userId: "user-1",
+      const sessionData = {
+        userId: USER_ID,
         email: "jane@example.com",
-      });
+      };
+      resolves(mockOnboardUser, sessionData);
 
-      const result = await onboardingService(
-        "user-1",
-        "jdoe",
-        "avatar-1" as never,
-        "Jane",
-        "Doe",
-      );
+      const result = await onboardingService(...ONBOARDING_ARGS);
 
-      expect(result).toEqual({
-        userId: "user-1",
-        email: "jane@example.com",
-      });
+      expect(result).toEqual(sessionData);
     });
   });
 
   describe("updateMeService", () => {
     it("throws 404 AppError when user is not found", async () => {
-      mockGetUserById.mockResolvedValue(null);
+      resolves(mockGetUserById, null);
 
-      const err = await updateMeService("user-1", "newname").catch((e) => e);
-
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Your account was not found");
+      await expectAppError(
+        () => updateMeService(USER_ID, "newname"),
+        404,
+        ACCOUNT_NOT_FOUND,
+      );
       expect(mockUpdateUser).not.toHaveBeenCalled();
     });
 
     it("returns existing user without updating when fields are unchanged", async () => {
-      const existing = {
-        id: "user-1",
-        email: "jane@example.com",
-        username: "jdoe",
-        avatarId: "avatar_01" as const,
-        firstName: "Jane",
-        lastName: "Doe",
-      };
-      mockGetUserById.mockResolvedValue(existing);
+      const existing = makeUser();
+      resolves(mockGetUserById, existing);
 
       const result = await updateMeService(
-        "user-1",
+        USER_ID,
         "jdoe",
         "avatar_01",
         "Jane",
@@ -100,44 +111,25 @@ describe("user services", () => {
     });
 
     it("throws 404 AppError when updateUser returns null", async () => {
-      mockGetUserById.mockResolvedValue({
-        id: "user-1",
-        username: "jdoe",
-        avatarId: "avatar-1",
-        firstName: "Jane",
-        lastName: "Doe",
-      });
-      mockUpdateUser.mockResolvedValue(null);
+      resolves(mockGetUserById, makeUser({ avatarId: "avatar-1" }));
+      resolves(mockUpdateUser, null);
 
-      const err = await updateMeService("user-1", "newname").catch((e) => e);
-
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Your account was not found");
+      await expectAppError(
+        () => updateMeService(USER_ID, "newname"),
+        404,
+        ACCOUNT_NOT_FOUND,
+      );
     });
 
     it("updates and returns user when fields changed", async () => {
-      const updated = {
-        id: "user-1",
-        email: "jane@example.com",
-        username: "newname",
-        avatarId: "avatar_01" as const,
-        firstName: "Jane",
-        lastName: "Doe",
-      };
-      mockGetUserById.mockResolvedValue({
-        id: "user-1",
-        username: "jdoe",
-        avatarId: "avatar-1",
-        firstName: "Jane",
-        lastName: "Doe",
-      });
-      mockUpdateUser.mockResolvedValue(updated);
+      const updated = makeUser({ username: "newname" });
+      resolves(mockGetUserById, makeUser({ avatarId: "avatar-1" }));
+      resolves(mockUpdateUser, updated);
 
-      const result = await updateMeService("user-1", "newname");
+      const result = await updateMeService(USER_ID, "newname");
 
       expect(mockUpdateUser).toHaveBeenCalledWith(
-        "user-1",
+        USER_ID,
         "newname",
         undefined,
         undefined,

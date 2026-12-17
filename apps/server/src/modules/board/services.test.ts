@@ -1,5 +1,9 @@
 import { describe, it, expect, mock, beforeEach } from "bun:test";
-import { AppError } from "@/errors/app-error/app-error.js";
+import {
+  expectAppError,
+  resetMocks,
+  resolves,
+} from "@/utils/test/services-test-utils.js";
 
 const mockCreateBoard = mock();
 const mockGetBoards = mock();
@@ -8,7 +12,16 @@ const mockGetBoardWithSectionsAndIssues = mock();
 const mockUpdateBoard = mock();
 const mockDeleteBoard = mock();
 
-void void mock.module("./repository.js", () => ({
+const allMocks = [
+  mockCreateBoard,
+  mockGetBoards,
+  mockGetBoard,
+  mockGetBoardWithSectionsAndIssues,
+  mockUpdateBoard,
+  mockDeleteBoard,
+];
+
+void mock.module("./repository.js", () => ({
   createBoard: mockCreateBoard,
   getBoards: mockGetBoards,
   getBoard: mockGetBoard,
@@ -20,28 +33,40 @@ void void mock.module("./repository.js", () => ({
 const { getBoardService, updateBoardService, deleteBoardService } =
   await import("./services.js");
 
+// ---------- helpers & fixtures ----------
+
+const WS = "ws-1";
+const BOARD_ID = "board-1";
+const UPDATE_NOT_FOUND = "Board you are trying to update does not exist";
+const DELETE_NOT_FOUND = "Board you are trying to delete does not exist";
+
+const makeBoard = (overrides: Record<string, unknown> = {}) => ({
+  id: BOARD_ID,
+  name: "Old",
+  description: null,
+  ...overrides,
+});
+
+// ---------- tests ----------
+
 describe("board services", () => {
   beforeEach(() => {
-    mockCreateBoard.mockReset();
-    mockGetBoards.mockReset();
-    mockGetBoard.mockReset();
-    mockGetBoardWithSectionsAndIssues.mockReset();
-    mockUpdateBoard.mockReset();
-    mockDeleteBoard.mockReset();
+    resetMocks(...allMocks);
   });
 
   describe("getBoardService", () => {
     it("throws 404 AppError when board is not found", async () => {
-      mockGetBoardWithSectionsAndIssues.mockResolvedValue(null);
+      resolves(mockGetBoardWithSectionsAndIssues, null);
 
-      const err = await getBoardService("board-1", "ws-1").catch((e) => e);
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Board not found");
+      await expectAppError(
+        () => getBoardService(BOARD_ID, WS),
+        404,
+        "Board not found",
+      );
     });
 
     it("groups issues by section and maps assignedTo", async () => {
-      const board = { id: "board-1", name: "Roadmap" };
+      const board = { id: BOARD_ID, name: "Roadmap" };
       const sections = [
         { id: "sec-1", title: "Todo" },
         { id: "sec-2", title: "Done" },
@@ -71,17 +96,17 @@ describe("board services", () => {
         },
       ];
 
-      mockGetBoardWithSectionsAndIssues.mockResolvedValue({
+      resolves(mockGetBoardWithSectionsAndIssues, {
         board,
         sections,
         issues,
       });
 
-      const result = await getBoardService("board-1", "ws-1");
+      const result = await getBoardService(BOARD_ID, WS);
 
       expect(mockGetBoardWithSectionsAndIssues).toHaveBeenCalledWith(
-        "board-1",
-        "ws-1",
+        BOARD_ID,
+        WS,
       );
       expect(result).toEqual({
         board,
@@ -123,22 +148,21 @@ describe("board services", () => {
 
   describe("updateBoardService", () => {
     it("throws 404 AppError when board does not exist", async () => {
-      mockGetBoard.mockResolvedValue(null);
+      resolves(mockGetBoard, null);
 
-      const err = await updateBoardService("board-1", "ws-1", {
-        name: "New Name",
-      }).catch((e) => e);
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Board you are trying to update does not exist");
+      await expectAppError(
+        () => updateBoardService(BOARD_ID, WS, { name: "New Name" }),
+        404,
+        UPDATE_NOT_FOUND,
+      );
       expect(mockUpdateBoard).not.toHaveBeenCalled();
     });
 
     it("returns existing board without updating when values are unchanged", async () => {
-      const existing = { id: "board-1", name: "Same", description: "Desc" };
-      mockGetBoard.mockResolvedValue(existing);
+      const existing = makeBoard({ name: "Same", description: "Desc" });
+      resolves(mockGetBoard, existing);
 
-      const result = await updateBoardService("board-1", "ws-1", {
+      const result = await updateBoardService(BOARD_ID, WS, {
         name: "Same",
         description: "Desc",
       });
@@ -148,32 +172,27 @@ describe("board services", () => {
     });
 
     it("throws 404 AppError when updateBoard returns null", async () => {
-      mockGetBoard.mockResolvedValue({
-        id: "board-1",
-        name: "Old",
-        description: null,
-      });
-      mockUpdateBoard.mockResolvedValue(null);
+      resolves(mockGetBoard, makeBoard());
+      resolves(mockUpdateBoard, null);
 
-      const err = await updateBoardService("board-1", "ws-1", {
-        name: "New",
-      }).catch((e) => e);
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Board you are trying to update does not exist");
+      await expectAppError(
+        () => updateBoardService(BOARD_ID, WS, { name: "New" }),
+        404,
+        UPDATE_NOT_FOUND,
+      );
     });
 
     it("updates and returns the board when values changed", async () => {
-      const existing = { id: "board-1", name: "Old", description: null };
-      const updated = { id: "board-1", name: "New", description: null };
-      mockGetBoard.mockResolvedValue(existing);
-      mockUpdateBoard.mockResolvedValue(updated);
+      const existing = makeBoard();
+      const updated = makeBoard({ name: "New" });
+      resolves(mockGetBoard, existing);
+      resolves(mockUpdateBoard, updated);
 
-      const result = await updateBoardService("board-1", "ws-1", {
+      const result = await updateBoardService(BOARD_ID, WS, {
         name: "New",
       });
 
-      expect(mockUpdateBoard).toHaveBeenCalledWith("board-1", "ws-1", {
+      expect(mockUpdateBoard).toHaveBeenCalledWith(BOARD_ID, WS, {
         name: "New",
       });
       expect(result).toEqual(updated);
@@ -182,21 +201,20 @@ describe("board services", () => {
 
   describe("deleteBoardService", () => {
     it("throws 404 AppError when board does not exist", async () => {
-      mockDeleteBoard.mockResolvedValue(null);
+      resolves(mockDeleteBoard, null);
 
-      const err = await deleteBoardService("board-1", "ws-1").catch((e) => e);
-      expect(err).toBeInstanceOf(AppError);
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Board you are trying to delete does not exist");
+      await expectAppError(
+        () => deleteBoardService(BOARD_ID, WS),
+        404,
+        DELETE_NOT_FOUND,
+      );
     });
 
     it("resolves when board is deleted", async () => {
-      mockDeleteBoard.mockResolvedValue({ id: "board-1" });
+      resolves(mockDeleteBoard, { id: BOARD_ID });
 
-      await expect(
-        deleteBoardService("board-1", "ws-1"),
-      ).resolves.toBeUndefined();
-      expect(mockDeleteBoard).toHaveBeenCalledWith("board-1", "ws-1");
+      await expect(deleteBoardService(BOARD_ID, WS)).resolves.toBeUndefined();
+      expect(mockDeleteBoard).toHaveBeenCalledWith(BOARD_ID, WS);
     });
   });
 });

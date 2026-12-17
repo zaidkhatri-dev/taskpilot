@@ -1,6 +1,10 @@
 import { describe, it, expect, mock, beforeEach } from "bun:test";
-import { AppError } from "@/errors/app-error/app-error.js";
 import type { CreateIssueParams } from "@app-types/issue.js";
+import {
+  expectAppError,
+  resetMocks,
+  resolves,
+} from "@/utils/test/services-test-utils.js";
 
 const mockGetUserWorkspaceMembershipFromIds = mock();
 const mockCreateIssue = mock();
@@ -51,24 +55,12 @@ const {
 
 // ---------- helpers & fixtures ----------
 
-type AnyMock = ReturnType<typeof mock>;
-
-/** Single cast point so fixtures don't need to match repository return types exactly. */
-const resolves = (fn: AnyMock, value: unknown) =>
-  fn.mockResolvedValue(value as never);
-
-const getError = async (fn: () => Promise<unknown>): Promise<AppError> => {
-  try {
-    await fn();
-  } catch (e) {
-    expect(e).toBeInstanceOf(AppError);
-    return e as AppError;
-  }
-  throw new Error("Expected function to throw, but it resolved");
-};
-
 const WS = "ws-1";
 const ISSUE_ID = "issue-1";
+const USER_ID = "user-1";
+const OTHER_USER_ID = "other-user";
+const ASSIGNEE_ID = "user-2";
+const SECTION_ID = "sec-1";
 
 type IssueFixture = {
   id: string;
@@ -113,39 +105,39 @@ const NOT_AUTHORIZED = "You are not authorized to perform this action";
 
 describe("issue services", () => {
   beforeEach(() => {
-    allMocks.forEach((m) => m.mockReset());
+    resetMocks(...allMocks);
   });
 
   describe("createIssueService", () => {
     const baseParams: CreateIssueParams = {
       workspaceId: WS,
-      sectionId: "sec-1",
+      sectionId: SECTION_ID,
       title: "Fix bug",
       deadline: null,
       description: null,
       assignedToId: null,
-      createdById: "user-1",
+      createdById: USER_ID,
     };
 
     it("throws 400 AppError when assignedToId is not a member of the workspace", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, null);
 
-      const err = await getError(() =>
-        createIssueService({ ...baseParams, assignedToId: "user-2" }),
+      await expectAppError(
+        () => createIssueService({ ...baseParams, assignedToId: ASSIGNEE_ID }),
+        400,
+        "User is not a member of this workspace",
       );
-
-      expect(err.statusCode).toBe(400);
-      expect(err.message).toBe("User is not a member of this workspace");
       expect(mockCreateIssue).not.toHaveBeenCalled();
     });
 
     it("throws 404 AppError when section is not found", async () => {
       resolves(mockCreateIssue, null);
 
-      const err = await getError(() => createIssueService(baseParams));
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Section not found");
+      await expectAppError(
+        () => createIssueService(baseParams),
+        404,
+        "Section not found",
+      );
     });
 
     it("skips the membership check when no assignee is given", async () => {
@@ -180,10 +172,11 @@ describe("issue services", () => {
     it("throws 404 AppError when issue is not found", async () => {
       resolves(mockGetIssue, null);
 
-      const err = await getError(() => getIssueService(ISSUE_ID, WS));
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Issue not found");
+      await expectAppError(
+        () => getIssueService(ISSUE_ID, WS),
+        404,
+        "Issue not found",
+      );
       expect(mockGetIssue).toHaveBeenCalledWith(ISSUE_ID, WS);
     });
 
@@ -202,12 +195,11 @@ describe("issue services", () => {
     it("throws 404 AppError when issue is not found", async () => {
       resolves(mockGetIssueById, null);
 
-      const err = await getError(() =>
-        assignIssueService(ISSUE_ID, WS, "user-2", "user-1", "admin"),
+      await expectAppError(
+        () => assignIssueService(ISSUE_ID, WS, ASSIGNEE_ID, USER_ID, "admin"),
+        404,
+        "Issue not found",
       );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Issue not found");
       expect(mockGetIssueById).toHaveBeenCalledWith(ISSUE_ID, WS);
       expect(mockGetUserWorkspaceMembershipFromIds).not.toHaveBeenCalled();
     });
@@ -216,17 +208,14 @@ describe("issue services", () => {
       resolves(mockGetIssueById, makeIssue());
       resolves(mockGetUserWorkspaceMembershipFromIds, null);
 
-      const err = await getError(() =>
-        assignIssueService(ISSUE_ID, WS, "user-2", "user-1", "admin"),
-      );
-
-      expect(err.statusCode).toBe(400);
-      expect(err.message).toBe(
+      await expectAppError(
+        () => assignIssueService(ISSUE_ID, WS, ASSIGNEE_ID, USER_ID, "admin"),
+        400,
         "Assigned user is not a member of this workspace",
       );
       expect(mockGetUserWorkspaceMembershipFromIds).toHaveBeenCalledWith(
         WS,
-        "user-2",
+        ASSIGNEE_ID,
       );
       expect(mockUpdateIssueAssignee).not.toHaveBeenCalled();
     });
@@ -249,15 +238,12 @@ describe("issue services", () => {
     });
 
     it("throws 403 AppError when user is not allowed to perform assignment", async () => {
-      resolves(mockGetIssueById, makeIssue({ createdById: "other-user" }));
+      resolves(mockGetIssueById, makeIssue({ createdById: OTHER_USER_ID }));
       resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
 
-      const err = await getError(() =>
-        assignIssueService(ISSUE_ID, WS, "user-2", "user-1", "member"),
-      );
-
-      expect(err.statusCode).toBe(403);
-      expect(err.message).toBe(
+      await expectAppError(
+        () => assignIssueService(ISSUE_ID, WS, ASSIGNEE_ID, USER_ID, "member"),
+        403,
         "You don't have permission to perform this action",
       );
       expect(mockUpdateIssueAssignee).not.toHaveBeenCalled();
@@ -268,12 +254,11 @@ describe("issue services", () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
       resolves(mockUpdateIssueAssignee, null);
 
-      const err = await getError(() =>
-        assignIssueService(ISSUE_ID, WS, "user-2", "user-1", "admin"),
+      await expectAppError(
+        () => assignIssueService(ISSUE_ID, WS, ASSIGNEE_ID, USER_ID, "admin"),
+        409,
+        "This issue was just changed, please retry",
       );
-
-      expect(err.statusCode).toBe(409);
-      expect(err.message).toBe("This issue was just changed, please retry");
     });
 
     it("assigns issue and returns updated issue when allowed", async () => {
@@ -329,25 +314,23 @@ describe("issue services", () => {
     it("throws 404 AppError when issue is not found", async () => {
       resolves(mockGetIssueById, null);
 
-      const err = await getError(() =>
-        updateIssueService(ISSUE_ID, WS, "user-1", "admin", "New title"),
+      await expectAppError(
+        () => updateIssueService(ISSUE_ID, WS, USER_ID, "admin", "New title"),
+        404,
+        "Issue not found",
       );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Issue not found");
       expect(mockGetIssueById).toHaveBeenCalledWith(ISSUE_ID, WS);
       expect(mockUpdateIssue).not.toHaveBeenCalled();
     });
 
     it("throws 403 AppError when member is not the creator", async () => {
-      resolves(mockGetIssueById, makeIssue({ createdById: "other-user" }));
+      resolves(mockGetIssueById, makeIssue({ createdById: OTHER_USER_ID }));
 
-      const err = await getError(() =>
-        updateIssueService(ISSUE_ID, WS, "user-1", "member", "New title"),
+      await expectAppError(
+        () => updateIssueService(ISSUE_ID, WS, USER_ID, "member", "New title"),
+        403,
+        NOT_AUTHORIZED,
       );
-
-      expect(err.statusCode).toBe(403);
-      expect(err.message).toBe(NOT_AUTHORIZED);
       expect(mockUpdateIssue).not.toHaveBeenCalled();
     });
 
@@ -373,12 +356,9 @@ describe("issue services", () => {
       resolves(mockGetIssueById, makeIssue({ title: "Old" }));
       resolves(mockUpdateIssue, null);
 
-      const err = await getError(() =>
-        updateIssueService(ISSUE_ID, WS, "user-1", "member", "New"),
-      );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe(
+      await expectAppError(
+        () => updateIssueService(ISSUE_ID, WS, USER_ID, "member", "New"),
+        404,
         "Issue you are trying to update does not exists",
       );
     });
@@ -428,25 +408,33 @@ describe("issue services", () => {
     it("throws 404 AppError when issue is not found", async () => {
       resolves(mockGetIssueById, null);
 
-      const err = await getError(() =>
-        moveIssueService(ISSUE_ID, WS, "user-1", "admin", "sec-2", null, null),
+      await expectAppError(
+        () =>
+          moveIssueService(ISSUE_ID, WS, USER_ID, "admin", "sec-2", null, null),
+        404,
+        "Issue not found",
       );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Issue not found");
       expect(mockGetIssueById).toHaveBeenCalledWith(ISSUE_ID, WS);
       expect(mockMoveIssue).not.toHaveBeenCalled();
     });
 
     it("throws 403 AppError when member is not the creator", async () => {
-      resolves(mockGetIssueById, makeIssue({ createdById: "other-user" }));
+      resolves(mockGetIssueById, makeIssue({ createdById: OTHER_USER_ID }));
 
-      const err = await getError(() =>
-        moveIssueService(ISSUE_ID, WS, "user-1", "member", "sec-2", null, null),
+      await expectAppError(
+        () =>
+          moveIssueService(
+            ISSUE_ID,
+            WS,
+            USER_ID,
+            "member",
+            "sec-2",
+            null,
+            null,
+          ),
+        403,
+        NOT_AUTHORIZED,
       );
-
-      expect(err.statusCode).toBe(403);
-      expect(err.message).toBe(NOT_AUTHORIZED);
       expect(mockMoveIssue).not.toHaveBeenCalled();
     });
 
@@ -454,12 +442,20 @@ describe("issue services", () => {
       resolves(mockGetIssueById, makeIssue());
       resolves(mockMoveIssue, null);
 
-      const err = await getError(() =>
-        moveIssueService(ISSUE_ID, WS, "user-1", "member", "sec-2", null, null),
+      await expectAppError(
+        () =>
+          moveIssueService(
+            ISSUE_ID,
+            WS,
+            USER_ID,
+            "member",
+            "sec-2",
+            null,
+            null,
+          ),
+        404,
+        "Section not found",
       );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Section not found");
     });
 
     it("throws AppError with repository error when move fails", async () => {
@@ -470,20 +466,20 @@ describe("issue services", () => {
         status: 400,
       });
 
-      const err = await getError(() =>
-        moveIssueService(
-          ISSUE_ID,
-          WS,
-          "user-1",
-          "member",
-          "sec-2",
-          "bad-id",
-          null,
-        ),
+      await expectAppError(
+        () =>
+          moveIssueService(
+            ISSUE_ID,
+            WS,
+            USER_ID,
+            "member",
+            "sec-2",
+            "bad-id",
+            null,
+          ),
+        400,
+        "Invalid neighbor issue",
       );
-
-      expect(err.statusCode).toBe(400);
-      expect(err.message).toBe("Invalid neighbor issue");
     });
 
     it("returns moved issue data when move succeeds", async () => {
@@ -553,25 +549,23 @@ describe("issue services", () => {
     it("throws 404 AppError when issue is not found", async () => {
       resolves(mockGetIssueById, null);
 
-      const err = await getError(() =>
-        deleteIssueService(ISSUE_ID, WS, "user-1", "admin"),
+      await expectAppError(
+        () => deleteIssueService(ISSUE_ID, WS, USER_ID, "admin"),
+        404,
+        "Issue not found",
       );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Issue not found");
       expect(mockGetIssueById).toHaveBeenCalledWith(ISSUE_ID, WS);
       expect(mockDeleteIssue).not.toHaveBeenCalled();
     });
 
     it("throws 403 AppError when member is not the creator", async () => {
-      resolves(mockGetIssueById, makeIssue({ createdById: "other-user" }));
+      resolves(mockGetIssueById, makeIssue({ createdById: OTHER_USER_ID }));
 
-      const err = await getError(() =>
-        deleteIssueService(ISSUE_ID, WS, "user-1", "member"),
+      await expectAppError(
+        () => deleteIssueService(ISSUE_ID, WS, USER_ID, "member"),
+        403,
+        NOT_AUTHORIZED,
       );
-
-      expect(err.statusCode).toBe(403);
-      expect(err.message).toBe(NOT_AUTHORIZED);
       expect(mockDeleteIssue).not.toHaveBeenCalled();
     });
 
@@ -579,12 +573,9 @@ describe("issue services", () => {
       resolves(mockGetIssueById, makeIssue());
       resolves(mockDeleteIssue, null);
 
-      const err = await getError(() =>
-        deleteIssueService(ISSUE_ID, WS, "user-1", "member"),
-      );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe(
+      await expectAppError(
+        () => deleteIssueService(ISSUE_ID, WS, USER_ID, "member"),
+        404,
         "Issue you are trying to delete does not exists",
       );
     });

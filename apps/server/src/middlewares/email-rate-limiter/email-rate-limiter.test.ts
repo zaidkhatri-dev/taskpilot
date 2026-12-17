@@ -1,5 +1,9 @@
-import { beforeEach, expect, mock, test } from "bun:test";
-import type { NextFunction, Request, Response } from "express";
+import { beforeEach, describe, expect, mock, test } from "bun:test";
+import {
+  createMockContext,
+  expectNextAppError,
+  expectNextCalled,
+} from "@/utils/test/middleware-test-utils.js";
 
 const getHValue = mock();
 void mock.module("@modules/auth/repository.js", () => ({
@@ -13,47 +17,58 @@ void mock.module("@modules/auth/repository.js", () => ({
 
 const { emailRateLimiter } = await import("./email-rate-limiter.js");
 const { serverConfig } = await import("@/config.js");
-const { AppError } = await import("@/errors/app-error/app-error.js");
+
+// ---------- helpers & fixtures ----------
 
 const run = async () => {
-  const next = mock();
-  await emailRateLimiter(
-    { body: { email: "a@test.dev" } } as Request,
-    {} as Response,
-    next as NextFunction,
-  );
+  const { req, res, next } = createMockContext({
+    body: { email: "a@test.dev" },
+  });
+  await emailRateLimiter(req, res, next);
   return next;
 };
 
-beforeEach(() => getHValue.mockReset());
+// ---------- tests ----------
 
-test("allows a first request (no record)", async () => {
-  getHValue.mockResolvedValue({});
-  const next = await run();
-  expect(next).toHaveBeenCalledTimes(1);
-  expect(next).toHaveBeenCalledWith();
-});
-
-test("allows requests under the limit", async () => {
-  getHValue.mockResolvedValue({
-    count: String(serverConfig.RATE_LIMIT_PER_EMAIL - 1),
+describe("emailRateLimiter", () => {
+  beforeEach(() => {
+    getHValue.mockReset();
   });
-  const next = await run();
-  expect(next).toHaveBeenCalledWith();
-});
 
-test("blocks at the limit, calling next exactly once with an error", async () => {
-  getHValue.mockResolvedValue({
-    count: String(serverConfig.RATE_LIMIT_PER_EMAIL),
+  test("allows a first request (no record)", async () => {
+    getHValue.mockResolvedValue({});
+
+    const next = await run();
+
+    expectNextCalled(next);
   });
-  const next = await run();
-  expect(next).toHaveBeenCalledTimes(1);
-  expect(next.mock.calls[0]![0]).toBeInstanceOf(AppError);
-});
 
-test("forwards Redis failures as errors", async () => {
-  getHValue.mockRejectedValue(new Error("redis down"));
-  const next = await run();
-  expect(next).toHaveBeenCalledTimes(1);
-  expect(next.mock.calls[0]![0]).toBeInstanceOf(Error);
+  test("allows requests under the limit", async () => {
+    getHValue.mockResolvedValue({
+      count: String(serverConfig.RATE_LIMIT_PER_EMAIL - 1),
+    });
+
+    const next = await run();
+
+    expectNextCalled(next);
+  });
+
+  test("blocks at the limit, calling next exactly once with an error", async () => {
+    getHValue.mockResolvedValue({
+      count: String(serverConfig.RATE_LIMIT_PER_EMAIL),
+    });
+
+    const next = await run();
+
+    expectNextAppError(next);
+  });
+
+  test("forwards Redis failures as errors", async () => {
+    getHValue.mockRejectedValue(new Error("redis down"));
+
+    const next = await run();
+
+    expect(next).toHaveBeenCalledTimes(1);
+    expect(next.mock.calls[0]?.[0]).toBeInstanceOf(Error);
+  });
 });

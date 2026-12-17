@@ -1,11 +1,23 @@
 import { describe, it, expect, mock, beforeEach } from "bun:test";
-import { AppError } from "@/errors/app-error/app-error.js";
+import {
+  expectAppError,
+  resetMocks,
+  resolves,
+} from "@/utils/test/services-test-utils.js";
 
 const mockAddComment = mock();
 const mockDeleteComment = mock();
 const mockGetCommentById = mock();
 const mockGetIssueById = mock();
 const mockUpdateComment = mock();
+
+const allMocks = [
+  mockAddComment,
+  mockDeleteComment,
+  mockGetCommentById,
+  mockGetIssueById,
+  mockUpdateComment,
+];
 
 void mock.module("./repository.js", () => ({
   addComment: mockAddComment,
@@ -18,6 +30,16 @@ void mock.module("./repository.js", () => ({
 const { addCommentService, updateCommentService, deleteCommentService } =
   await import("./services.js");
 
+// ---------- helpers & fixtures ----------
+
+const WS = "ws-1";
+const ISSUE_ID = "issue-1";
+const COMMENT_ID = "comment-1";
+const USER_ID = "user-1";
+const NOT_AUTHORIZED = "You are not authorized to perform this action";
+const UPDATE_NOT_FOUND = "Comment you are trying to update does not exist";
+const DELETE_NOT_FOUND = "Comment you are trying to delete does not exist";
+
 const makeComment = (
   overrides: Partial<{
     id: string;
@@ -25,223 +47,184 @@ const makeComment = (
     commentedById: string | null;
   }> = {},
 ) => ({
-  id: "comment-1",
+  id: COMMENT_ID,
   content: "Original",
-  commentedById: "user-1",
+  commentedById: USER_ID,
   ...overrides,
 });
 
-const makeIssue = () => ({ id: "issue-1" }) as never;
+const makeIssue = () => ({ id: ISSUE_ID }) as never;
 
-const getError = async (fn: () => Promise<unknown>): Promise<AppError> => {
-  try {
-    await fn();
-  } catch (e) {
-    expect(e).toBeInstanceOf(AppError);
-    return e as AppError;
-  }
-  throw new Error("Expected function to throw, but it resolved");
-};
+// ---------- tests ----------
 
 describe("comment services", () => {
   beforeEach(() => {
-    mockAddComment.mockReset();
-    mockDeleteComment.mockReset();
-    mockGetCommentById.mockReset();
-    mockGetIssueById.mockReset();
-    mockUpdateComment.mockReset();
+    resetMocks(...allMocks);
   });
 
   describe("addCommentService", () => {
     it("throws 404 AppError when issue is not found", async () => {
-      mockGetIssueById.mockResolvedValue(null);
+      resolves(mockGetIssueById, null);
 
-      const err = await getError(() =>
-        addCommentService("issue-1", "Hello", "user-1", "ws-1"),
+      await expectAppError(
+        () => addCommentService(ISSUE_ID, "Hello", USER_ID, WS),
+        404,
+        "Issue not found",
       );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Issue not found");
-      expect(mockGetIssueById).toHaveBeenCalledWith("issue-1", "ws-1");
+      expect(mockGetIssueById).toHaveBeenCalledWith(ISSUE_ID, WS);
       expect(mockAddComment).not.toHaveBeenCalled();
     });
 
     it("throws 404 AppError when addComment returns null", async () => {
-      mockGetIssueById.mockResolvedValue(makeIssue());
-      mockAddComment.mockResolvedValue(null);
+      resolves(mockGetIssueById, makeIssue());
+      resolves(mockAddComment, null);
 
-      const err = await getError(() =>
-        addCommentService("issue-1", "Hello", "user-1", "ws-1"),
+      await expectAppError(
+        () => addCommentService(ISSUE_ID, "Hello", USER_ID, WS),
+        404,
+        "Issue not found",
       );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe("Issue not found");
-      expect(mockAddComment).toHaveBeenCalledWith("issue-1", "Hello", "user-1");
+      expect(mockAddComment).toHaveBeenCalledWith(ISSUE_ID, "Hello", USER_ID);
     });
 
     it("creates and returns comment when issue exists", async () => {
       const comment = makeComment({ content: "Hello" });
-      mockGetIssueById.mockResolvedValue(makeIssue());
-      mockAddComment.mockResolvedValue(comment);
+      resolves(mockGetIssueById, makeIssue());
+      resolves(mockAddComment, comment);
 
-      const result = await addCommentService(
-        "issue-1",
-        "Hello",
-        "user-1",
-        "ws-1",
-      );
+      const result = await addCommentService(ISSUE_ID, "Hello", USER_ID, WS);
 
-      expect(mockGetIssueById).toHaveBeenCalledWith("issue-1", "ws-1");
-      expect(mockAddComment).toHaveBeenCalledWith("issue-1", "Hello", "user-1");
+      expect(mockGetIssueById).toHaveBeenCalledWith(ISSUE_ID, WS);
+      expect(mockAddComment).toHaveBeenCalledWith(ISSUE_ID, "Hello", USER_ID);
       expect(result).toEqual(comment);
     });
   });
 
   describe("updateCommentService", () => {
     it("throws 404 AppError when comment does not exist", async () => {
-      mockGetCommentById.mockResolvedValue(null);
+      resolves(mockGetCommentById, null);
 
-      const err = await getError(() =>
-        updateCommentService("comment-1", "Updated", "user-1", "ws-1"),
+      await expectAppError(
+        () => updateCommentService(COMMENT_ID, "Updated", USER_ID, WS),
+        404,
+        UPDATE_NOT_FOUND,
       );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe(
-        "Comment you are trying to update does not exist",
-      );
-      expect(mockGetCommentById).toHaveBeenCalledWith("comment-1", "ws-1");
+      expect(mockGetCommentById).toHaveBeenCalledWith(COMMENT_ID, WS);
       expect(mockUpdateComment).not.toHaveBeenCalled();
     });
 
     it("throws 403 AppError when user is not the comment author", async () => {
-      mockGetCommentById.mockResolvedValue(
+      resolves(
+        mockGetCommentById,
         makeComment({ commentedById: "other-user" }),
       );
 
-      const err = await getError(() =>
-        updateCommentService("comment-1", "Updated", "user-1", "ws-1"),
+      await expectAppError(
+        () => updateCommentService(COMMENT_ID, "Updated", USER_ID, WS),
+        403,
+        NOT_AUTHORIZED,
       );
-
-      expect(err.statusCode).toBe(403);
-      expect(err.message).toBe("You are not authorized to perform this action");
       expect(mockUpdateComment).not.toHaveBeenCalled();
     });
 
     it("returns existing comment without updating when content is unchanged", async () => {
       const existing = makeComment({ content: "Same" });
-      mockGetCommentById.mockResolvedValue(existing);
+      resolves(mockGetCommentById, existing);
 
       const result = await updateCommentService(
-        "comment-1",
+        COMMENT_ID,
         "Same",
-        "user-1",
-        "ws-1",
+        USER_ID,
+        WS,
       );
 
-      expect(mockGetCommentById).toHaveBeenCalledWith("comment-1", "ws-1");
+      expect(mockGetCommentById).toHaveBeenCalledWith(COMMENT_ID, WS);
       expect(result).toEqual(existing);
       expect(mockUpdateComment).not.toHaveBeenCalled();
     });
 
     it("throws 404 AppError when updateComment returns null", async () => {
-      mockGetCommentById.mockResolvedValue(makeComment({ content: "Old" }));
-      mockUpdateComment.mockResolvedValue(null);
+      resolves(mockGetCommentById, makeComment({ content: "Old" }));
+      resolves(mockUpdateComment, null);
 
-      const err = await getError(() =>
-        updateCommentService("comment-1", "New", "user-1", "ws-1"),
-      );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe(
-        "Comment you are trying to update does not exist",
+      await expectAppError(
+        () => updateCommentService(COMMENT_ID, "New", USER_ID, WS),
+        404,
+        UPDATE_NOT_FOUND,
       );
     });
 
     it("updates and returns comment when authorized and changed", async () => {
       const updated = makeComment({ content: "New" });
-      mockGetCommentById.mockResolvedValue(makeComment({ content: "Old" }));
-      mockUpdateComment.mockResolvedValue(updated);
+      resolves(mockGetCommentById, makeComment({ content: "Old" }));
+      resolves(mockUpdateComment, updated);
 
-      const result = await updateCommentService(
-        "comment-1",
-        "New",
-        "user-1",
-        "ws-1",
-      );
+      const result = await updateCommentService(COMMENT_ID, "New", USER_ID, WS);
 
-      expect(mockUpdateComment).toHaveBeenCalledWith(
-        "comment-1",
-        "New",
-        "ws-1",
-      );
+      expect(mockUpdateComment).toHaveBeenCalledWith(COMMENT_ID, "New", WS);
       expect(result).toEqual(updated);
     });
   });
 
   describe("deleteCommentService", () => {
     it("throws 404 AppError when comment does not exist", async () => {
-      mockGetCommentById.mockResolvedValue(null);
+      resolves(mockGetCommentById, null);
 
-      const err = await getError(() =>
-        deleteCommentService("comment-1", "user-1", "member", "ws-1"),
+      await expectAppError(
+        () => deleteCommentService(COMMENT_ID, USER_ID, "member", WS),
+        404,
+        DELETE_NOT_FOUND,
       );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe(
-        "Comment you are trying to delete does not exist",
-      );
-      expect(mockGetCommentById).toHaveBeenCalledWith("comment-1", "ws-1");
+      expect(mockGetCommentById).toHaveBeenCalledWith(COMMENT_ID, WS);
       expect(mockDeleteComment).not.toHaveBeenCalled();
     });
 
     it("throws 403 AppError when member tries to delete another user's comment", async () => {
-      mockGetCommentById.mockResolvedValue(
+      resolves(
+        mockGetCommentById,
         makeComment({ commentedById: "other-user" }),
       );
 
-      const err = await getError(() =>
-        deleteCommentService("comment-1", "user-1", "member", "ws-1"),
+      await expectAppError(
+        () => deleteCommentService(COMMENT_ID, USER_ID, "member", WS),
+        403,
+        NOT_AUTHORIZED,
       );
-
-      expect(err.statusCode).toBe(403);
-      expect(err.message).toBe("You are not authorized to perform this action");
       expect(mockDeleteComment).not.toHaveBeenCalled();
     });
 
     it("throws 404 AppError when deleteComment returns null", async () => {
-      mockGetCommentById.mockResolvedValue(makeComment());
-      mockDeleteComment.mockResolvedValue(null);
+      resolves(mockGetCommentById, makeComment());
+      resolves(mockDeleteComment, null);
 
-      const err = await getError(() =>
-        deleteCommentService("comment-1", "user-1", "member", "ws-1"),
-      );
-
-      expect(err.statusCode).toBe(404);
-      expect(err.message).toBe(
-        "Comment you are trying to delete does not exist",
+      await expectAppError(
+        () => deleteCommentService(COMMENT_ID, USER_ID, "member", WS),
+        404,
+        DELETE_NOT_FOUND,
       );
     });
 
     it("lets a member delete their own comment", async () => {
-      mockGetCommentById.mockResolvedValue(makeComment());
-      mockDeleteComment.mockResolvedValue(makeComment());
+      resolves(mockGetCommentById, makeComment());
+      resolves(mockDeleteComment, makeComment());
 
       await expect(
-        deleteCommentService("comment-1", "user-1", "member", "ws-1"),
+        deleteCommentService(COMMENT_ID, USER_ID, "member", WS),
       ).resolves.toBeUndefined();
-      expect(mockDeleteComment).toHaveBeenCalledWith("comment-1", "ws-1");
+      expect(mockDeleteComment).toHaveBeenCalledWith(COMMENT_ID, WS);
     });
 
     it("deletes comment when user is authorized", async () => {
-      mockGetCommentById.mockResolvedValue(
+      resolves(
+        mockGetCommentById,
         makeComment({ commentedById: "other-user" }),
       );
-      mockDeleteComment.mockResolvedValue(makeComment());
+      resolves(mockDeleteComment, makeComment());
 
       await expect(
-        deleteCommentService("comment-1", "admin-1", "admin", "ws-1"),
+        deleteCommentService(COMMENT_ID, "admin-1", "admin", WS),
       ).resolves.toBeUndefined();
-      expect(mockDeleteComment).toHaveBeenCalledWith("comment-1", "ws-1");
+      expect(mockDeleteComment).toHaveBeenCalledWith(COMMENT_ID, WS);
     });
   });
 });
