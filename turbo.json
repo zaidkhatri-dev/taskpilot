@@ -23,6 +23,10 @@
     "test:integration": {
       "cache": false,
       "dependsOn": ["^build"]
+    },
+    "test:unit:watch": {
+      "cache": false,
+      "dependsOn": ["^build"]
     }
   }
 }
