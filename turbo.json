@@ -23,7 +23,8 @@
     },
     "test:unit": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".env.test"]
+      "inputs": ["$TURBO_DEFAULT$", ".env.test"],
+      "env": ["DATABASE_URL", "REDIS_URL", "RESEND_API_KEY", "SESSION_SECRET"]
     },
     "test:integration": {
       "cache": false,
