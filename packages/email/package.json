@@ -3,11 +3,11 @@
   "type": "module",
   "exports": {
     "./queue": {
-      "types": "./dist/queue.ts",
+      "types": "./src/queue.ts",
       "default": "./dist/queue.js"
     },
     "./send": {
-      "types": "./dist/email.ts",
+      "types": "./src/email.ts",
       "default": "./dist/email.js"
     }
   },
