@@ -17,7 +17,7 @@ export async function getIssueComments(
     const query = params.toString();
 
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}/comments${query ? `?${query}` : ""}`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/issues/${issueId}/comments${query ? `?${query}` : ""}`,
       {
         method: "GET",
         credentials: "include",
@@ -35,7 +35,7 @@ export async function getIssueComments(
 export async function deleteComment(workspaceId: string, commentId: string) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/comments/${commentId}`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/comments/${commentId}`,
       {
         method: "DELETE",
         credentials: "include",

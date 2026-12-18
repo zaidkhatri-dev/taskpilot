@@ -12,7 +12,7 @@ import { GetWorkspaceUsersParams } from "@/types/user";
 export async function getMyWorkspaces() {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces`,
+      `${clientConfig.API_PROXY_URL}/workspaces`,
       {
         method: "GET",
         credentials: "include",
@@ -30,7 +30,7 @@ export async function getMyWorkspaces() {
 export async function leaveWorkspace(workspaceId: string) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/leave`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/leave`,
       {
         method: "POST",
         credentials: "include",
@@ -57,7 +57,7 @@ export async function getWorkspaceUsers(
     if (params?.name) searchParams.set("name", params.name);
 
     const query = searchParams.toString();
-    const url = `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/users${query ? `?${query}` : ""}`;
+    const url = `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/users${query ? `?${query}` : ""}`;
 
     const response = await fetch(url, {
       method: "GET",
@@ -78,7 +78,7 @@ export async function getWorkspaceAllUsers(workspaceId: string, name?: string) {
     if (name) searchParams.set("name", name);
 
     const query = searchParams.toString();
-    const url = `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/all-users${query ? `?${query}` : ""}`;
+    const url = `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/all-users${query ? `?${query}` : ""}`;
 
     const response = await fetch(url, {
       method: "GET",
@@ -99,7 +99,7 @@ export async function processWorkspaceInvitation(
 ) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/invitations`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/invitations`,
       {
         method: "POST",
         headers: {
@@ -123,7 +123,7 @@ export async function processWorkspaceInvitation(
 export async function deleteWorkspace(workspaceId: string) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}`,
       {
         method: "DELETE",
         credentials: "include",
@@ -141,7 +141,7 @@ export async function deleteWorkspace(workspaceId: string) {
 export async function removeWorkspaceUser(workspaceId: string, userId: string) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/remove`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/remove`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -163,7 +163,7 @@ export async function changeWorkspaceUserRole(
 ) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/change-role`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/change-role`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -184,7 +184,7 @@ export async function transferWorkspaceOwnership(
 ) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/transfer`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/transfer`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

@@ -10,7 +10,7 @@ import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 export async function getBoard(workspaceId: string, boardId: string) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/boards/${boardId}`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/boards/${boardId}`,
       {
         method: "GET",
         credentials: "include",
@@ -28,7 +28,7 @@ export async function getBoard(workspaceId: string, boardId: string) {
 export async function getBoards(workspaceId: string) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/boards`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/boards`,
       {
         method: "GET",
         credentials: "include",
@@ -46,7 +46,7 @@ export async function getBoards(workspaceId: string) {
 export async function deleteBoard(workspaceId: string, boardId: string) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/boards/${boardId}`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/boards/${boardId}`,
       {
         method: "DELETE",
         credentials: "include",

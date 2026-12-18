@@ -16,5 +16,6 @@ if (!parsed.success) {
 
 export const clientConfig = {
   ...parsed.data,
+  API_PROXY_URL: "/api/v1",
   REDIRECT_DELAY_MS: 1500, // a UI constant, not environment config
 };

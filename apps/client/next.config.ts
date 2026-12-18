@@ -23,6 +23,17 @@ const nextConfig: NextConfig = {
     ];
   },
   reactStrictMode: false,
+  async rewrites() {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+    if (!apiUrl) return [];
+
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${apiUrl}/:path*`,
+      },
+    ];
+  },
 
   /**
    * images.remotePatterns — required before using <Image src="https://...">

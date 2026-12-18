@@ -6,7 +6,7 @@ import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 export async function deleteSection(workspaceId: string, sectionId: string) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/sections/${sectionId}`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/sections/${sectionId}`,
       {
         method: "DELETE",
         credentials: "include",
@@ -29,7 +29,7 @@ export async function moveSection(
 ) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/sections/${sectionId}/move`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/sections/${sectionId}/move`,
       {
         method: "POST",
         credentials: "include",

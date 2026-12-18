@@ -9,7 +9,7 @@ import type {
 export async function getMe() {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/users/me`,
+      `${clientConfig.API_PROXY_URL}/users/me`,
       {
         method: "GET",
         credentials: "include",
@@ -27,7 +27,7 @@ export async function getMe() {
 export async function getWorkspaceInvitations() {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/users/me/invitations`,
+      `${clientConfig.API_PROXY_URL}/users/me/invitations`,
       {
         method: "GET",
         credentials: "include",

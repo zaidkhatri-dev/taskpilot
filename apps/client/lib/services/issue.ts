@@ -15,7 +15,7 @@ export type AssignIssuePayload =
 export async function getIssue(workspaceId: string, issueId: string) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/issues/${issueId}`,
       {
         method: "GET",
         credentials: "include",
@@ -33,7 +33,7 @@ export async function getIssue(workspaceId: string, issueId: string) {
 export async function deleteIssue(workspaceId: string, issueId: string) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/issues/${issueId}`,
       {
         method: "DELETE",
         credentials: "include",
@@ -55,7 +55,7 @@ export async function assignIssue(
 ) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}/assignment`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/issues/${issueId}/assignment`,
       {
         method: "POST",
         headers: {
@@ -83,7 +83,7 @@ export async function moveIssue(
 ) {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${workspaceId}/issues/${issueId}/move`,
+      `${clientConfig.API_PROXY_URL}/workspaces/${workspaceId}/issues/${issueId}/move`,
       {
         method: "POST",
         credentials: "include",

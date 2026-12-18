@@ -7,7 +7,7 @@ import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 export async function getSession() {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/auth/session`,
+      `${clientConfig.API_PROXY_URL}/auth/session`,
       {
         method: "GET",
         credentials: "include",
@@ -25,7 +25,7 @@ export async function getSession() {
 export async function logout(): Promise<EmptyResponse> {
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/auth/logout`,
+      `${clientConfig.API_PROXY_URL}/auth/logout`,
       {
         method: "POST",
         credentials: "include",
