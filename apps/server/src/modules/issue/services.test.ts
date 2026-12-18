@@ -28,7 +28,10 @@ const allMocks = [
   mockGetIssueComments,
 ];
 
+const actualMembershipRepo = await import("@/modules/membership/repository.js");
+
 void mock.module("@/modules/membership/repository.js", () => ({
+  ...actualMembershipRepo,
   getUserWorkspaceMembershipFromIds: mockGetUserWorkspaceMembershipFromIds,
 }));
 

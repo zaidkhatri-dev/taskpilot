@@ -23,7 +23,10 @@ void mock.module("@/modules/user/repository.js", () => ({
   updateUser: mockUpdateUser,
 }));
 
+const actualMembershipRepo = await import("@/modules/membership/repository.js");
+
 void mock.module("@/modules/membership/repository.js", () => ({
+  ...actualMembershipRepo,
   getWorkspaceInvitations: mockGetWorkspaceInvitations,
 }));
 

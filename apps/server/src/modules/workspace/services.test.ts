@@ -55,7 +55,10 @@ void mock.module("./repository.js", () => ({
   getUserById: mockGetUserById,
 }));
 
+const actualMembershipRepo = await import("@/modules/membership/repository.js");
+
 void mock.module("@/modules/membership/repository.js", () => ({
+  ...actualMembershipRepo,
   removeUserFromWorkspace: mockRemoveUserFromWorkspace,
   getWorkspaceUsers: mockGetWorkspaceUsers,
   processWorkspaceInvitation: mockProcessWorkspaceInvitation,

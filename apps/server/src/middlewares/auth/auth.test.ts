@@ -11,7 +11,10 @@ import { requireAuth, requireGuest, requireOnboarding } from "./auth.js";
 
 const mockGetMembership = mock(async () => null as { role: string } | null);
 
+const actualMembershipRepo = await import("@/modules/membership/repository.js");
+
 void mock.module("@/modules/membership/repository.js", () => ({
+  ...actualMembershipRepo,
   getUserWorkspaceMembershipFromIds: mockGetMembership,
 }));
 
