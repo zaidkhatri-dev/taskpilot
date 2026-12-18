@@ -11,7 +11,6 @@ const settings = z.object({
   EMAIL_VERIFICATION_BASE_URL: z.url(),
   SERVER_URL: z.url(),
   SENDER_EMAIL: z.email(),
-  OTEL_EXPORTER_OTLP_ENDPOINT: z.url(),
   DB_SSL: bool,
 
   // Same everywhere unless overridden
@@ -28,7 +27,6 @@ const settings = z.object({
   DB_MAX_POOL_SIZE: num.default(10),
   DB_IDLE_TIMEOUT: num.default(30_000),
   DB_CONNECTION_TIMEOUT: num.default(5_000),
-  OTEL_SERVICE_NAME: z.string().default("TaskPilot"),
 });
 
 const secrets = z.object({

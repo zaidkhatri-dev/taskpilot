@@ -1,8 +1,7 @@
 {
   "CORS_ORIGIN": "https://taskpilot-eight-gilt.vercel.app/",
-  "EMAIL_VERIFICATION_BASE_URL": "https://app.example.com/verify",
-  "SERVER_URL": "https://api.example.com",
+  "EMAIL_VERIFICATION_BASE_URL": "https://taskpilot-goqb.onrender.com/verify",
+  "SERVER_URL": "https://taskpilot-goqb.onrender.com",
   "SENDER_EMAIL": "login@task-pilot.work.gd",
-  "OTEL_EXPORTER_OTLP_ENDPOINT": "https://otel.example.com/v1/traces",
   "DB_SSL": true
 }
