@@ -6,7 +6,7 @@ describe("auth utils", () => {
   const link = generateMagicLink("abc123");
   test("should append token query parameter to base URL", () => {
     expect(link).toBe(
-      `${serverConfig.EMAIL_VERIFICATION_BASE_URL}?token=abc123`,
+      `${serverConfig.EMAIL_VERIFICATION_CLIENT_BASE_URL}?token=abc123`,
     );
   });
 

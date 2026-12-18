@@ -2,7 +2,7 @@ import { serverConfig } from "@/config.js";
 import { getLogoUrl } from "@/utils/logo/logo.js";
 
 export const generateMagicLink = (token: string) => {
-  return `${serverConfig.EMAIL_VERIFICATION_BASE_URL}?token=${token}`;
+  return `${serverConfig.EMAIL_VERIFICATION_CLIENT_BASE_URL}?token=${token}`;
 };
 
 export const getLinkEmailBody = (email: string, link: string) => {

@@ -14,7 +14,7 @@ const redisStore = new RedisStore({
 export const sessionCookieOptions = {
   secure: serverConfig.NODE_ENV === "production",
   httpOnly: true,
-  sameSite: "lax",
+  sameSite: serverConfig.NODE_ENV === "production" ? "none" : "lax",
   path: "/",
 } as const;
 
