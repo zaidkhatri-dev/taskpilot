@@ -22,6 +22,21 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  rewrites() {
+    if (process.env.NODE_ENV !== "production") {
+      return [];
+    }
+
+    const backendUrl =
+      process.env.BACKEND_URL ?? "https://taskpilot-goqb.onrender.com";
+
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${backendUrl}/api/v1/:path*`,
+      },
+    ];
+  },
   reactStrictMode: false,
 
   /**
