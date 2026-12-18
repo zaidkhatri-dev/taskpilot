@@ -1,5 +1,5 @@
 {
-  "CORS_ORIGIN": "https://taskpilot-eight-gilt.vercel.app/",
+  "CORS_ORIGIN": "https://taskpilot-eight-gilt.vercel.app",
   "EMAIL_VERIFICATION_BASE_URL": "https://taskpilot-goqb.onrender.com/verify",
   "SERVER_URL": "https://taskpilot-goqb.onrender.com",
   "SENDER_EMAIL": "login@task-pilot.work.gd",
