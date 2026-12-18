@@ -2,18 +2,9 @@ import { generateKeyBetween } from "fractional-indexing";
 import { sections } from "@repo/db/sections";
 import { boards } from "@repo/db/boards";
 import { eq, desc, and, inArray, ne, gt, lt } from "drizzle-orm";
-import { initDb } from "@repo/db/client";
-import { serverConfig } from "@/config.js";
+import { dbClient } from "@/db-client.js";
 import { MoveSectionResult } from "@app-types/section.js";
 import { fail } from "@/utils/miscellaneous/miscellaneous.js";
-
-const dbClient = initDb({
-  DATABASE_URL: serverConfig.DATABASE_URL,
-  DB_MAX_POOL_SIZE: serverConfig.DB_MAX_POOL_SIZE,
-  DB_CONNECTION_TIMEOUT: serverConfig.DB_CONNECTION_TIMEOUT,
-  DB_IDLE_TIMEOUT: serverConfig.DB_IDLE_TIMEOUT,
-  DB_SSL: serverConfig.DB_SSL,
-});
 
 export const createSection = async (
   boardId: string,

@@ -6,18 +6,9 @@ import { users } from "@repo/db/users";
 import { comments } from "@repo/db/comments";
 import { alias } from "drizzle-orm/pg-core";
 import { eq, desc, and, sql, inArray, ne, gt, lt } from "drizzle-orm";
-import { initDb } from "@repo/db/client";
-import { serverConfig } from "@/config.js";
+import { dbClient } from "@/db-client.js";
 import type { CreateIssueParams, MoveIssueResult } from "@app-types/issue.js";
 import { fail } from "@/utils/miscellaneous/miscellaneous.js";
-
-const dbClient = initDb({
-  DATABASE_URL: serverConfig.DATABASE_URL,
-  DB_MAX_POOL_SIZE: serverConfig.DB_MAX_POOL_SIZE,
-  DB_CONNECTION_TIMEOUT: serverConfig.DB_CONNECTION_TIMEOUT,
-  DB_IDLE_TIMEOUT: serverConfig.DB_IDLE_TIMEOUT,
-  DB_SSL: serverConfig.DB_SSL,
-});
 
 export const createIssue = async ({
   workspaceId,

@@ -1,11 +1,9 @@
 import { serverConfig } from "@/config.js";
-import { initRedis } from "@repo/redis/client";
+import { redisClient } from "@/redis-client.js";
 import { RedisStore } from "connect-redis";
 import { getSessionKey } from "@/utils/redis/redis.js";
 import { RequestHandler } from "express";
 import session from "express-session";
-
-const redisClient = await initRedis(serverConfig.REDIS_URL);
 
 const redisStore = new RedisStore({
   client: redisClient,

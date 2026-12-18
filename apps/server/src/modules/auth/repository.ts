@@ -1,13 +1,8 @@
-import { initRedis } from "@repo/redis/client";
+import { dbClient } from "@/db-client.js";
+import { redisClient } from "@/redis-client.js";
 import type { MagicLinkPayload } from "@app-types/redis.js";
 import { users } from "@repo/db/users";
-import { initDb } from "@repo/db/client";
 import { eq } from "drizzle-orm";
-import { serverConfig } from "@/config.js";
-
-// Connect before using Redis.
-// Requires top-level await support in your module.
-const redisClient = await initRedis(serverConfig.REDIS_URL);
 
 export const setHValue = async (
   key: string,
@@ -57,14 +52,6 @@ export const getHValueByToken = async (token: string) => {
 export const delKey = async (key: string) => {
   await redisClient.del(key);
 };
-
-const dbClient = initDb({
-  DATABASE_URL: serverConfig.DATABASE_URL,
-  DB_MAX_POOL_SIZE: serverConfig.DB_MAX_POOL_SIZE,
-  DB_CONNECTION_TIMEOUT: serverConfig.DB_CONNECTION_TIMEOUT,
-  DB_IDLE_TIMEOUT: serverConfig.DB_IDLE_TIMEOUT,
-  DB_SSL: serverConfig.DB_SSL,
-});
 
 export const getUserByEmail = async (email: string) => {
   const [user] = await dbClient

@@ -3,16 +3,7 @@ import { issues } from "@repo/db/issues";
 import { sections } from "@repo/db/sections";
 import { boards } from "@repo/db/boards";
 import { and, eq, inArray } from "drizzle-orm";
-import { initDb } from "@repo/db/client";
-import { serverConfig } from "@/config.js";
-
-const dbClient = initDb({
-  DATABASE_URL: serverConfig.DATABASE_URL,
-  DB_MAX_POOL_SIZE: serverConfig.DB_MAX_POOL_SIZE,
-  DB_CONNECTION_TIMEOUT: serverConfig.DB_CONNECTION_TIMEOUT,
-  DB_IDLE_TIMEOUT: serverConfig.DB_IDLE_TIMEOUT,
-  DB_SSL: serverConfig.DB_SSL,
-});
+import { dbClient } from "@/db-client.js";
 
 export const getIssueById = (issueId: string, workspaceId: string) => {
   return dbClient

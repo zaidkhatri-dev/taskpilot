@@ -1,6 +1,6 @@
-import { initDb } from "@repo/db/client";
+import { dbClient } from "@/db-client.js";
 import { workspaceMemberships } from "@repo/db/memberships";
-import { serverConfig } from "@/config.js";
+
 import { and, desc, eq, inArray, count, type SQL } from "drizzle-orm";
 import { users } from "@repo/db/users";
 import { workspaces } from "@repo/db/workspaces";
@@ -16,14 +16,6 @@ import {
   buildWorkspaceUsersWhereClause,
   formatWorkspaceUser,
 } from "@/utils/pagination/pagination.js";
-
-const dbClient = initDb({
-  DATABASE_URL: serverConfig.DATABASE_URL,
-  DB_MAX_POOL_SIZE: serverConfig.DB_MAX_POOL_SIZE,
-  DB_CONNECTION_TIMEOUT: serverConfig.DB_CONNECTION_TIMEOUT,
-  DB_IDLE_TIMEOUT: serverConfig.DB_IDLE_TIMEOUT,
-  DB_SSL: serverConfig.DB_SSL,
-});
 
 export const getUserWorkspaceMembershipFromIds = async (
   workspaceId: string,

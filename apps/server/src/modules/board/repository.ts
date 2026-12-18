@@ -1,18 +1,9 @@
-import { initDb } from "@repo/db/client";
-import { serverConfig } from "@/config.js";
+import { dbClient } from "@/db-client.js";
 import { boards } from "@repo/db/boards";
 import { and, eq, asc } from "drizzle-orm";
 import { sections } from "@repo/db/sections";
 import { issues } from "@repo/db/issues";
 import { users } from "@repo/db/users";
-
-const dbClient = initDb({
-  DATABASE_URL: serverConfig.DATABASE_URL,
-  DB_MAX_POOL_SIZE: serverConfig.DB_MAX_POOL_SIZE,
-  DB_CONNECTION_TIMEOUT: serverConfig.DB_CONNECTION_TIMEOUT,
-  DB_IDLE_TIMEOUT: serverConfig.DB_IDLE_TIMEOUT,
-  DB_SSL: serverConfig.DB_SSL,
-});
 
 export const getBoards = async (workspaceId: string) => {
   const result = await dbClient
