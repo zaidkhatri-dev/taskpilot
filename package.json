@@ -13,10 +13,7 @@
     "test:db:up": "docker compose -f docker-compose.test.yml up -d --wait && bun run --filter @repo/db db:migrate:test",
     "test:db:down": "docker compose -f docker-compose.test.yml down -v",
     "test:unit": "turbo run test:unit",
-    "test:integration": "bun run test:db:up && turbo run test:integration --concurrency=1",
-    "test": "bun run test:unit && bun run test:integration",
     "check": "bun run format && turbo run lint check-types test:unit",
-    "verify": "bun run format:check && turbo run lint check-types build && bun run test",
     "build:client": "docker build -f apps/client/Dockerfile --build-arg NEXT_PUBLIC_API_URL=https://api.example.com/api/v1 -t taskpilot-client .",
     "build:server": "docker build -f apps/server/Dockerfile -t taskpilot-server .",
     "build:worker": "docker build -f apps/worker/Dockerfile -t taskpilot-worker ."
