@@ -14,7 +14,9 @@ shutdown.registerCleanup("Database", closeDb);
 shutdown.registerCleanup("Redis", closeRedis);
 
 const server = app.listen(serverConfig.PORT, () => {
-  console.info(`Server running on port ${serverConfig.PORT}`);
+  console.info(
+    `Server running in ${serverConfig.NODE_ENV} mode on port ${serverConfig.PORT}`,
+  );
 });
 
 shutdown.trackConnections(server);

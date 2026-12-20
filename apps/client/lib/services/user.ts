@@ -8,14 +8,11 @@ import type {
 
 export async function getMe() {
   try {
-    const response = await fetch(
-      `${clientConfig.API_PROXY_URL}/users/me`,
-      {
-        method: "GET",
-        credentials: "include",
-        cache: "no-store",
-      },
-    );
+    const response = await fetch(`${clientConfig.API_PROXY_URL}/users/me`, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    });
 
     const result: GetMeResponse = await response.json();
     return result;

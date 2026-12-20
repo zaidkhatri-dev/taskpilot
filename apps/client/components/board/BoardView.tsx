@@ -86,7 +86,7 @@ export function BoardView({ workspaceId, boardId }: BoardViewProps) {
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
 
-      <div className="absolute right-4 bottom-4 z-10">
+      <div className="fixed right-4 bottom-4 z-10">
         <IssueInfoDialog workspaceId={workspaceId} />
       </div>
     </div>

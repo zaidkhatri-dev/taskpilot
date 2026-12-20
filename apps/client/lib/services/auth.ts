@@ -6,14 +6,11 @@ import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export async function getSession() {
   try {
-    const response = await fetch(
-      `${clientConfig.API_PROXY_URL}/auth/session`,
-      {
-        method: "GET",
-        credentials: "include",
-        cache: "no-store",
-      },
-    );
+    const response = await fetch(`${clientConfig.API_PROXY_URL}/auth/session`, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    });
 
     const result: SessionResponse = await response.json();
     return result;
@@ -24,13 +21,10 @@ export async function getSession() {
 
 export async function logout(): Promise<EmptyResponse> {
   try {
-    const response = await fetch(
-      `${clientConfig.API_PROXY_URL}/auth/logout`,
-      {
-        method: "POST",
-        credentials: "include",
-      },
-    );
+    const response = await fetch(`${clientConfig.API_PROXY_URL}/auth/logout`, {
+      method: "POST",
+      credentials: "include",
+    });
 
     const result: EmptyResponse = await response.json();
     return result;

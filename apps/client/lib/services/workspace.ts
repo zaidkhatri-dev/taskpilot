@@ -11,14 +11,11 @@ import { GetWorkspaceUsersParams } from "@/types/user";
 
 export async function getMyWorkspaces() {
   try {
-    const response = await fetch(
-      `${clientConfig.API_PROXY_URL}/workspaces`,
-      {
-        method: "GET",
-        credentials: "include",
-        cache: "no-store",
-      },
-    );
+    const response = await fetch(`${clientConfig.API_PROXY_URL}/workspaces`, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    });
 
     const result: GetMyWorkspacesResponse = await response.json();
     return result;
