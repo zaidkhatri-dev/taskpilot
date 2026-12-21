@@ -28,5 +28,5 @@ export const sessionHandler: RequestHandler = session({
     ...sessionCookieOptions,
     maxAge: serverConfig.SESSION_LIFESPAN * 1000,
   },
-  rolling: true,
+  rolling: false,
 });
