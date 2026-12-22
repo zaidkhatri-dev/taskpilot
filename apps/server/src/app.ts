@@ -14,7 +14,6 @@ import sectionRoutes from "@modules/section/routes.js";
 import issueRoutes from "@modules/issue/routes.js";
 import commentRoutes from "@modules/comment/routes.js";
 import { requireAuth, requireOnboarding } from "@middlewares/auth/auth.js";
-import { getLogoPath } from "@/utils/logo/logo.js";
 
 const app: Express = express();
 
@@ -37,12 +36,6 @@ app.get("/health", (_req: Request, res: Response) => {
   res.status(200).json({
     status: "healthy",
     timestamp: Date.now(),
-  });
-});
-
-app.get("/logo", (_req: Request, res: Response) => {
-  res.sendFile(getLogoPath(), (err) => {
-    if (err) res.status(404).end();
   });
 });
 
