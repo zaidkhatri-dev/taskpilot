@@ -1,6 +1,6 @@
 "use client";
 
-import { clientConfig } from "@/config";
+import { clientConfig } from "@/client-config";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
 export async function deleteSection(workspaceId: string, sectionId: string) {

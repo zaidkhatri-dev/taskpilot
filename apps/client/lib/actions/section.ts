@@ -1,11 +1,12 @@
 "use server";
 
+import { serverConfig } from "@/server-config";
+
 import {
   createSectionSchema,
   updateSectionSchema,
 } from "@repo/validation/section";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@/config";
 import type {
   CreateSectionResponse,
   UpdateSectionResponse,
@@ -28,7 +29,7 @@ export async function createSection(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result?.data?.workspaceId}/sections`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result?.data?.workspaceId}/sections`,
       {
         method: "POST",
         body: JSON.stringify(result.data),
@@ -75,7 +76,7 @@ export async function updateSection(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result?.data?.workspaceId}/sections/${result?.data?.sectionId}`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result?.data?.workspaceId}/sections/${result?.data?.sectionId}`,
       {
         method: "PATCH",
         body: JSON.stringify(result.data),

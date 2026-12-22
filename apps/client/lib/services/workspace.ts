@@ -1,6 +1,6 @@
 "use client";
 
-import { clientConfig } from "@/config";
+import { clientConfig } from "@/client-config";
 import type {
   GetMyWorkspacesResponse,
   GetWorkspaceAllUsersResponse,

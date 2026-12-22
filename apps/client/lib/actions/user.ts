@@ -1,8 +1,9 @@
 "use server";
 
+import { serverConfig } from "@/server-config";
+
 import { onboardingSchema, updateMeSchema } from "@repo/validation/user";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@/config";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import type { FormActionState } from "@/types/form";
 import { handleServerNetworkError } from "@/lib/utils/network";
@@ -25,7 +26,7 @@ export async function completeOnboarding(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/users/onboarding`,
+      `${serverConfig.NEXT_API_URL}/users/onboarding`,
       {
         method: "POST",
         body: JSON.stringify(result.data),
@@ -67,18 +68,15 @@ export async function updateMe(
   }
 
   try {
-    const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/users/me`,
-      {
-        method: "PATCH",
-        body: JSON.stringify(result.data),
-        headers: {
-          "Content-Type": "application/json",
-          Cookie: `connect.sid=${(await getCookieForServerActions("connect.sid"))?.value || ""}`,
-        },
-        credentials: "include",
+    const response = await fetch(`${serverConfig.NEXT_API_URL}/users/me`, {
+      method: "PATCH",
+      body: JSON.stringify(result.data),
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `connect.sid=${(await getCookieForServerActions("connect.sid"))?.value || ""}`,
       },
-    );
+      credentials: "include",
+    });
 
     const data: EmptyResponse = await response.json();
 

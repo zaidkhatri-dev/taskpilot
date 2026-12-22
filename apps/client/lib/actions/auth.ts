@@ -1,11 +1,12 @@
 "use server";
 
+import { serverConfig } from "@/server-config";
+
 import {
   generateMagicLinkSchema,
   verifyMagicLinkSchema,
 } from "@repo/validation/auth";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@/config";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import type { SessionResponse } from "@repo/shared/contracts/response/auth";
 import { handleServerNetworkError } from "@/lib/utils/network";
@@ -29,7 +30,7 @@ export async function generateLink(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/auth/link/generate`,
+      `${serverConfig.NEXT_API_URL}/auth/link/generate`,
       {
         method: "POST",
         body: JSON.stringify(result.data),
@@ -66,7 +67,7 @@ export async function verifyLink(token: string) {
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/auth/link/verify`,
+      `${serverConfig.NEXT_API_URL}/auth/link/verify`,
       {
         method: "POST",
         body: JSON.stringify(result.data),

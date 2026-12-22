@@ -1,5 +1,7 @@
 "use server";
 
+import { serverConfig } from "@/server-config";
+
 import {
   addCommentSchema,
   updateCommentSchema,
@@ -10,7 +12,6 @@ import type {
 } from "@repo/shared/contracts/response/comment";
 import type { FormActionState } from "@/types/form";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@/config";
 import { handleServerNetworkError } from "@/lib/utils/network";
 import { getCookieForServerActions } from "@/lib/utils/cookie";
 
@@ -27,7 +28,7 @@ export async function addComment(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result.data?.workspaceId}/comments`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result.data?.workspaceId}/comments`,
       {
         method: "POST",
         body: JSON.stringify(result.data),
@@ -73,7 +74,7 @@ export async function updateComment(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result.data?.workspaceId}/comments/${result.data?.commentId}`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result.data?.workspaceId}/comments/${result.data?.commentId}`,
       {
         method: "PATCH",
         body: JSON.stringify(result.data),
