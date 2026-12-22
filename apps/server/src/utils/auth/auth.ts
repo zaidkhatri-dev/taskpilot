@@ -6,7 +6,7 @@ export const generateMagicLink = (token: string) => {
 
 export const getLinkEmailBody = (email: string, link: string) => {
   const expiryMinutes = Math.floor(serverConfig.AUTH_TOKEN_EXPIRY_TIME / 60);
-  const bannerUrl = `${serverConfig.CORS_ORIGIN}/email-banner.webp`;
+  const bannerUrl = `${serverConfig.CORS_ORIGIN}/banner.webp`;
 
   return `
 <!DOCTYPE html>

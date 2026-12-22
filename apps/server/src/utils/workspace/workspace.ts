@@ -5,7 +5,7 @@ export const getWorkspaceInvitationEmailBody = (
   link: string,
   workspaceName: string,
 ) => {
-  const bannerUrl = `${serverConfig.CORS_ORIGIN}/email-banner.webp`;
+  const bannerUrl = `${serverConfig.CORS_ORIGIN}/banner.webp`;
 
   return `
 <!DOCTYPE html>
