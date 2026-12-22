@@ -2,7 +2,7 @@
   "name": "taskpilot",
   "private": true,
   "scripts": {
-    "dev": "docker compose up -d --wait && turbo run dev test:unit:watch",
+    "dev": "docker compose up -f docker-compose.dev.yml -d --wait && turbo run dev test:unit:watch",
     "dev:down": "docker compose down",
     "dev:reset": "docker compose down -v",
     "build": "turbo run build",
