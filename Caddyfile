@@ -1,0 +1,3 @@
+api-taskpilot.duckdns.org {
+    reverse_proxy server:8000
+}

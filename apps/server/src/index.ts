@@ -13,7 +13,7 @@ const shutdown = new GracefulShutdownManager({
 shutdown.registerCleanup("Database", closeDb);
 shutdown.registerCleanup("Redis", closeRedis);
 
-const server = app.listen(serverConfig.PORT, () => {
+const server = app.listen(serverConfig.PORT, "0.0.0.0", () => {
   console.info(
     `Server running in ${serverConfig.NODE_ENV} mode on port ${serverConfig.PORT}`,
   );

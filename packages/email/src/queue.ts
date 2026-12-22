@@ -18,7 +18,7 @@ export const getEmailQueue = (options?: {
           delay: options.attemptDelay,
         },
         removeOnComplete: true,
-        removeOnFail: false,
+        removeOnFail: true,
       },
     });
   }

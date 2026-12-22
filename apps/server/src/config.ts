@@ -22,7 +22,7 @@ const settings = z.object({
   EMAIL_WORKER_ATTEMPT_DELAY: num.default(10_000),
   SHUTDOWN_TIMEOUT: num.default(30_000),
   CLEANUP_TIMEOUT: num.default(5_000),
-  SESSION_LIFESPAN: num.default(7 * 24 * 60 * 60),
+  SESSION_LIFESPAN: num.default(10 * 24 * 60 * 60),
   AUTH_TOKEN_EXPIRY_TIME: num.default(5 * 60),
   DB_MAX_POOL_SIZE: num.default(10),
   DB_IDLE_TIMEOUT: num.default(30_000),
