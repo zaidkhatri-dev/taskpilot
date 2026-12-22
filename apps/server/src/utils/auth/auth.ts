@@ -1,5 +1,4 @@
 import { serverConfig } from "@/config.js";
-import { getLogoUrl } from "@/utils/logo/logo.js";
 
 export const generateMagicLink = (token: string) => {
   return `${serverConfig.EMAIL_VERIFICATION_CLIENT_BASE_URL}?token=${token}`;
@@ -7,7 +6,7 @@ export const generateMagicLink = (token: string) => {
 
 export const getLinkEmailBody = (email: string, link: string) => {
   const expiryMinutes = Math.floor(serverConfig.AUTH_TOKEN_EXPIRY_TIME / 60);
-  const logoUrl = getLogoUrl(serverConfig.SERVER_URL);
+  const bannerUrl = `${serverConfig.CORS_ORIGIN}/email-banner.webp`;
 
   return `
 <!DOCTYPE html>
@@ -26,18 +25,20 @@ export const getLinkEmailBody = (email: string, link: string) => {
     <tr>
       <td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 520px; background-color: #ffffff; border-radius: 10px; border: 1px solid #ebebeb; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04); overflow: hidden;">
+          ${
+            bannerUrl
+              ? `<tr>
+            <td style="padding: 0; line-height: 0; font-size: 0;">
+              <img src="${bannerUrl}" alt="${serverConfig.APP_NAME}" width="520" style="display: block; width: 100%; max-width: 520px; height: auto; border: 0;" />
+            </td>
+          </tr>`
+              : ""
+          }
           <tr>
             <td style="padding: 36px 32px; text-align: left;">
               <!-- App Brand Header -->
               <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 24px;">
                 <tr>
-                  ${
-                    logoUrl
-                      ? `<td style="vertical-align: middle; padding-right: 10px;">
-                    <img src="${logoUrl}" alt="${serverConfig.APP_NAME}" width="30" height="30" style="display: block; width: 30px; height: 30px; border-radius: 6px; object-fit: contain;" />
-                  </td>`
-                      : ""
-                  }
                   <td style="vertical-align: middle;">
                     <span style="font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: #171717; line-height: 1;">
                       ${serverConfig.APP_NAME}

@@ -9,7 +9,6 @@ const settings = z.object({
   // Differ per environment: set in config/*.json
   CORS_ORIGIN: z.url(),
   EMAIL_VERIFICATION_CLIENT_BASE_URL: z.url(),
-  SERVER_URL: z.url(),
   SENDER_EMAIL: z.email(),
   DB_SSL: bool,
 
