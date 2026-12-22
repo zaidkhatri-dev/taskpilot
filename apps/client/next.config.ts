@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: false,
   async rewrites() {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+    const apiUrl = process.env.NEXT_API_URL?.replace(/\/$/, "");
     if (!apiUrl) return [];
 
     return [

@@ -1,8 +1,9 @@
 "use server";
 
+import { serverConfig } from "@/server-config";
+
 import { createIssueSchema, updateIssueSchema } from "@repo/validation/issue";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@/config";
 import type {
   CreateIssueResponse,
   UpdateIssueResponse,
@@ -35,7 +36,7 @@ export async function createIssue(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result?.data?.workspaceId}/issues`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result?.data?.workspaceId}/issues`,
       {
         method: "POST",
         body: JSON.stringify(result.data),
@@ -99,7 +100,7 @@ export async function updateIssue(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result.data?.workspaceId}/issues/${result.data?.issueId}`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result.data?.workspaceId}/issues/${result.data?.issueId}`,
       {
         method: "PATCH",
         body: JSON.stringify(result.data),

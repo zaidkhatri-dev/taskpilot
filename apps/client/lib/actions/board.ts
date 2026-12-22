@@ -1,8 +1,9 @@
 "use server";
 
+import { serverConfig } from "@/server-config";
+
 import { createBoardSchema, updateBoardSchema } from "@repo/validation/board";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@/config";
 import type {
   CreateBoardResponse,
   UpdateBoardResponse,
@@ -25,7 +26,7 @@ export async function createBoard(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result.data?.workspaceId}/boards`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result.data?.workspaceId}/boards`,
       {
         method: "POST",
         body: JSON.stringify(result.data),
@@ -72,7 +73,7 @@ export async function updateBoard(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result.data?.workspaceId}/boards/${result.data?.boardId}`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result.data?.workspaceId}/boards/${result.data?.boardId}`,
       {
         method: "PATCH",
         body: JSON.stringify(result.data),

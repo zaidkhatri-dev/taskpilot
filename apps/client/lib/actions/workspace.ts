@@ -1,5 +1,7 @@
 "use server";
 
+import { serverConfig } from "@/server-config";
+
 import {
   createWorkspaceSchema,
   inviteUserSchema,
@@ -9,7 +11,6 @@ import {
   transferOwnershipSchema,
 } from "@repo/validation/workspace";
 import { cleanFormData, validateAction } from "@/lib/utils/form";
-import { clientConfig } from "@/config";
 import type {
   CreateWorkspaceResponse,
   GetMyWorkspacesResponse,
@@ -34,7 +35,7 @@ export async function removeUserFromWorkspace(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result?.data?.workspaceId}/remove`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result?.data?.workspaceId}/remove`,
       {
         method: "POST",
         body: JSON.stringify({ userId: result.data?.userId }),
@@ -75,7 +76,7 @@ export async function changeWorkspaceUserRole(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result?.data?.workspaceId}/change-role`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result?.data?.workspaceId}/change-role`,
       {
         method: "POST",
         body: JSON.stringify({
@@ -119,7 +120,7 @@ export async function transferWorkspaceOwnership(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result?.data?.workspaceId}/transfer`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result?.data?.workspaceId}/transfer`,
       {
         method: "POST",
         body: JSON.stringify({ userId: result.data?.userId }),
@@ -148,17 +149,14 @@ export async function transferWorkspaceOwnership(
 
 export async function getMyWorkspacesServer() {
   try {
-    const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces`,
-      {
-        method: "GET",
-        headers: {
-          Cookie: `connect.sid=${(await getCookieForServerActions("connect.sid"))?.value || ""}`,
-        },
-        credentials: "include",
-        cache: "no-store",
+    const response = await fetch(`${serverConfig.NEXT_API_URL}/workspaces`, {
+      method: "GET",
+      headers: {
+        Cookie: `connect.sid=${(await getCookieForServerActions("connect.sid"))?.value || ""}`,
       },
-    );
+      credentials: "include",
+      cache: "no-store",
+    });
 
     const result: GetMyWorkspacesResponse = await response.json();
     return result;
@@ -180,18 +178,15 @@ export async function createWorkspace(
   }
 
   try {
-    const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces`,
-      {
-        method: "POST",
-        body: JSON.stringify(result.data),
-        headers: {
-          "Content-Type": "application/json",
-          Cookie: `connect.sid=${(await getCookieForServerActions("connect.sid"))?.value || ""}`,
-        },
-        credentials: "include",
+    const response = await fetch(`${serverConfig.NEXT_API_URL}/workspaces`, {
+      method: "POST",
+      body: JSON.stringify(result.data),
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `connect.sid=${(await getCookieForServerActions("connect.sid"))?.value || ""}`,
       },
-    );
+      credentials: "include",
+    });
 
     const data: CreateWorkspaceResponse = await response.json();
 
@@ -225,7 +220,7 @@ export async function updateWorkspace(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result?.data?.workspaceId}`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result?.data?.workspaceId}`,
       {
         method: "PATCH",
         body: JSON.stringify(result.data),
@@ -269,7 +264,7 @@ export async function inviteUser(
 
   try {
     const response = await fetch(
-      `${clientConfig.NEXT_PUBLIC_API_URL}/workspaces/${result?.data?.workspaceId}/invite`,
+      `${serverConfig.NEXT_API_URL}/workspaces/${result?.data?.workspaceId}/invite`,
       {
         method: "POST",
         body: JSON.stringify(result.data),
