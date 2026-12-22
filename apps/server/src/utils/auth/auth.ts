@@ -36,17 +36,6 @@ export const getLinkEmailBody = (email: string, link: string) => {
           }
           <tr>
             <td style="padding: 36px 32px; text-align: left;">
-              <!-- App Brand Header -->
-              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 24px;">
-                <tr>
-                  <td style="vertical-align: middle;">
-                    <span style="font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: #171717; line-height: 1;">
-                      ${serverConfig.APP_NAME}
-                    </span>
-                  </td>
-                </tr>
-              </table>
-
               <!-- Header / Title -->
               <h1 style="margin: 0 0 20px 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: #171717;">
                 Sign in to ${serverConfig.APP_NAME}
