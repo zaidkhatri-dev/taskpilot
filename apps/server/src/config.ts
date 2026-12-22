@@ -30,6 +30,8 @@ const settings = z.object({
 });
 
 const secrets = z.object({
+  POSTGRES_PASSWORD: z.string(),
+  APP_VERSION: z.string(),
   DATABASE_URL: z.url(),
   REDIS_URL: z.url(),
   SESSION_SECRET: z.string().min(32),

@@ -1,7 +1,7 @@
 {
   "CORS_ORIGIN": "https://taskpilot-eight-gilt.vercel.app",
   "EMAIL_VERIFICATION_CLIENT_BASE_URL": "https://taskpilot-eight-gilt.vercel.app/verify",
-  "SERVER_URL": "https://taskpilot-goqb.onrender.com",
+  "SERVER_URL": "https://api-taskpilot.duckdns.org",
   "SENDER_EMAIL": "login@task-pilot.work.gd",
-  "DB_SSL": true
+  "DB_SSL": false
 }

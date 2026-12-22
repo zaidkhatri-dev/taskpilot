@@ -1,9 +1,16 @@
 name: taskpilot_prod
 
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   caddy:
-    image: caddy:2-alpine
+    image: caddy:2.11-alpine
     restart: unless-stopped
+    logging: *default-logging
     ports:
       - "80:80"
       - "443:443"
@@ -12,11 +19,13 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
-      - server
+      server:
+        condition: service_healthy
 
   server:
     image: ghcr.io/zaidkhatri-dev/taskpilot-server:${APP_VERSION}
     restart: unless-stopped
+    logging: *default-logging
     env_file:
       - .env
     depends_on:
@@ -28,6 +37,7 @@ services:
   worker:
     image: ghcr.io/zaidkhatri-dev/taskpilot-worker:${APP_VERSION}
     restart: unless-stopped
+    logging: *default-logging
     env_file:
       - .env
     depends_on:
@@ -40,19 +50,17 @@ services:
     image: postgres:19-alpine
     container_name: postgres-prod
     restart: unless-stopped
+    logging: *default-logging
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: taskpilot_prod
     command: ["postgres", "-c", "shared_buffers=256MB"]
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     healthcheck:
       test:
-        [
-          "CMD-SHELL",
-          "pg_isready -U ${POSTGRES_USER:-postgres} -d taskpilot_prod -h 127.0.0.1",
-        ]
+        ["CMD-SHELL", "pg_isready -U postgres -d taskpilot_prod -h 127.0.0.1"]
       interval: 5s
       retries: 15
 
@@ -60,6 +68,7 @@ services:
     image: redis:8.12-alpine
     container_name: redis-prod
     restart: unless-stopped
+    logging: *default-logging
     command:
       [
         "redis-server",
