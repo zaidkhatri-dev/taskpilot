@@ -2,6 +2,7 @@
 
 import { clientConfig } from "@/client-config";
 import type {
+  CheckUsernameAvailabilityResponse,
   GetMeResponse,
   GetWorkspaceInvitationsResponse,
 } from "@repo/shared/contracts/response/user";
@@ -33,6 +34,27 @@ export async function getWorkspaceInvitations() {
     );
 
     const result: GetWorkspaceInvitationsResponse = await response.json();
+    return result;
+  } catch {
+    throw new Error("Network error, please try again later");
+  }
+}
+
+export async function checkUsernameAvailability(username: string) {
+  try {
+    const searchParams = new URLSearchParams();
+    if (username) searchParams.set("username", username);
+
+    const query = searchParams.toString();
+    const url = `${clientConfig.API_PROXY_URL}/users/username/check${query ? `?${query}` : ""}`;
+
+    const response = await fetch(url, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    });
+
+    const result: CheckUsernameAvailabilityResponse = await response.json();
     return result;
   } catch {
     throw new Error("Network error, please try again later");

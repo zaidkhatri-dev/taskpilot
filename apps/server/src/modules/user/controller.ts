@@ -93,16 +93,16 @@ export const checkUsernameAvailabilityController = async (
   next: NextFunction,
 ) => {
   try {
-    const { username } = req.body as GetTypeFromSchema<
+    const { username } = req.query as unknown as GetTypeFromSchema<
       typeof checkUsernameAvailabilitySchema
     >;
 
-    const user = await checkUsernameAvailabilityService(username);
+    const isAvailable = await checkUsernameAvailabilityService(username);
 
     const response: CheckUsernameAvailabilityResponse = {
       success: true,
       message: "Username is available",
-      data: { username: user.username },
+      data: { isAvailable },
     };
 
     res.status(200).json(response);

@@ -45,5 +45,7 @@ export const queryKeys = {
   users: {
     me: ["users", "me"] as const,
     invitations: ["users", "me", "invitations"] as const,
+    usernameAvailability: (username: string) =>
+      ["users", "username-availability", username] as const,
   },
 };

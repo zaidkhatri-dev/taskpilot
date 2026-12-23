@@ -46,10 +46,10 @@ export const checkUsernameAvailabilityService = async (username: string) => {
   const user = await getUserByUsername(username);
 
   if (!user) {
-    throw new AppError(`Username ${username} is not available`, 400);
+    return true;
   }
 
-  return user;
+  return false;
 };
 
 export const updateMeService = async (
