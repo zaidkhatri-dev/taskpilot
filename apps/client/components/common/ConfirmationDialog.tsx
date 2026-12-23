@@ -56,7 +56,9 @@ export function ConfirmationDialog({
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
-        <div className="text-sm text-muted-foreground">{children}</div>
+        <div className="min-w-0 max-h-60 overflow-y-auto text-sm text-muted-foreground [overflow-wrap:anywhere]">
+          {children}
+        </div>
         <DialogFooter>
           <DialogClose render={<Button variant="outline">Cancel</Button>} />
           <Button
