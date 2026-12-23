@@ -148,7 +148,7 @@ describe("board services", () => {
 
   describe("updateBoardService", () => {
     test("throws 404 AppError when board does not exist", async () => {
-      resolves(mockGetBoard, null);
+      resolves(mockGetBoard, undefined);
 
       await expectAppError(
         () => updateBoardService(BOARD_ID, WS, { name: "New Name" }),
@@ -173,7 +173,7 @@ describe("board services", () => {
 
     test("throws 404 AppError when updateBoard returns null", async () => {
       resolves(mockGetBoard, makeBoard());
-      resolves(mockUpdateBoard, null);
+      resolves(mockUpdateBoard, undefined);
 
       await expectAppError(
         () => updateBoardService(BOARD_ID, WS, { name: "New" }),
@@ -201,7 +201,7 @@ describe("board services", () => {
 
   describe("deleteBoardService", () => {
     test("throws 404 AppError when board does not exist", async () => {
-      resolves(mockDeleteBoard, null);
+      resolves(mockDeleteBoard, undefined);
 
       await expectAppError(
         () => deleteBoardService(BOARD_ID, WS),

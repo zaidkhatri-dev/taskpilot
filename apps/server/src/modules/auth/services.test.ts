@@ -79,7 +79,7 @@ describe("auth services", () => {
 
   describe("generateMagicLinkService", () => {
     test("stores payload with count 1 and enqueues email when no existing key", async () => {
-      resolves(mockGetHValue, null);
+      resolves(mockGetHValue, {});
       resolves(mockSetHValue, undefined);
       resolves(emailQueue.mockEmailAdd, undefined);
 
@@ -142,7 +142,7 @@ describe("auth services", () => {
     test("creates user and returns isOnboarded: false when user does not exist", async () => {
       const email = "new@example.com";
       resolves(mockGetHValueByToken, makeMagicLinkEntry(email));
-      resolves(mockGetUserByEmail, null);
+      resolves(mockGetUserByEmail, undefined);
       resolves(mockCreateUser, { userId: "user-1", email });
       resolves(mockDelKey, undefined);
 

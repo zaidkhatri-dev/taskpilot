@@ -90,7 +90,7 @@ describe("section services", () => {
 
   describe("updateSectionService", () => {
     test("throws 404 AppError when section does not exist", async () => {
-      resolves(mockGetSection, null);
+      resolves(mockGetSection, undefined);
 
       await expectAppError(
         () => updateSectionService(SECTION_ID, "In Progress", WS),
@@ -114,7 +114,7 @@ describe("section services", () => {
 
     test("throws 404 AppError when updateSection returns null", async () => {
       resolves(mockGetSection, makeSection());
-      resolves(mockUpdateSection, null);
+      resolves(mockUpdateSection, undefined);
 
       await expectAppError(
         () => updateSectionService(SECTION_ID, "In Progress", WS),
@@ -141,7 +141,11 @@ describe("section services", () => {
 
   describe("moveSectionService", () => {
     test("throws 404 AppError when section is not found", async () => {
-      resolves(mockMoveSection, null);
+      resolves(mockMoveSection, {
+        ok: false,
+        status: 404,
+        message: "Section not found",
+      });
 
       await expectAppError(
         () => moveSectionService(SECTION_ID, null, "sec-2", WS),
@@ -182,7 +186,7 @@ describe("section services", () => {
 
   describe("deleteSectionService", () => {
     test("throws 404 AppError when section does not exist", async () => {
-      resolves(mockDeleteSection, null);
+      resolves(mockDeleteSection, undefined);
 
       await expectAppError(
         () => deleteSectionService(SECTION_ID, WS),
@@ -193,7 +197,7 @@ describe("section services", () => {
     });
 
     test("resolves when section is deleted", async () => {
-      resolves(mockDeleteSection, makeSection());
+      resolves(mockDeleteSection, { id: SECTION_ID });
 
       await expect(
         deleteSectionService(SECTION_ID, WS),

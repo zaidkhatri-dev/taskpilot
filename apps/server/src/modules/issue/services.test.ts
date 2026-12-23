@@ -123,7 +123,7 @@ describe("issue services", () => {
     };
 
     test("throws 400 AppError when assignedToId is not a member of the workspace", async () => {
-      resolves(mockGetUserWorkspaceMembershipFromIds, null);
+      resolves(mockGetUserWorkspaceMembershipFromIds, undefined);
 
       await expectAppError(
         () => createIssueService({ ...baseParams, assignedToId: ASSIGNEE_ID }),
@@ -156,7 +156,11 @@ describe("issue services", () => {
 
     test("creates and returns issue when assigned user is a workspace member", async () => {
       const created = makeIssue({ assignedToId: "user-2" });
-      resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
+      resolves(mockGetUserWorkspaceMembershipFromIds, {
+        userId: ASSIGNEE_ID,
+        workspaceId: WS,
+        role: "member",
+      });
       resolves(mockCreateIssue, created);
 
       const params = { ...baseParams, assignedToId: "user-2" };
@@ -173,7 +177,7 @@ describe("issue services", () => {
 
   describe("getIssueService", () => {
     test("throws 404 AppError when issue is not found", async () => {
-      resolves(mockGetIssue, null);
+      resolves(mockGetIssue, undefined);
 
       await expectAppError(
         () => getIssueService(ISSUE_ID, WS),
@@ -196,7 +200,7 @@ describe("issue services", () => {
 
   describe("assignIssueService", () => {
     test("throws 404 AppError when issue is not found", async () => {
-      resolves(mockGetIssueById, null);
+      resolves(mockGetIssueById, undefined);
 
       await expectAppError(
         () => assignIssueService(ISSUE_ID, WS, ASSIGNEE_ID, USER_ID, "admin"),
@@ -209,7 +213,7 @@ describe("issue services", () => {
 
     test("throws 400 AppError when assigned user is not a workspace member", async () => {
       resolves(mockGetIssueById, makeIssue());
-      resolves(mockGetUserWorkspaceMembershipFromIds, null);
+      resolves(mockGetUserWorkspaceMembershipFromIds, undefined);
 
       await expectAppError(
         () => assignIssueService(ISSUE_ID, WS, ASSIGNEE_ID, USER_ID, "admin"),
@@ -226,7 +230,11 @@ describe("issue services", () => {
     test("returns existing issue without updating when assignment is a no-op", async () => {
       const existing = makeIssue({ assignedToId: "user-2" });
       resolves(mockGetIssueById, existing);
-      resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
+      resolves(mockGetUserWorkspaceMembershipFromIds, {
+        userId: ASSIGNEE_ID,
+        workspaceId: WS,
+        role: "member",
+      });
 
       const result = await assignIssueService(
         ISSUE_ID,
@@ -242,7 +250,11 @@ describe("issue services", () => {
 
     test("throws 403 AppError when user is not allowed to perform assignment", async () => {
       resolves(mockGetIssueById, makeIssue({ createdById: OTHER_USER_ID }));
-      resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
+      resolves(mockGetUserWorkspaceMembershipFromIds, {
+        userId: ASSIGNEE_ID,
+        workspaceId: WS,
+        role: "member",
+      });
 
       await expectAppError(
         () => assignIssueService(ISSUE_ID, WS, ASSIGNEE_ID, USER_ID, "member"),
@@ -254,8 +266,12 @@ describe("issue services", () => {
 
     test("throws 409 AppError when optimistic update returns null", async () => {
       resolves(mockGetIssueById, makeIssue());
-      resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
-      resolves(mockUpdateIssueAssignee, null);
+      resolves(mockGetUserWorkspaceMembershipFromIds, {
+        userId: ASSIGNEE_ID,
+        workspaceId: WS,
+        role: "member",
+      });
+      resolves(mockUpdateIssueAssignee, undefined);
 
       await expectAppError(
         () => assignIssueService(ISSUE_ID, WS, ASSIGNEE_ID, USER_ID, "admin"),
@@ -267,7 +283,11 @@ describe("issue services", () => {
     test("assigns issue and returns updated issue when allowed", async () => {
       const updated = makeIssue({ assignedToId: "user-2" });
       resolves(mockGetIssueById, makeIssue());
-      resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
+      resolves(mockGetUserWorkspaceMembershipFromIds, {
+        userId: ASSIGNEE_ID,
+        workspaceId: WS,
+        role: "member",
+      });
       resolves(mockUpdateIssueAssignee, updated);
 
       const result = await assignIssueService(
@@ -315,7 +335,7 @@ describe("issue services", () => {
 
   describe("updateIssueService", () => {
     test("throws 404 AppError when issue is not found", async () => {
-      resolves(mockGetIssueById, null);
+      resolves(mockGetIssueById, undefined);
 
       await expectAppError(
         () => updateIssueService(ISSUE_ID, WS, USER_ID, "admin", "New title"),
@@ -357,7 +377,7 @@ describe("issue services", () => {
 
     test("throws 404 AppError when updateIssue returns null", async () => {
       resolves(mockGetIssueById, makeIssue({ title: "Old" }));
-      resolves(mockUpdateIssue, null);
+      resolves(mockUpdateIssue, undefined);
 
       await expectAppError(
         () => updateIssueService(ISSUE_ID, WS, USER_ID, "member", "New"),
@@ -409,7 +429,7 @@ describe("issue services", () => {
 
   describe("moveIssueService", () => {
     test("throws 404 AppError when issue is not found", async () => {
-      resolves(mockGetIssueById, null);
+      resolves(mockGetIssueById, undefined);
 
       await expectAppError(
         () =>
@@ -443,7 +463,11 @@ describe("issue services", () => {
 
     test("throws 404 AppError when section is not found", async () => {
       resolves(mockGetIssueById, makeIssue());
-      resolves(mockMoveIssue, null);
+      resolves(mockMoveIssue, {
+        ok: false,
+        status: 404,
+        message: "Section not found",
+      });
 
       await expectAppError(
         () =>
@@ -550,7 +574,7 @@ describe("issue services", () => {
 
   describe("deleteIssueService", () => {
     test("throws 404 AppError when issue is not found", async () => {
-      resolves(mockGetIssueById, null);
+      resolves(mockGetIssueById, undefined);
 
       await expectAppError(
         () => deleteIssueService(ISSUE_ID, WS, USER_ID, "admin"),
@@ -574,7 +598,7 @@ describe("issue services", () => {
 
     test("throws 404 AppError when deleteIssue returns null", async () => {
       resolves(mockGetIssueById, makeIssue());
-      resolves(mockDeleteIssue, null);
+      resolves(mockDeleteIssue, undefined);
 
       await expectAppError(
         () => deleteIssueService(ISSUE_ID, WS, USER_ID, "member"),
@@ -585,7 +609,7 @@ describe("issue services", () => {
 
     test("lets a member delete their own issue", async () => {
       resolves(mockGetIssueById, makeIssue());
-      resolves(mockDeleteIssue, makeIssue());
+      resolves(mockDeleteIssue, { id: ISSUE_ID });
 
       await expect(
         deleteIssueService(ISSUE_ID, WS, "user-1", "member"),
@@ -595,7 +619,7 @@ describe("issue services", () => {
 
     test("resolves when issue is deleted by an authorized non-creator", async () => {
       resolves(mockGetIssueById, makeIssue({ createdById: "other-user" }));
-      resolves(mockDeleteIssue, makeIssue());
+      resolves(mockDeleteIssue, { id: ISSUE_ID });
 
       await expect(
         deleteIssueService(ISSUE_ID, WS, "owner-1", "owner"),

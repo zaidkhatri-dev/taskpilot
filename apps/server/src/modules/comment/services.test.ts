@@ -64,7 +64,7 @@ describe("comment services", () => {
 
   describe("addCommentService", () => {
     test("throws 404 AppError when issue is not found", async () => {
-      resolves(mockGetIssueById, null);
+      resolves(mockGetIssueById, undefined);
 
       await expectAppError(
         () => addCommentService(ISSUE_ID, "Hello", USER_ID, WS),
@@ -77,7 +77,7 @@ describe("comment services", () => {
 
     test("throws 404 AppError when addComment returns null", async () => {
       resolves(mockGetIssueById, makeIssue());
-      resolves(mockAddComment, null);
+      resolves(mockAddComment, undefined);
 
       await expectAppError(
         () => addCommentService(ISSUE_ID, "Hello", USER_ID, WS),
@@ -102,7 +102,7 @@ describe("comment services", () => {
 
   describe("updateCommentService", () => {
     test("throws 404 AppError when comment does not exist", async () => {
-      resolves(mockGetCommentById, null);
+      resolves(mockGetCommentById, undefined);
 
       await expectAppError(
         () => updateCommentService(COMMENT_ID, "Updated", USER_ID, WS),
@@ -145,7 +145,7 @@ describe("comment services", () => {
 
     test("throws 404 AppError when updateComment returns null", async () => {
       resolves(mockGetCommentById, makeComment({ content: "Old" }));
-      resolves(mockUpdateComment, null);
+      resolves(mockUpdateComment, undefined);
 
       await expectAppError(
         () => updateCommentService(COMMENT_ID, "New", USER_ID, WS),
@@ -168,7 +168,7 @@ describe("comment services", () => {
 
   describe("deleteCommentService", () => {
     test("throws 404 AppError when comment does not exist", async () => {
-      resolves(mockGetCommentById, null);
+      resolves(mockGetCommentById, undefined);
 
       await expectAppError(
         () => deleteCommentService(COMMENT_ID, USER_ID, "member", WS),
@@ -195,7 +195,7 @@ describe("comment services", () => {
 
     test("throws 404 AppError when deleteComment returns null", async () => {
       resolves(mockGetCommentById, makeComment());
-      resolves(mockDeleteComment, null);
+      resolves(mockDeleteComment, undefined);
 
       await expectAppError(
         () => deleteCommentService(COMMENT_ID, USER_ID, "member", WS),
@@ -206,7 +206,7 @@ describe("comment services", () => {
 
     test("lets a member delete their own comment", async () => {
       resolves(mockGetCommentById, makeComment());
-      resolves(mockDeleteComment, makeComment());
+      resolves(mockDeleteComment, { id: COMMENT_ID });
 
       await expect(
         deleteCommentService(COMMENT_ID, USER_ID, "member", WS),
@@ -219,7 +219,7 @@ describe("comment services", () => {
         mockGetCommentById,
         makeComment({ commentedById: "other-user" }),
       );
-      resolves(mockDeleteComment, makeComment());
+      resolves(mockDeleteComment, { id: COMMENT_ID });
 
       await expect(
         deleteCommentService(COMMENT_ID, "admin-1", "admin", WS),

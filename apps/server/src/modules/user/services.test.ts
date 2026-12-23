@@ -67,7 +67,7 @@ describe("user services", () => {
 
   describe("onboardingService", () => {
     test("throws 400 AppError when onboardUser returns null", async () => {
-      resolves(mockOnboardUser, null);
+      resolves(mockOnboardUser, undefined);
 
       await expectAppError(
         () => onboardingService(...ONBOARDING_ARGS),
@@ -114,7 +114,7 @@ describe("user services", () => {
 
   describe("updateMeService", () => {
     test("throws 404 AppError when user is not found", async () => {
-      resolves(mockGetUserById, null);
+      resolves(mockGetUserById, undefined);
 
       await expectAppError(
         () => updateMeService(USER_ID, "newname"),
@@ -142,7 +142,7 @@ describe("user services", () => {
 
     test("throws 404 AppError when updateUser returns null", async () => {
       resolves(mockGetUserById, makeUser({ avatarId: "avatar-1" }));
-      resolves(mockUpdateUser, null);
+      resolves(mockUpdateUser, undefined);
 
       await expectAppError(
         () => updateMeService(USER_ID, "newname"),
