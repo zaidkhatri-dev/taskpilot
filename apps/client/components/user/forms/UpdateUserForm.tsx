@@ -30,10 +30,16 @@ export function UpdateUserForm() {
 
   const [state, formAction, isPending] = useActionState(updateUser, null);
 
-  const [selectedAvatar, setSelectedAvatar] = useState<string>("");
-  const [firstName, setFirstName] = useState<string>("");
-  const [lastName, setLastName] = useState<string>("");
-  const [username, setUsername] = useState<string>("");
+  const [selectedAvatar, setSelectedAvatar] = useState<string>(
+    () => user?.avatarId ?? "avatar_01",
+  );
+  const [firstName, setFirstName] = useState<string>(() =>
+    formatName(user?.firstName),
+  );
+  const [lastName, setLastName] = useState<string>(() =>
+    formatName(user?.lastName),
+  );
+  const [username, setUsername] = useState<string>(() => user?.username ?? "");
 
   const [prevUser, setPrevUser] = useState(user);
 
