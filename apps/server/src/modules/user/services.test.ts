@@ -9,18 +9,21 @@ const mockGetUserById = mock();
 const mockOnboardUser = mock();
 const mockUpdateUser = mock();
 const mockGetWorkspaceInvitations = mock();
+const mockGetUserByUsername = mock();
 
 const allMocks = [
   mockGetUserById,
   mockOnboardUser,
   mockUpdateUser,
   mockGetWorkspaceInvitations,
+  mockGetUserByUsername,
 ];
 
 void mock.module("@/modules/user/repository.js", () => ({
   getUserById: mockGetUserById,
   onboardUser: mockOnboardUser,
   updateUser: mockUpdateUser,
+  getUserByUsername: mockGetUserByUsername,
 }));
 
 const actualMembershipRepo = await import("@/modules/membership/repository.js");
@@ -30,7 +33,8 @@ void mock.module("@/modules/membership/repository.js", () => ({
   getWorkspaceInvitations: mockGetWorkspaceInvitations,
 }));
 
-const { onboardingService, updateMeService } = await import("./services.js");
+const { onboardingService, updateMeService, checkUsernameAvailabilityService } =
+  await import("./services.js");
 
 // ---------- helpers & fixtures ----------
 
@@ -82,6 +86,29 @@ describe("user services", () => {
       const result = await onboardingService(...ONBOARDING_ARGS);
 
       expect(result).toEqual(sessionData);
+    });
+  });
+
+  describe("checkUsernameAvailabilityService", () => {
+    it("returns true when username is available", async () => {
+      resolves(mockGetUserByUsername, undefined);
+
+      const result = await checkUsernameAvailabilityService("jdoe");
+
+      expect(result).toBe(true);
+    });
+
+    it("returns false when username is taken", async () => {
+      const user = makeUser();
+
+      resolves(mockGetUserByUsername, {
+        id: user.id,
+        username: user.username,
+      });
+
+      const result = await checkUsernameAvailabilityService("jdoe");
+
+      expect(result).toBe(false);
     });
   });
 
