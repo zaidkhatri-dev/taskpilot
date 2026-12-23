@@ -14,6 +14,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { useActionState, useEffect, useRef, useState } from "react";
 import AvatarDialog from "@/components/auth/AvatarDialog";
+import { UsernameField } from "@/components/auth/forms/UsernameField";
 import { getFieldError } from "@/lib/utils/form";
 import { completeOnboarding } from "@/lib/actions/user";
 import { toast } from "@/components/ui/toast";
@@ -164,32 +165,12 @@ export default function OnboardingForm() {
             </Field>
           </div>
 
-          <Field data-invalid={!!usernameError}>
-            <FieldLabel htmlFor="username">Username</FieldLabel>
-            <Input
-              type="text"
-              name="username"
-              id="username"
-              required
-              autoComplete="off"
-              defaultValue={
-                state?.values?.username ? String(state.values.username) : ""
-              }
-              aria-invalid={!!usernameError}
-              aria-describedby={
-                usernameError ? "username-error" : "username-desc"
-              }
-            />
-            <div className="min-h-6">
-              {usernameError ? (
-                <FieldError id="username-error">{usernameError}</FieldError>
-              ) : (
-                <FieldDescription id="username-desc">
-                  Choose a unique username
-                </FieldDescription>
-              )}
-            </div>
-          </Field>
+          <UsernameField
+            defaultValue={
+              state?.values?.username ? String(state.values.username) : ""
+            }
+            error={usernameError}
+          />
           <Button type="submit" className="w-full" disabled={isPending}>
             {isPending && <Spinner data-icon="inline-start" />}
             {isPending ? "Creating Account..." : "Create Account"}

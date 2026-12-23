@@ -16,7 +16,7 @@ export interface WorkspaceInvitation {
 }
 
 export interface UsernameAvailability {
-  username: string | null;
+  isAvailable: boolean;
 }
 
 export type GetMeResponse = ApiResponse<UserProfile> | EmptyResponse;

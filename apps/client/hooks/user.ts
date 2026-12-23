@@ -2,7 +2,11 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import { getMe, getWorkspaceInvitations } from "@/lib/services/user";
+import {
+  checkUsernameAvailability,
+  getMe,
+  getWorkspaceInvitations,
+} from "@/lib/services/user";
 import { queryKeys } from "@/hooks/keys";
 
 export function useMe() {
@@ -38,5 +42,26 @@ export function useWorkspaceInvitations() {
 
       return result.data;
     },
+  });
+}
+
+export function useCheckUsernameAvailability(
+  username: string,
+  enabled: boolean = true,
+) {
+  return useQuery({
+    queryKey: queryKeys.users.usernameAvailability(username),
+
+    queryFn: async () => {
+      const result = await checkUsernameAvailability(username);
+
+      if (!result.success) {
+        throw new Error(result.message);
+      }
+
+      return result.data;
+    },
+
+    enabled: Boolean(username) && enabled,
   });
 }
