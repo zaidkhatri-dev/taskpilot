@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import SignInForm from "@/components/auth/forms/SignInForm";
+
+export const metadata: Metadata = {
+  title: "Sign In",
+};
 import GuestRoute from "@/components/auth/guards/GuestRoute";
 import Image from "next/image";
 

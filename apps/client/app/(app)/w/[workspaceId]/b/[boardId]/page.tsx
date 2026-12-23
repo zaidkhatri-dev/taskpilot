@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { use } from "react";
+
+export const metadata: Metadata = {
+  title: "Board",
+};
 import { BoardView } from "@/components/board/BoardView";
 
 interface BoardPageProps {

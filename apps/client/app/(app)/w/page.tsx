@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
+
+export const metadata: Metadata = {
+  title: "Workspaces",
+};
 import { redirect } from "next/navigation";
 
 import NoWorkspace from "@/components/workspace/NoWorkspace";

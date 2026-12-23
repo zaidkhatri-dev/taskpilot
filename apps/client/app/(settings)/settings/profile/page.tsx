@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { UpdateUserForm } from "@/components/user/forms/UpdateUserForm";
+
+export const metadata: Metadata = {
+  title: "Profile",
+};
 
 function RoutePage() {
   return (

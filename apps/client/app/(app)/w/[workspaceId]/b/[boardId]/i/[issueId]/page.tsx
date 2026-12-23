@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { use } from "react";
+
+export const metadata: Metadata = {
+  title: "Issue",
+};
 import { IssueDetailView } from "@/components/issue/IssueDetailView";
 
 interface IssuePageProps {

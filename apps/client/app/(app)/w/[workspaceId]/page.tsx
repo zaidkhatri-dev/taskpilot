@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { use } from "react";
+
+export const metadata: Metadata = {
+  title: "Boards",
+};
 import { BoardsList } from "@/components/board/BoardsList";
 
 interface WorkspaceBoardsPageProps {

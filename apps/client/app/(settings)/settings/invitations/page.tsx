@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { InvitationsList } from "@/components/workspace/InvitationsList";
+
+export const metadata: Metadata = {
+  title: "Invitations",
+};
 
 function RoutePage() {
   return (

@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import OnboardingForm from "@/components/auth/forms/OnboardingForm";
+
+export const metadata: Metadata = {
+  title: "Onboarding",
+};
 import ProtectedRoute from "@/components/auth/guards/ProtectedRoute";
 
 export default function OnboardingPage() {

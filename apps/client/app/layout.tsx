@@ -20,10 +20,10 @@ export const metadata: Metadata = {
    */
   title: {
     template: "%s | TaskPilot",
-    default: "TaskPilot - Task management for modern teams",
+    default: "TaskPilot - Multi-user, multi-workspace Kanban project management",
   },
   description:
-    "TaskPilot helps modern teams manage tasks, projects, and priorities in one place.",
+    "TaskPilot is a multi-user, multi-workspace Kanban board project management app with issue tracking, team collaboration, and role-based workspaces.",
 
   /**
    * OpenGraph — controls the link preview card on Slack, LinkedIn, iMessage, etc.
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "TaskPilot",
     description:
-      "TaskPilot helps modern teams manage tasks, projects, and priorities in one place.",
+      "TaskPilot is a multi-user, multi-workspace Kanban board project management app with issue tracking, team collaboration, and role-based workspaces.",
     siteName: "TaskPilot",
     locale: "en_US",
     type: "website",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TaskPilot",
     description:
-      "TaskPilot helps modern teams manage tasks, projects, and priorities in one place.",
+      "TaskPilot is a multi-user, multi-workspace Kanban board project management app with issue tracking, team collaboration, and role-based workspaces.",
     images: ["/banner.webp"],
   },
 

@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { use } from "react";
+
+export const metadata: Metadata = {
+  title: "Workspace Settings",
+};
 import { WorkspaceSettings } from "@/components/workspace/WorkspaceSettings";
 
 interface SettingsPageProps {
