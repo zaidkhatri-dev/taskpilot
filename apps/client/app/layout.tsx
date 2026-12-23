@@ -38,8 +38,8 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo.webp",
-        alt: "TaskPilot Logo",
+        url: "/banner.webp",
+        alt: "TaskPilot Banner",
       },
     ],
   },
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: "TaskPilot",
     description:
       "TaskPilot helps modern teams manage tasks, projects, and priorities in one place.",
-    images: ["/logo.webp"],
+    images: ["/banner.webp"],
   },
 
   /**
@@ -75,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ScrollArea className="h-full w-full">{children}</ScrollArea>
           <Toaster timeout={3000} />
         </QueryProvider>
+        <Analytics />
       </body>
     </html>
   );
