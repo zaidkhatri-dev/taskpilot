@@ -1,9 +1,4 @@
-export interface WorkspaceUsersParams {
-  status?: "accepted" | "pending";
-  page?: number;
-  limit?: number;
-  name?: string;
-}
+import type { GetWorkspaceUsersParams } from "@/types/user";
 
 export const queryKeys = {
   session: ["session"] as const,
@@ -16,7 +11,7 @@ export const queryKeys = {
       ["workspaces", workspaceId, "users"] as const,
     allUsers: (workspaceId: string, name?: string) =>
       ["workspaces", workspaceId, "all-users", name ?? ""] as const,
-    users: (workspaceId: string, params?: WorkspaceUsersParams) =>
+    users: (workspaceId: string, params?: GetWorkspaceUsersParams) =>
       [
         "workspaces",
         workspaceId,

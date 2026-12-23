@@ -14,7 +14,7 @@ import {
   transferWorkspaceOwnership,
 } from "@/lib/services/workspace";
 import { queryKeys } from "@/hooks/keys";
-import type { WorkspaceUsersParams } from "@/hooks/keys";
+import type { GetWorkspaceUsersParams } from "@/types/user";
 import {
   checkPermission,
   checkTargetPermission,
@@ -46,7 +46,7 @@ export function useWorkspaces() {
 
 export function useWorkspaceUsers(
   workspaceId: string,
-  params?: WorkspaceUsersParams,
+  params?: GetWorkspaceUsersParams,
 ) {
   return useQuery({
     queryKey: queryKeys.workspaces.users(workspaceId, params),

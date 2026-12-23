@@ -1,4 +1,4 @@
-import { describe, it, expect, mock, beforeEach } from "bun:test";
+import { describe, test, expect, mock, beforeEach } from "bun:test";
 import {
   expectAppError,
   resetMocks,
@@ -66,8 +66,8 @@ describe("user services", () => {
   });
 
   describe("onboardingService", () => {
-    it("throws 400 AppError when onboardUser returns null", async () => {
-      resolves(mockOnboardUser, null);
+    test("throws 400 AppError when onboardUser returns null", async () => {
+      resolves(mockOnboardUser, undefined);
 
       await expectAppError(
         () => onboardingService(...ONBOARDING_ARGS),
@@ -76,7 +76,7 @@ describe("user services", () => {
       );
     });
 
-    it("returns sessionData when onboarding succeeds", async () => {
+    test("returns sessionData when onboarding succeeds", async () => {
       const sessionData = {
         userId: USER_ID,
         email: "jane@example.com",
@@ -90,7 +90,7 @@ describe("user services", () => {
   });
 
   describe("checkUsernameAvailabilityService", () => {
-    it("returns true when username is available", async () => {
+    test("returns true when username is available", async () => {
       resolves(mockGetUserByUsername, undefined);
 
       const result = await checkUsernameAvailabilityService("jdoe");
@@ -98,7 +98,7 @@ describe("user services", () => {
       expect(result).toBe(true);
     });
 
-    it("returns false when username is taken", async () => {
+    test("returns false when username is taken", async () => {
       const user = makeUser();
 
       resolves(mockGetUserByUsername, {
@@ -113,8 +113,8 @@ describe("user services", () => {
   });
 
   describe("updateMeService", () => {
-    it("throws 404 AppError when user is not found", async () => {
-      resolves(mockGetUserById, null);
+    test("throws 404 AppError when user is not found", async () => {
+      resolves(mockGetUserById, undefined);
 
       await expectAppError(
         () => updateMeService(USER_ID, "newname"),
@@ -124,7 +124,7 @@ describe("user services", () => {
       expect(mockUpdateUser).not.toHaveBeenCalled();
     });
 
-    it("returns existing user without updating when fields are unchanged", async () => {
+    test("returns existing user without updating when fields are unchanged", async () => {
       const existing = makeUser();
       resolves(mockGetUserById, existing);
 
@@ -140,9 +140,9 @@ describe("user services", () => {
       expect(mockUpdateUser).not.toHaveBeenCalled();
     });
 
-    it("throws 404 AppError when updateUser returns null", async () => {
+    test("throws 404 AppError when updateUser returns null", async () => {
       resolves(mockGetUserById, makeUser({ avatarId: "avatar-1" }));
-      resolves(mockUpdateUser, null);
+      resolves(mockUpdateUser, undefined);
 
       await expectAppError(
         () => updateMeService(USER_ID, "newname"),
@@ -151,7 +151,7 @@ describe("user services", () => {
       );
     });
 
-    it("updates and returns user when fields changed", async () => {
+    test("updates and returns user when fields changed", async () => {
       const updated = makeUser({ username: "newname" });
       resolves(mockGetUserById, makeUser({ avatarId: "avatar-1" }));
       resolves(mockUpdateUser, updated);

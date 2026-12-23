@@ -1,4 +1,4 @@
-import { describe, it, expect, mock, beforeEach } from "bun:test";
+import { describe, test, expect, mock, beforeEach } from "bun:test";
 import {
   expectAppError,
   resetMocks,
@@ -66,7 +66,7 @@ describe("section services", () => {
   });
 
   describe("createSectionService", () => {
-    it("throws 404 AppError when board is not found", async () => {
+    test("throws 404 AppError when board is not found", async () => {
       resolves(mockCreateSection, null);
 
       await expectAppError(
@@ -77,7 +77,7 @@ describe("section services", () => {
       expect(mockCreateSection).toHaveBeenCalledWith(BOARD_ID, "Todo", WS);
     });
 
-    it("creates and returns section when board exists", async () => {
+    test("creates and returns section when board exists", async () => {
       const section = makeSection();
       resolves(mockCreateSection, section);
 
@@ -89,8 +89,8 @@ describe("section services", () => {
   });
 
   describe("updateSectionService", () => {
-    it("throws 404 AppError when section does not exist", async () => {
-      resolves(mockGetSection, null);
+    test("throws 404 AppError when section does not exist", async () => {
+      resolves(mockGetSection, undefined);
 
       await expectAppError(
         () => updateSectionService(SECTION_ID, "In Progress", WS),
@@ -101,7 +101,7 @@ describe("section services", () => {
       expect(mockUpdateSection).not.toHaveBeenCalled();
     });
 
-    it("returns existing section without updating when title is unchanged", async () => {
+    test("returns existing section without updating when title is unchanged", async () => {
       const existing = makeSection({ title: "Todo" });
       resolves(mockGetSection, existing);
 
@@ -112,9 +112,9 @@ describe("section services", () => {
       expect(mockUpdateSection).not.toHaveBeenCalled();
     });
 
-    it("throws 404 AppError when updateSection returns null", async () => {
+    test("throws 404 AppError when updateSection returns null", async () => {
       resolves(mockGetSection, makeSection());
-      resolves(mockUpdateSection, null);
+      resolves(mockUpdateSection, undefined);
 
       await expectAppError(
         () => updateSectionService(SECTION_ID, "In Progress", WS),
@@ -123,7 +123,7 @@ describe("section services", () => {
       );
     });
 
-    it("updates and returns section when title changed", async () => {
+    test("updates and returns section when title changed", async () => {
       const updated = makeSection({ title: "In Progress" });
       resolves(mockGetSection, makeSection({ title: "Todo" }));
       resolves(mockUpdateSection, updated);
@@ -140,8 +140,12 @@ describe("section services", () => {
   });
 
   describe("moveSectionService", () => {
-    it("throws 404 AppError when section is not found", async () => {
-      resolves(mockMoveSection, null);
+    test("throws 404 AppError when section is not found", async () => {
+      resolves(mockMoveSection, {
+        ok: false,
+        status: 404,
+        message: "Section not found",
+      });
 
       await expectAppError(
         () => moveSectionService(SECTION_ID, null, "sec-2", WS),
@@ -150,7 +154,7 @@ describe("section services", () => {
       );
     });
 
-    it("throws AppError with repository status and message when move fails", async () => {
+    test("throws AppError with repository status and message when move fails", async () => {
       resolves(mockMoveSection, {
         ok: false,
         message: "Invalid target position",
@@ -164,7 +168,7 @@ describe("section services", () => {
       );
     });
 
-    it("returns moved section data when move succeeds", async () => {
+    test("returns moved section data when move succeeds", async () => {
       const movedData = makeSection({ position: "a1" });
       resolves(mockMoveSection, { ok: true, data: movedData });
 
@@ -181,8 +185,8 @@ describe("section services", () => {
   });
 
   describe("deleteSectionService", () => {
-    it("throws 404 AppError when section does not exist", async () => {
-      resolves(mockDeleteSection, null);
+    test("throws 404 AppError when section does not exist", async () => {
+      resolves(mockDeleteSection, undefined);
 
       await expectAppError(
         () => deleteSectionService(SECTION_ID, WS),
@@ -192,8 +196,8 @@ describe("section services", () => {
       expect(mockDeleteSection).toHaveBeenCalledWith(SECTION_ID, WS);
     });
 
-    it("resolves when section is deleted", async () => {
-      resolves(mockDeleteSection, makeSection());
+    test("resolves when section is deleted", async () => {
+      resolves(mockDeleteSection, { id: SECTION_ID });
 
       await expect(
         deleteSectionService(SECTION_ID, WS),
