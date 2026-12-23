@@ -1,11 +1,16 @@
 import { inputValidator } from "@/middlewares/input-validator/input-validator.js";
-import { onboardingSchema, updateMeSchema } from "@repo/validation/user";
+import {
+  onboardingSchema,
+  updateMeSchema,
+  checkUsernameAvailabilitySchema,
+} from "@repo/validation/user";
 import { Router } from "express";
 import {
   getMeController,
   onboardingController,
   updateMeController,
   getWorkspaceInvitationsController,
+  checkUsernameAvailabilityController,
 } from "./controller.js";
 import { requireOnboarding } from "@/middlewares/auth/auth.js";
 
@@ -19,15 +24,17 @@ router.post(
   onboardingController,
 );
 
+router.get(
+  "/username/check",
+  inputValidator({
+    query: checkUsernameAvailabilitySchema,
+  }),
+  checkUsernameAvailabilityController,
+);
+
 router.use(requireOnboarding);
 
 router.get("/me", getMeController);
-
-// router.post(
-//   "/username/check",
-//   inputValidator(checkUsernameAvailabilitySchema),
-//   checkUsernameAvailabilityController,
-// );
 
 router.patch(
   "/me",
