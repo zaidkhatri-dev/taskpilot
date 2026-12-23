@@ -1,4 +1,4 @@
-import { describe, it, expect, mock, beforeEach } from "bun:test";
+import { describe, test, expect, mock, beforeEach } from "bun:test";
 import { hashToken } from "@/utils/crypto/crypto.js";
 import { getMagicLinkKey } from "@/utils/redis/redis.js";
 import { serverConfig } from "@/config.js";
@@ -78,7 +78,7 @@ describe("auth services", () => {
   });
 
   describe("generateMagicLinkService", () => {
-    it("stores payload with count 1 and enqueues email when no existing key", async () => {
+    test("stores payload with count 1 and enqueues email when no existing key", async () => {
       resolves(mockGetHValue, null);
       resolves(mockSetHValue, undefined);
       resolves(emailQueue.mockEmailAdd, undefined);
@@ -98,7 +98,7 @@ describe("auth services", () => {
       });
     });
 
-    it("increments count when an existing magic link payload is found", async () => {
+    test("increments count when an existing magic link payload is found", async () => {
       resolves(mockGetHValue, { token: "old-hash", count: "2" });
       resolves(mockSetHValue, undefined);
       resolves(emailQueue.mockEmailAdd, undefined);
@@ -114,7 +114,7 @@ describe("auth services", () => {
   });
 
   describe("verifyMagicLinkService", () => {
-    it("throws 400 AppError when token is not found", async () => {
+    test("throws 400 AppError when token is not found", async () => {
       resolves(mockGetHValueByToken, null);
 
       await expectAppError(
@@ -125,7 +125,7 @@ describe("auth services", () => {
       expect(mockDelKey).not.toHaveBeenCalled();
     });
 
-    it("throws 400 AppError when stored token hash does not match", async () => {
+    test("throws 400 AppError when stored token hash does not match", async () => {
       resolves(
         mockGetHValueByToken,
         makeMagicLinkEntry(EMAIL, "different-hash"),
@@ -139,7 +139,7 @@ describe("auth services", () => {
       expect(mockDelKey).not.toHaveBeenCalled();
     });
 
-    it("creates user and returns isOnboarded: false when user does not exist", async () => {
+    test("creates user and returns isOnboarded: false when user does not exist", async () => {
       const email = "new@example.com";
       resolves(mockGetHValueByToken, makeMagicLinkEntry(email));
       resolves(mockGetUserByEmail, null);
@@ -158,7 +158,7 @@ describe("auth services", () => {
       });
     });
 
-    it("returns isOnboarded: false when existing user has no profile fields", async () => {
+    test("returns isOnboarded: false when existing user has no profile fields", async () => {
       const email = "existing@example.com";
       resolves(mockGetHValueByToken, makeMagicLinkEntry(email));
       resolves(mockGetUserByEmail, makeUser({ email }));
@@ -175,7 +175,7 @@ describe("auth services", () => {
       });
     });
 
-    it("returns isOnboarded: true when existing user has profile fields", async () => {
+    test("returns isOnboarded: true when existing user has profile fields", async () => {
       const email = "onboarded@example.com";
       resolves(mockGetHValueByToken, makeMagicLinkEntry(email));
       resolves(

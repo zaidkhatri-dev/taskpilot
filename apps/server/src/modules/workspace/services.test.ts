@@ -1,4 +1,4 @@
-import { describe, it, expect, mock, beforeEach } from "bun:test";
+import { describe, test, expect, mock, beforeEach } from "bun:test";
 import { TARGET_PERMISSIONS } from "@repo/shared/contracts/permissions/workspace";
 import {
   createMockEmailQueue,
@@ -126,7 +126,7 @@ describe("workspace services", () => {
   });
 
   describe("updateWorkspaceService", () => {
-    it("throws 404 AppError when workspace does not exist", async () => {
+    test("throws 404 AppError when workspace does not exist", async () => {
       resolves(mockUpdateWorkspace, null);
 
       await expectAppError(
@@ -136,7 +136,7 @@ describe("workspace services", () => {
       );
     });
 
-    it("returns updated workspace when found", async () => {
+    test("returns updated workspace when found", async () => {
       const updated = makeWorkspace({ name: "New Name" });
       resolves(mockUpdateWorkspace, updated);
 
@@ -147,7 +147,7 @@ describe("workspace services", () => {
   });
 
   describe("leaveWorkspaceService", () => {
-    it("throws 404 AppError when user is not in workspace", async () => {
+    test("throws 404 AppError when user is not in workspace", async () => {
       resolves(mockRemoveUserFromWorkspace, null);
 
       await expectAppError(
@@ -157,7 +157,7 @@ describe("workspace services", () => {
       );
     });
 
-    it("resolves when user leaves workspace", async () => {
+    test("resolves when user leaves workspace", async () => {
       resolves(mockRemoveUserFromWorkspace, { id: "mem-1" });
 
       await expect(leaveWorkspaceService(USER_ID, WS)).resolves.toBeUndefined();
@@ -166,7 +166,7 @@ describe("workspace services", () => {
   });
 
   describe("removeUserFromWorkspaceService", () => {
-    it("throws 404 AppError when target user is not in workspace", async () => {
+    test("throws 404 AppError when target user is not in workspace", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, null);
 
       await expectAppError(
@@ -176,7 +176,7 @@ describe("workspace services", () => {
       );
     });
 
-    it("throws 403 AppError when actor lacks permission to remove target role", async () => {
+    test("throws 403 AppError when actor lacks permission to remove target role", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, { role: "owner" });
 
       await expectAppError(
@@ -187,7 +187,7 @@ describe("workspace services", () => {
       expect(mockRemoveUserFromWorkspace).not.toHaveBeenCalled();
     });
 
-    it("throws 404 AppError when removeUserFromWorkspace returns null", async () => {
+    test("throws 404 AppError when removeUserFromWorkspace returns null", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
       resolves(mockRemoveUserFromWorkspace, null);
 
@@ -198,7 +198,7 @@ describe("workspace services", () => {
       );
     });
 
-    it("removes user when actor has permission", async () => {
+    test("removes user when actor has permission", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
       resolves(mockRemoveUserFromWorkspace, { id: "mem-2" });
 
@@ -213,7 +213,7 @@ describe("workspace services", () => {
   });
 
   describe("getWorkspaceUsersService", () => {
-    it("passes allowedRoles for the actor role to getWorkspaceUsers", async () => {
+    test("passes allowedRoles for the actor role to getWorkspaceUsers", async () => {
       const users = { users: [], page: 1, totalPages: 1 };
       resolves(mockGetWorkspaceUsers, users);
 
@@ -235,7 +235,7 @@ describe("workspace services", () => {
   });
 
   describe("workspaceInvitationService", () => {
-    it("throws 404 AppError when invitation is not found", async () => {
+    test("throws 404 AppError when invitation is not found", async () => {
       resolves(mockProcessWorkspaceInvitation, null);
 
       await expectAppError(
@@ -245,7 +245,7 @@ describe("workspace services", () => {
       );
     });
 
-    it("returns processed invitation when found", async () => {
+    test("returns processed invitation when found", async () => {
       const invitation = { id: "inv-1", status: "accepted" };
       resolves(mockProcessWorkspaceInvitation, invitation);
 
@@ -256,7 +256,7 @@ describe("workspace services", () => {
   });
 
   describe("inviteUserService", () => {
-    it("throws 403 AppError when actor lacks permission to invite role", async () => {
+    test("throws 403 AppError when actor lacks permission to invite role", async () => {
       await expectAppError(
         () =>
           inviteUserService(
@@ -272,7 +272,7 @@ describe("workspace services", () => {
       expect(mockGetWorkspaceById).not.toHaveBeenCalled();
     });
 
-    it("throws 404 AppError when workspace is not found", async () => {
+    test("throws 404 AppError when workspace is not found", async () => {
       resolves(mockGetWorkspaceById, null);
 
       await expectAppError(
@@ -289,7 +289,7 @@ describe("workspace services", () => {
       );
     });
 
-    it("throws 404 AppError when invited user is not found", async () => {
+    test("throws 404 AppError when invited user is not found", async () => {
       setupInviteLookupMocks({ invitedUser: null });
 
       await expectAppError(
@@ -306,7 +306,7 @@ describe("workspace services", () => {
       );
     });
 
-    it("throws 404 AppError when inviter is not found", async () => {
+    test("throws 404 AppError when inviter is not found", async () => {
       setupInviteLookupMocks({ inviter: null });
 
       await expectAppError(
@@ -323,7 +323,7 @@ describe("workspace services", () => {
       );
     });
 
-    it("throws 400 AppError when inviter invites themselves", async () => {
+    test("throws 400 AppError when inviter invites themselves", async () => {
       const self = makeUser({ id: USER_ID, email: "self@example.com" });
       setupInviteLookupMocks({ invitedUser: self, inviter: self });
 
@@ -336,7 +336,7 @@ describe("workspace services", () => {
       expect(mockInviteUser).not.toHaveBeenCalled();
     });
 
-    it("invites user and enqueues invitation email when valid", async () => {
+    test("invites user and enqueues invitation email when valid", async () => {
       const invitation = { id: "inv-1", role: "member" };
       setupInviteLookupMocks();
       resolves(mockInviteUser, invitation);
@@ -360,7 +360,7 @@ describe("workspace services", () => {
   });
 
   describe("changeUserRoleService", () => {
-    it("throws 404 AppError when target user is not in workspace", async () => {
+    test("throws 404 AppError when target user is not in workspace", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, null);
 
       await expectAppError(
@@ -370,7 +370,7 @@ describe("workspace services", () => {
       );
     });
 
-    it("throws 400 AppError when role change is invalid", async () => {
+    test("throws 400 AppError when role change is invalid", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, { role: "admin" });
 
       await expectAppError(
@@ -381,7 +381,7 @@ describe("workspace services", () => {
       expect(mockChangeUserRole).not.toHaveBeenCalled();
     });
 
-    it("changes role and returns roleChangeType when valid", async () => {
+    test("changes role and returns roleChangeType when valid", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
       resolves(mockChangeUserRole, undefined);
 
@@ -397,7 +397,7 @@ describe("workspace services", () => {
   });
 
   describe("transferOwnershipService", () => {
-    it("throws 404 AppError when target user is not in workspace", async () => {
+    test("throws 404 AppError when target user is not in workspace", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, null);
 
       await expectAppError(
@@ -407,7 +407,7 @@ describe("workspace services", () => {
       );
     });
 
-    it("throws 400 AppError when target user is not an admin", async () => {
+    test("throws 400 AppError when target user is not an admin", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, { role: "member" });
 
       await expectAppError(
@@ -418,7 +418,7 @@ describe("workspace services", () => {
       expect(mockTransferOwnership).not.toHaveBeenCalled();
     });
 
-    it("transfers ownership when target user is an admin", async () => {
+    test("transfers ownership when target user is an admin", async () => {
       resolves(mockGetUserWorkspaceMembershipFromIds, { role: "admin" });
       resolves(mockTransferOwnership, undefined);
 

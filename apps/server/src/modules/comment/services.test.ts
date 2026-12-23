@@ -1,4 +1,4 @@
-import { describe, it, expect, mock, beforeEach } from "bun:test";
+import { describe, test, expect, mock, beforeEach } from "bun:test";
 import {
   expectAppError,
   resetMocks,
@@ -63,7 +63,7 @@ describe("comment services", () => {
   });
 
   describe("addCommentService", () => {
-    it("throws 404 AppError when issue is not found", async () => {
+    test("throws 404 AppError when issue is not found", async () => {
       resolves(mockGetIssueById, null);
 
       await expectAppError(
@@ -75,7 +75,7 @@ describe("comment services", () => {
       expect(mockAddComment).not.toHaveBeenCalled();
     });
 
-    it("throws 404 AppError when addComment returns null", async () => {
+    test("throws 404 AppError when addComment returns null", async () => {
       resolves(mockGetIssueById, makeIssue());
       resolves(mockAddComment, null);
 
@@ -87,7 +87,7 @@ describe("comment services", () => {
       expect(mockAddComment).toHaveBeenCalledWith(ISSUE_ID, "Hello", USER_ID);
     });
 
-    it("creates and returns comment when issue exists", async () => {
+    test("creates and returns comment when issue exists", async () => {
       const comment = makeComment({ content: "Hello" });
       resolves(mockGetIssueById, makeIssue());
       resolves(mockAddComment, comment);
@@ -101,7 +101,7 @@ describe("comment services", () => {
   });
 
   describe("updateCommentService", () => {
-    it("throws 404 AppError when comment does not exist", async () => {
+    test("throws 404 AppError when comment does not exist", async () => {
       resolves(mockGetCommentById, null);
 
       await expectAppError(
@@ -113,7 +113,7 @@ describe("comment services", () => {
       expect(mockUpdateComment).not.toHaveBeenCalled();
     });
 
-    it("throws 403 AppError when user is not the comment author", async () => {
+    test("throws 403 AppError when user is not the comment author", async () => {
       resolves(
         mockGetCommentById,
         makeComment({ commentedById: "other-user" }),
@@ -127,7 +127,7 @@ describe("comment services", () => {
       expect(mockUpdateComment).not.toHaveBeenCalled();
     });
 
-    it("returns existing comment without updating when content is unchanged", async () => {
+    test("returns existing comment without updating when content is unchanged", async () => {
       const existing = makeComment({ content: "Same" });
       resolves(mockGetCommentById, existing);
 
@@ -143,7 +143,7 @@ describe("comment services", () => {
       expect(mockUpdateComment).not.toHaveBeenCalled();
     });
 
-    it("throws 404 AppError when updateComment returns null", async () => {
+    test("throws 404 AppError when updateComment returns null", async () => {
       resolves(mockGetCommentById, makeComment({ content: "Old" }));
       resolves(mockUpdateComment, null);
 
@@ -154,7 +154,7 @@ describe("comment services", () => {
       );
     });
 
-    it("updates and returns comment when authorized and changed", async () => {
+    test("updates and returns comment when authorized and changed", async () => {
       const updated = makeComment({ content: "New" });
       resolves(mockGetCommentById, makeComment({ content: "Old" }));
       resolves(mockUpdateComment, updated);
@@ -167,7 +167,7 @@ describe("comment services", () => {
   });
 
   describe("deleteCommentService", () => {
-    it("throws 404 AppError when comment does not exist", async () => {
+    test("throws 404 AppError when comment does not exist", async () => {
       resolves(mockGetCommentById, null);
 
       await expectAppError(
@@ -179,7 +179,7 @@ describe("comment services", () => {
       expect(mockDeleteComment).not.toHaveBeenCalled();
     });
 
-    it("throws 403 AppError when member tries to delete another user's comment", async () => {
+    test("throws 403 AppError when member tries to delete another user's comment", async () => {
       resolves(
         mockGetCommentById,
         makeComment({ commentedById: "other-user" }),
@@ -193,7 +193,7 @@ describe("comment services", () => {
       expect(mockDeleteComment).not.toHaveBeenCalled();
     });
 
-    it("throws 404 AppError when deleteComment returns null", async () => {
+    test("throws 404 AppError when deleteComment returns null", async () => {
       resolves(mockGetCommentById, makeComment());
       resolves(mockDeleteComment, null);
 
@@ -204,7 +204,7 @@ describe("comment services", () => {
       );
     });
 
-    it("lets a member delete their own comment", async () => {
+    test("lets a member delete their own comment", async () => {
       resolves(mockGetCommentById, makeComment());
       resolves(mockDeleteComment, makeComment());
 
@@ -214,7 +214,7 @@ describe("comment services", () => {
       expect(mockDeleteComment).toHaveBeenCalledWith(COMMENT_ID, WS);
     });
 
-    it("deletes comment when user is authorized", async () => {
+    test("deletes comment when user is authorized", async () => {
       resolves(
         mockGetCommentById,
         makeComment({ commentedById: "other-user" }),
