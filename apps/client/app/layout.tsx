@@ -20,7 +20,8 @@ export const metadata: Metadata = {
    */
   title: {
     template: "%s | TaskPilot",
-    default: "TaskPilot - Multi-user, multi-workspace Kanban project management",
+    default:
+      "TaskPilot - Multi-user, multi-workspace Kanban project management",
   },
   description:
     "TaskPilot is a multi-user, multi-workspace Kanban board project management app with issue tracking, team collaboration, and role-based workspaces.",
