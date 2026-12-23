@@ -1,0 +1,1 @@
+ALTER TABLE "comments" DROP CONSTRAINT "comments_commented_by_id_users_id_fkey", ADD CONSTRAINT "comments_commented_by_id_users_id_fkey" FOREIGN KEY ("commented_by_id") REFERENCES "users"("id") ON DELETE SET NULL;

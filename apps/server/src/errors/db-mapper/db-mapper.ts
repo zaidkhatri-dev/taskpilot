@@ -119,11 +119,9 @@ const NOT_NULL_COLUMN_MESSAGES: Readonly<Record<string, string>> = {
 
   // issues
   section_id: "Section is required.",
-  assigned_to_id: "Assignee is required.",
 
   // comments
   content: "Comment content is required.",
-  commented_by_id: "Author information is required.",
   issue_id: "Issue reference is required.",
 
   // workspace memberships
