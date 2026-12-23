@@ -18,10 +18,10 @@ COPY --from=pruner /app/out/full/ .
 RUN mkdir -p apps/client/public
 
 # No default on purpose: a build without the real URL should fail, not ship localhost.
-ARG NEXT_PUBLIC_API_URL
-ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ARG NEXT_API_URL
+ENV NEXT_API_URL=$NEXT_API_URL
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN test -n "$NEXT_PUBLIC_API_URL" || (echo "NEXT_PUBLIC_API_URL build arg is required" && exit 1)
+RUN test -n "$NEXT_API_URL" || (echo "NEXT_API_URL build arg is required" && exit 1)
 
 RUN bunx turbo run build --filter=client
 

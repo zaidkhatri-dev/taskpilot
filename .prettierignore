@@ -1,7 +1,14 @@
 node_modules
 dist
 .next
+out
 build
 coverage
+.turbo
+.turbo-clone-temp
+.cache
+.vercel
 drizzle
 bun.lock
+next-env.d.ts
+manual-deployment-scripts.md

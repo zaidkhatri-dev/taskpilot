@@ -5,11 +5,19 @@ node_modules
 # Version control
 .git
 .gitignore
+.github
 
 # Build artifacts
 **/dist
 **/.next
-.turbo
+**/out
+**/build
+**/.turbo
+.turbo-clone-temp
+**/*.tsbuildinfo
+**/coverage
+**/*.lcov
+apps/client/next-env.d.ts
 
 # Environment files
 **/.env
@@ -18,8 +26,25 @@ node_modules
 # Allow example environment files
 !**/.env.example
 
-# Logs
+# Caches and logs
+.cache
+.eslintcache
+**/logs
 **/*.log
+
+# Local, docs, editors and keys
+.agents
+.idea
+.vscode
+taskpilot.code-workspace
+docs
+README.md
+manual-deployment-scripts.md
+docker-compose*.yml
+Caddyfile
+.prettierignore
+.dockerignore
+*.pem
 
 # OS files
 .DS_Store

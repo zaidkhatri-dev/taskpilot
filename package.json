@@ -14,7 +14,7 @@
     "test:db:down": "docker compose -f docker-compose.test.yml down -v",
     "test:unit": "turbo run test:unit",
     "check": "bun run format && turbo run lint check-types test:unit",
-    "build:client": "docker build -f apps/client/Dockerfile --build-arg NEXT_PUBLIC_API_URL=https://api.example.com/api/v1 -t taskpilot-client .",
+    "build:client": "docker build -f apps/client/Dockerfile --build-arg NEXT_API_URL=https://api.example.com/api/v1 -t taskpilot-client .",
     "build:server": "docker build -f apps/server/Dockerfile -t taskpilot-server .",
     "build:worker": "docker build -f apps/worker/Dockerfile -t taskpilot-worker ."
   },
