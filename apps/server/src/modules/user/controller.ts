@@ -1,7 +1,12 @@
 import { NextFunction, Request, Response } from "express";
 import type { GetTypeFromSchema } from "@app-types/validation.js";
-import { onboardingSchema, updateMeSchema } from "@repo/validation/user";
 import {
+  checkUsernameAvailabilitySchema,
+  onboardingSchema,
+  updateMeSchema,
+} from "@repo/validation/user";
+import {
+  checkUsernameAvailabilityService,
   getMeService,
   getWorkspaceInvitationsService,
   onboardingService,
@@ -9,6 +14,7 @@ import {
 } from "./services.js";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import type {
+  CheckUsernameAvailabilityResponse,
   GetMeResponse,
   GetWorkspaceInvitationsResponse,
   UpdateMeResponse,
@@ -81,29 +87,29 @@ export const getMeController = async (
   }
 };
 
-// export const checkUsernameAvailabilityController = async (
-//   req: Request,
-//   res: Response,
-//   next: NextFunction,
-// ) => {
-//   try {
-//     const { username } = req.body as GetTypeFromSchema<
-//       typeof checkUsernameAvailabilitySchema
-//     >;
+export const checkUsernameAvailabilityController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { username } = req.body as GetTypeFromSchema<
+      typeof checkUsernameAvailabilitySchema
+    >;
 
-//     await checkUsernameAvailabilityService(username);
+    const user = await checkUsernameAvailabilityService(username);
 
-//     const response: EmptyResponse = {
-//       success: true,
-//       message: "Username is available",
-//       data: null,
-//     };
+    const response: CheckUsernameAvailabilityResponse = {
+      success: true,
+      message: "Username is available",
+      data: { username: user.username },
+    };
 
-//     res.status(200).json(response);
-//   } catch (error) {
-//     next(error);
-//   }
-// };
+    res.status(200).json(response);
+  } catch (error) {
+    next(error);
+  }
+};
 
 export const updateMeController = async (
   req: Request,

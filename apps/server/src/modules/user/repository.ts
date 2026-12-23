@@ -19,6 +19,17 @@ export const getUserById = async (userId: string) => {
   return user;
 };
 
+export const getUserByUsername = async (username: string) => {
+  const [user] = await dbClient
+    .select({
+      id: users.id,
+      username: users.username,
+    })
+    .from(users)
+    .where(eq(users.username, username));
+  return user;
+};
+
 export const onboardUser = async (
   userId: string,
   username: string,

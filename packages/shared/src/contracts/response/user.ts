@@ -15,6 +15,10 @@ export interface WorkspaceInvitation {
   name: string;
 }
 
+export interface UsernameAvailability {
+  username: string | null;
+}
+
 export type GetMeResponse = ApiResponse<UserProfile> | EmptyResponse;
 
 export type UpdateMeResponse = ApiResponse<UserProfile> | EmptyResponse;
@@ -22,3 +26,6 @@ export type UpdateMeResponse = ApiResponse<UserProfile> | EmptyResponse;
 export type GetWorkspaceInvitationsResponse = ApiResponse<
   WorkspaceInvitation[]
 >;
+
+export type CheckUsernameAvailabilityResponse =
+  ApiResponse<UsernameAvailability>;

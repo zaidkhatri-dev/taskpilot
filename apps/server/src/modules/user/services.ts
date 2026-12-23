@@ -2,6 +2,7 @@ import {
   getUserById,
   onboardUser,
   updateUser,
+  getUserByUsername,
 } from "@/modules/user/repository.js";
 import { AppError } from "@/errors/app-error/app-error.js";
 import type { AvatarId } from "@repo/shared/contracts/user/avatar";
@@ -41,15 +42,15 @@ export const getMeService = async (userId: string) => {
   return user;
 };
 
-// export const checkUsernameAvailabilityService = async (username: string) => {
-//   const user = await getUserByUsername(username);
+export const checkUsernameAvailabilityService = async (username: string) => {
+  const user = await getUserByUsername(username);
 
-//   if (user) {
-//     throw new AppError("Username is not available", 400);
-//   }
+  if (!user) {
+    throw new AppError(`Username ${username} is not available`, 400);
+  }
 
-//   return true;
-// };
+  return user;
+};
 
 export const updateMeService = async (
   userId: string,
