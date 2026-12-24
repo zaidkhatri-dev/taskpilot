@@ -6,7 +6,8 @@ const ROLE_STYLES: Record<string, string> = {
   owner:
     "border-amber-500/30 bg-amber-500/15 text-amber-700 dark:text-amber-400",
   admin: "border-blue-500/30 bg-blue-500/15 text-blue-700 dark:text-blue-400",
-  member: "border-success/30 bg-success/15 text-success",
+  member:
+    "border-purple-500/30 bg-purple-500/15 text-purple-700 dark:text-purple-400",
 };
 
 interface RoleBadgeProps {

@@ -5,7 +5,6 @@ import {
   Info,
   UserCheck,
   UserMinus,
-  XCircle,
 } from "lucide-react";
 import { useWorkspaceRole } from "@/hooks/workspace";
 import { RoleBadge } from "@/components/workspace/RoleBadge";
@@ -28,7 +27,6 @@ type Role = NonNullable<ReturnType<typeof useWorkspaceRole>>;
 interface Permission {
   title: string;
   description: string;
-  allowed: boolean;
 }
 
 interface PermissionSection {
@@ -48,21 +46,18 @@ function getAssignmentPermissions(role: Role): PermissionSection[] {
         {
           title: "Claim unassigned issue",
           description: "Assign any unassigned issue to yourself.",
-          allowed: true,
         },
         {
           title: "Assign to someone else",
           description: isPrivileged
             ? "Any accepted workspace member."
             : "Only issues you created or currently hold.",
-          allowed: true,
         },
         {
           title: "Take over an issue",
           description: isPrivileged
             ? "Reassign any member's issue to yourself."
             : "Only if you originally created it.",
-          allowed: true,
         },
       ],
     },
@@ -73,15 +68,15 @@ function getAssignmentPermissions(role: Role): PermissionSection[] {
         {
           title: "Unassign yourself",
           description: "Remove yourself from any issue.",
-          allowed: true,
         },
-        {
-          title: "Unassign someone else",
-          description: isPrivileged
-            ? "Remove any member from an issue."
-            : "Admins and owners only.",
-          allowed: isPrivileged,
-        },
+        ...(isPrivileged
+          ? [
+              {
+                title: "Unassign someone else",
+                description: "Remove any member from an issue.",
+              },
+            ]
+          : []),
       ],
     },
   ];
@@ -139,11 +134,7 @@ export function IssueInfoDialog({ workspaceId }: IssueInfoDialogProps) {
                       key={permission.title}
                       className="flex items-start gap-2.5 px-3 py-2"
                     >
-                      {permission.allowed ? (
-                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" />
-                      ) : (
-                        <XCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
-                      )}
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" />
 
                       <div className="min-w-0">
                         <p className="text-sm font-medium leading-snug">
