@@ -33,7 +33,7 @@ export function BoardView({ workspaceId, boardId }: BoardViewProps) {
   if (isError && !board) throw error;
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden">
+    <div className="relative flex h-[calc(100dvh-3rem)] flex-col overflow-hidden md:h-dvh">
       <header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b px-6">
         <div className="flex items-center gap-2">
           <Button
@@ -53,7 +53,7 @@ export function BoardView({ workspaceId, boardId }: BoardViewProps) {
         </div>
       </header>
 
-      <ScrollArea className="flex flex-1 flex-col **:data-[slot=scroll-area-viewport]:flex **:data-[slot=scroll-area-viewport]:flex-col">
+      <ScrollArea className="flex min-h-0 flex-1 flex-col **:data-[slot=scroll-area-viewport]:flex **:data-[slot=scroll-area-viewport]:flex-col">
         {isPending ? (
           <BoardViewSkeleton />
         ) : board && board.sections.length > 0 ? (
