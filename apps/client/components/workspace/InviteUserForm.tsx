@@ -151,7 +151,9 @@ function InviteUserFormBody({
             placeholder="name@example.com"
             required
             autoComplete="email"
-            defaultValue={state?.values?.email ? String(state.values.email) : ""}
+            defaultValue={
+              state?.values?.email ? String(state.values.email) : ""
+            }
             aria-invalid={!!emailError}
             aria-describedby={emailError ? "email-error" : "email-desc"}
           />
