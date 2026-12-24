@@ -5,7 +5,7 @@ import { ArrowLeft, Trash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { UpdateWorkspaceForm } from "@/components/workspace/forms/UpdateWorkspaceForm";
-import { InvitationDialog } from "@/components/workspace/InvitationDialog";
+import { InviteUserForm } from "@/components/workspace/InviteUserForm";
 import { UsersList } from "@/components/workspace/UsersList";
 import { WorkspaceSettingsSkeleton } from "@/components/workspace/skeletons/WorkspaceSettingsSkeleton";
 import {
@@ -98,7 +98,7 @@ export function WorkspaceSettings({ workspaceId }: WorkspaceSettingsProps) {
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-medium text-foreground">Users</h2>
-          <InvitationDialog workspaceId={workspaceId} />
+          <InviteUserForm workspaceId={workspaceId} />
         </div>
         <UsersList workspaceId={workspaceId} />
       </div>
