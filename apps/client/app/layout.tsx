@@ -70,7 +70,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`h-full ${geist.variable} dark`}>
+    <html lang="en" className={`h-dvh ${geist.variable} dark`}>
       <body className="h-full overflow-hidden">
         <QueryProvider>
           <ScrollArea className="h-full w-full">{children}</ScrollArea>
