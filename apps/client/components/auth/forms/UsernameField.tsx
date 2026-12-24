@@ -98,9 +98,9 @@ export function UsernameField({
             {showChecking ? (
               <Spinner />
             ) : showAvailable ? (
-              <CheckCircle2 className="size-4" />
+              <CheckCircle2 className="size-4 text-success" />
             ) : (
-              <XCircle className="size-4" />
+              <XCircle className="size-4 text-destructive" />
             )}
           </InputGroupAddon>
         )}
@@ -109,7 +109,7 @@ export function UsernameField({
         {isInvalid && errorMessage ? (
           <FieldError id={`${id}-error`}>{errorMessage}</FieldError>
         ) : showAvailabilityError ? (
-          <FieldDescription id={`${id}-desc`}>
+          <FieldDescription id={`${id}-desc`} className="text-destructive">
             Username is not available
           </FieldDescription>
         ) : showChecking ? (
@@ -117,7 +117,7 @@ export function UsernameField({
             Checking availability...
           </FieldDescription>
         ) : showAvailable ? (
-          <FieldDescription id={`${id}-desc`}>
+          <FieldDescription id={`${id}-desc`} className="text-success">
             Username is available
           </FieldDescription>
         ) : (

@@ -140,7 +140,7 @@ export function IssueInfoDialog({ workspaceId }: IssueInfoDialogProps) {
                       className="flex items-start gap-2.5 px-3 py-2"
                     >
                       {permission.allowed ? (
-                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" />
                       ) : (
                         <XCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
                       )}
