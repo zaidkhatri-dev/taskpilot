@@ -163,9 +163,9 @@ export function useProcessWorkspaceInvitation() {
 
       return { ...result, accepted };
     },
-    onSuccess: (result, { workspaceId }) => {
+    onSuccess: async (result, { workspaceId }) => {
       if (result.accepted) {
-        queryClient.invalidateQueries({
+        await queryClient.invalidateQueries({
           queryKey: queryKeys.workspaces.all,
         });
       }

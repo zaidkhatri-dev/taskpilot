@@ -225,7 +225,7 @@ export const getWorkspaceAllUsers = async (
 export const getWorkspaceInvitations = async (userId: string) => {
   const invitations = await dbClient
     .select({
-      id: workspaceMemberships.id,
+      id: workspaces.id,
       name: workspaces.name,
     })
     .from(workspaceMemberships)
@@ -245,15 +245,16 @@ export const processWorkspaceInvitation = async (
   userId: string,
   accepted: boolean,
 ) => {
+  const whereClause = and(
+    eq(workspaceMemberships.workspaceId, workspaceId),
+    eq(workspaceMemberships.userId, userId),
+    eq(workspaceMemberships.accepted, false),
+  );
+
   if (!accepted) {
     const [result] = await dbClient
       .delete(workspaceMemberships)
-      .where(
-        and(
-          eq(workspaceMemberships.id, workspaceId),
-          eq(workspaceMemberships.userId, userId),
-        ),
-      )
+      .where(whereClause)
       .returning({
         id: workspaceMemberships.id,
       });
@@ -266,12 +267,7 @@ export const processWorkspaceInvitation = async (
       accepted: accepted,
       updatedAt: new Date().toISOString(),
     })
-    .where(
-      and(
-        eq(workspaceMemberships.id, workspaceId),
-        eq(workspaceMemberships.userId, userId),
-      ),
-    )
+    .where(whereClause)
     .returning({
       id: workspaceMemberships.id,
     });
