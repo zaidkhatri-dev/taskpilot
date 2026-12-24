@@ -47,16 +47,7 @@ export function UsersMobileCards({
                     email={user.email}
                     avatarId={user.avatarId}
                   />
-                  <RoleBadge role={user.role} />
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{showActions ? "Joined" : "Invited"}</span>
-                  <span>{displayDate}</span>
-                </div>
-
-                {showActions && (
-                  <div className="border-t pt-3">
+                  {showActions && (
                     <UserActionsMenu
                       workspaceId={workspaceId}
                       userId={user.userId}
@@ -64,8 +55,20 @@ export function UsersMobileCards({
                       lastName={user.lastName || ""}
                       currentRole={user.role}
                     />
+                  )}
+                </div>
+
+                <div className="space-y-2 border-t pt-3">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span>Role</span>
+                    <RoleBadge role={user.role} />
                   </div>
-                )}
+
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span>{showActions ? "Joined On" : "Invited On"}</span>
+                    <span>{displayDate}</span>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           );

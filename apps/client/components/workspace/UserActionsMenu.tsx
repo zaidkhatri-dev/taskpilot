@@ -44,9 +44,7 @@ export interface UserActionsMenuProps {
 interface ActionConfig {
   id: Exclude<ActiveDialog, null>;
   menuLabel: string;
-  mobileLabel: string;
   icon: ReactNode;
-  variant: "destructive" | "outline";
   menuVariant?: "destructive";
 }
 
@@ -84,9 +82,7 @@ export function UserActionsMenu({
     {
       id: "remove",
       menuLabel: "Remove user",
-      mobileLabel: "Remove",
       icon: <UserMinus />,
-      variant: "destructive",
       menuVariant: "destructive",
     },
     ...(canChangeRoleForUser
@@ -94,9 +90,7 @@ export function UserActionsMenu({
           {
             id: "changeRole" as const,
             menuLabel: changeRoleLabel,
-            mobileLabel: isPromotion ? "Promote" : "Demote",
             icon: isPromotion ? <ArrowUp /> : <ArrowDown />,
-            variant: "outline" as const,
           },
         ]
       : []),
@@ -105,9 +99,7 @@ export function UserActionsMenu({
           {
             id: "transfer" as const,
             menuLabel: "Transfer ownership",
-            mobileLabel: "Transfer Ownership",
             icon: <UserKey />,
-            variant: "outline" as const,
           },
         ]
       : []),
@@ -115,49 +107,31 @@ export function UserActionsMenu({
 
   return (
     <>
-      {/* Desktop dropdown (md+) */}
-      <div className="hidden md:flex md:justify-end">
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <Button variant="ghost" size="icon-sm" aria-label="User actions">
-                <MoreHorizontal />
-              </Button>
-            }
-          />
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button variant="ghost" size="icon-sm" aria-label="User actions">
+              <MoreHorizontal />
+            </Button>
+          }
+        />
 
-          <DropdownMenuContent align="end">
-            {actions.map((action, index) => (
-              <div key={action.id}>
-                {index > 0 && <DropdownMenuSeparator />}
-                <DropdownMenuItem
-                  variant={action.menuVariant}
-                  closeOnClick={false}
-                  onClick={() => setActiveDialog(action.id)}
-                >
-                  {action.icon}
-                  {action.menuLabel}
-                </DropdownMenuItem>
-              </div>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-
-      {/* Mobile inline buttons (< md) */}
-      <div className="flex flex-wrap items-center gap-2 md:hidden">
-        {actions.map((action) => (
-          <Button
-            key={action.id}
-            variant={action.variant}
-            size="sm"
-            onClick={() => setActiveDialog(action.id)}
-          >
-            {action.icon}
-            {action.mobileLabel}
-          </Button>
-        ))}
-      </div>
+        <DropdownMenuContent align="end">
+          {actions.map((action, index) => (
+            <div key={action.id}>
+              {index > 0 && <DropdownMenuSeparator />}
+              <DropdownMenuItem
+                variant={action.menuVariant}
+                closeOnClick={false}
+                onClick={() => setActiveDialog(action.id)}
+              >
+                {action.icon}
+                {action.menuLabel}
+              </DropdownMenuItem>
+            </div>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       {/* Dialogs rendered outside the dropdown tree */}
       <ConfirmationDialog
