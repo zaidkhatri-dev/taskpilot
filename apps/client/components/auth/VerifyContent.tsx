@@ -74,8 +74,10 @@ export default function VerifyContent() {
       {VerificationState === "verified" && (
         <div className="flex flex-col items-center gap-2">
           <CheckCircleIcon className="size-15 text-success" />
-          <p className="text-xl font-medium">You&apos;re signed in!</p>
-          <p className="text-base text-muted-foreground">
+          <p className="text-xl font-medium text-success">
+            You&apos;re signed in!
+          </p>
+          <p className="text-base text-success">
             Your sign-in was successful. Redirecting you now…
           </p>
         </div>
