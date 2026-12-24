@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  CheckCircle2,
-  Info,
-  UserCheck,
-  UserMinus,
-} from "lucide-react";
+import { CheckCircle2, Info, UserCheck, UserMinus } from "lucide-react";
 import { useWorkspaceRole } from "@/hooks/workspace";
 import { RoleBadge } from "@/components/workspace/RoleBadge";
 import { Button } from "@/components/ui/button";
