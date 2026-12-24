@@ -2,16 +2,13 @@
 
 import {
   CheckCircle2,
-  Crown,
   Info,
-  Shield,
-  User,
   UserCheck,
   UserMinus,
   XCircle,
 } from "lucide-react";
 import { useWorkspaceRole } from "@/hooks/workspace";
-import { Badge } from "@/components/ui/badge";
+import { RoleBadge } from "@/components/workspace/RoleBadge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -40,12 +37,6 @@ interface PermissionSection {
   permissions: Permission[];
 }
 
-const ROLE_META: Record<Role, { label: string; icon: typeof Crown }> = {
-  owner: { label: "Owner", icon: Crown },
-  admin: { label: "Admin", icon: Shield },
-  member: { label: "Member", icon: User },
-};
-
 function getAssignmentPermissions(role: Role): PermissionSection[] {
   const isPrivileged = role === "owner" || role === "admin";
 
@@ -55,22 +46,22 @@ function getAssignmentPermissions(role: Role): PermissionSection[] {
       icon: UserCheck,
       permissions: [
         {
-          title: "Assign an unassigned issue to yourself",
-          description: "Pick up any issue that currently has no assignee.",
+          title: "Claim unassigned issue",
+          description: "Assign any unassigned issue to yourself.",
           allowed: true,
         },
         {
-          title: "Assign an issue to someone else",
+          title: "Assign to someone else",
           description: isPrivileged
-            ? "Assign any issue to any accepted workspace member."
-            : "Only if you created the issue or are its current assignee.",
+            ? "Any accepted workspace member."
+            : "Only issues you created or currently hold.",
           allowed: true,
         },
         {
-          title: "Take over someone else's issue",
+          title: "Take over an issue",
           description: isPrivileged
-            ? "Assign any issue currently held by another member to yourself."
-            : "Only if you originally created the issue.",
+            ? "Reassign any member's issue to yourself."
+            : "Only if you originally created it.",
           allowed: true,
         },
       ],
@@ -81,14 +72,14 @@ function getAssignmentPermissions(role: Role): PermissionSection[] {
       permissions: [
         {
           title: "Unassign yourself",
-          description: "Remove yourself as the assignee of an issue.",
+          description: "Remove yourself from any issue.",
           allowed: true,
         },
         {
           title: "Unassign someone else",
           description: isPrivileged
-            ? "Remove any member from any assigned issue."
-            : "Only admins and owners can unassign other members.",
+            ? "Remove any member from an issue."
+            : "Admins and owners only.",
           allowed: isPrivileged,
         },
       ],
@@ -101,7 +92,6 @@ export function IssueInfoDialog({ workspaceId }: IssueInfoDialogProps) {
 
   if (!role) return null;
 
-  const { label, icon: RoleIcon } = ROLE_META[role];
   const sections = getAssignmentPermissions(role);
 
   return (
@@ -119,41 +109,35 @@ export function IssueInfoDialog({ workspaceId }: IssueInfoDialogProps) {
         <Info className="size-4" />
       </DialogTrigger>
 
-      <DialogContent className="flex flex-col sm:max-w-lg">
+      <DialogContent className="flex flex-col sm:max-w-md">
         <DialogHeader>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
             <DialogTitle>Assignment permissions</DialogTitle>
 
-            <Badge variant="secondary" className="gap-1">
-              <RoleIcon className="size-3" />
-              {label}
-            </Badge>
+            <RoleBadge role={role} />
           </div>
-
-          <p className="text-sm text-muted-foreground">
-            Here&apos;s what you can do when assigning or unassigning workspace
-            issues.
-          </p>
         </DialogHeader>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3">
           {sections.map((section, index) => {
             const SectionIcon = section.icon;
 
             return (
-              <div key={section.title} className="flex flex-col gap-3">
+              <div key={section.title} className="flex flex-col gap-2">
                 {index > 0 && <Separator />}
 
-                <div className="flex items-center gap-2">
-                  <SectionIcon className="size-4 text-muted-foreground" />
-                  <h3 className="text-sm font-semibold">{section.title}</h3>
+                <div className="flex items-center gap-1.5">
+                  <SectionIcon className="size-3.5 text-muted-foreground" />
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    {section.title}
+                  </h3>
                 </div>
 
-                <div className="grid gap-2">
+                <div className="divide-y rounded-lg border bg-muted/30">
                   {section.permissions.map((permission) => (
                     <div
                       key={permission.title}
-                      className="flex items-start gap-3 rounded-lg border bg-muted/30 p-3"
+                      className="flex items-start gap-2.5 px-3 py-2"
                     >
                       {permission.allowed ? (
                         <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-500" />
@@ -161,12 +145,11 @@ export function IssueInfoDialog({ workspaceId }: IssueInfoDialogProps) {
                         <XCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
                       )}
 
-                      <div className="min-w-0 space-y-1">
-                        <p className="text-sm font-medium">
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium leading-snug">
                           {permission.title}
                         </p>
-
-                        <p className="text-xs leading-relaxed text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           {permission.description}
                         </p>
                       </div>
