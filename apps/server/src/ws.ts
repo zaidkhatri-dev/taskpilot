@@ -4,7 +4,7 @@ import type { Request, Response } from "express";
 import { sessionHandler } from "@/middlewares/session/session.js";
 import { requireOrigin, getWsError } from "@/utils/ws/ws.js";
 import { AppError } from "@/errors/app-error/app-error.js";
-import { roomWss } from "./room-wss.js";
+import { roomWss } from "./board-wss.js";
 
 const loadSession = (request: IncomingMessage) =>
   new Promise<Request["session"]>((resolve, reject) => {
@@ -31,7 +31,7 @@ export const wsUpgradeHandler = async (
     }
 
     const { pathname } = new URL(request.url ?? "/", "http://localhost");
-    if (pathname !== "/ws/room") {
+    if (pathname !== "/board/active-users") {
       throw new AppError("Not found", 404);
     }
 
