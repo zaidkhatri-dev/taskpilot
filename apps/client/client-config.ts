@@ -1,3 +1,7 @@
 export const clientConfig = {
   API_PROXY_URL: "/api/v1",
+  WS_PROXY_URL: "/ws/v1",
+  WS_INITIAL_RECONNECT_DELAY_MS: 1000,
+  WS_MAX_RECONNECT_DELAY_MS: 15000,
+  WS_MAX_VISIBLE_AVATARS: 3,
 };

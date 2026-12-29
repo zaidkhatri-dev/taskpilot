@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { serverConfig } from "./server-config";
+import { clientConfig } from "./client-config";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.29.139"],
@@ -25,13 +27,20 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: false,
   async rewrites() {
-    const apiUrl = process.env.NEXT_API_URL?.replace(/\/$/, "");
+    const apiUrl = serverConfig.NEXT_API_URL;
     if (!apiUrl) return [];
+
+    const wsUrl = serverConfig.NEXT_WS_URL;
+    if (!wsUrl) return [];
 
     return [
       {
-        source: "/api/v1/:path*",
+        source: `${clientConfig.API_PROXY_URL}/:path*`,
         destination: `${apiUrl}/:path*`,
+      },
+      {
+        source: `${clientConfig.WS_PROXY_URL}/:path*`,
+        destination: `${wsUrl}/:path*`,
       },
     ];
   },
