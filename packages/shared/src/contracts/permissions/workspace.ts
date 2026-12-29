@@ -6,6 +6,7 @@ export const PERMISSIONS: Readonly<Record<string, WorkspaceMembershipRoles[]>> =
     "board:create": ["admin", "owner"],
     "board:update": ["admin", "owner"],
     "board:delete": ["admin", "owner"],
+    "board:active-users": ["admin", "member", "owner"],
     "workspace:update": ["owner"],
     "workspace:leave": ["member", "admin"],
     "workspace:delete": ["owner"],
