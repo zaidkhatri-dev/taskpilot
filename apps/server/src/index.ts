@@ -3,7 +3,7 @@ import { closeDb } from "@repo/db/client";
 import { closeRedis } from "@repo/redis/client";
 import { GracefulShutdownManager } from "@/shutdown.js";
 import app from "./app.js";
-import { wsUpgradeHandler } from "./ws.js";
+import { wsUpgradeHandler } from "@/modules/ws/handler.js";
 
 const shutdown = new GracefulShutdownManager({
   shutdownTimeout: serverConfig.SHUTDOWN_TIMEOUT,
