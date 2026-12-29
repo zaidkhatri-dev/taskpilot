@@ -1,8 +1,9 @@
 import { WebSocketServer } from "ws";
 import { WebSocket } from "ws";
 import { getUserProfiles } from "./repository.js";
-import { WSPayload, BoardMap } from "@/types/ws.js";
+import { BoardMap } from "@/types/ws.js";
 import { serverConfig } from "@/config.js";
+import type { ActiveUsersResponse } from "@repo/shared/contracts/response/ws";
 
 const boardWss = new WebSocketServer({ noServer: true });
 const boards: BoardMap = new Map();
@@ -24,12 +25,13 @@ const broadcastActiveUsers = async (boardId: string) => {
     return;
   }
 
-  const payload: WSPayload<typeof users> = {
-    type: "active-users",
-    data: users,
-  };
-  const message = JSON.stringify(payload);
-  for (const sockets of current.values()) {
+  for (const [recipientId, sockets] of current) {
+    const payload: ActiveUsersResponse = {
+      type: "active-users",
+      data: users.filter((user) => user.id !== recipientId),
+    };
+    const message = JSON.stringify(payload);
+
     for (const ws of sockets) {
       if (ws.readyState === WebSocket.OPEN) ws.send(message);
     }

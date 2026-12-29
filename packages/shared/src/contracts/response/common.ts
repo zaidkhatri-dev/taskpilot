@@ -18,3 +18,8 @@ export interface ApiResponse<T> {
  * error responses from the global error handler).
  */
 export type EmptyResponse = ApiResponse<null>;
+
+export interface WSResponse<T, D> {
+  type: T;
+  data: D;
+}

@@ -11,6 +11,7 @@ import { BoardViewSkeleton } from "@/components/board/skeletons/BoardViewSkeleto
 import { formatName } from "@/lib/utils/formatting";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { IssueInfoDialog } from "@/components/issue/IssueInfoDialog";
+import { BoardActiveUsers } from "@/components/ws/BoardActiveUsers";
 
 export interface BoardViewProps {
   workspaceId: string;
@@ -51,6 +52,7 @@ export function BoardView({ workspaceId, boardId }: BoardViewProps) {
             {formatName(board?.board.name) ?? "Board"}
           </h1>
         </div>
+        <BoardActiveUsers workspaceId={workspaceId} boardId={boardId} />
       </header>
 
       <ScrollArea className="flex min-h-0 flex-1 flex-col **:data-[slot=scroll-area-viewport]:flex **:data-[slot=scroll-area-viewport]:flex-col">
