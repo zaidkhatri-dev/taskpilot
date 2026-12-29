@@ -26,6 +26,7 @@ const settings = z.object({
   DB_MAX_POOL_SIZE: num.default(10),
   DB_IDLE_TIMEOUT: num.default(30_000),
   DB_CONNECTION_TIMEOUT: num.default(5_000),
+  WS_PING_INTERVAL: num.default(30_000),
 });
 
 const secrets = z.object({
