@@ -6,7 +6,7 @@ import { requireOrigin, getWsError } from "@/utils/ws/ws.js";
 import { AppError } from "@/errors/app-error/app-error.js";
 import { boardWss } from "./ws.js";
 import { activeUsersPathSchema } from "@repo/validation/ws";
-import { getUserWorkspaceMembershipFromIds } from "../membership/repository.js";
+import { getUserWorkspaceMembershipFromIds } from "@/modules/membership/repository.js";
 import { getBoardInWorkspace } from "./repository.js";
 import { checkPermission } from "@repo/shared/utility/workspace";
 
