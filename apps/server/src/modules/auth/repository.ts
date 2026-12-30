@@ -53,6 +53,18 @@ export const delKey = async (key: string) => {
   await redisClient.del(key);
 };
 
+export const setKeyValue = async (
+  key: string,
+  value: string,
+  expireIn: number,
+) => {
+  await redisClient.set(key, value, { EX: expireIn });
+};
+
+export const getDelKeyAndValue = async (key: string) => {
+  return await redisClient.getDel(key);
+};
+
 export const getUserByEmail = async (email: string) => {
   const [user] = await dbClient
     .select({

@@ -5,3 +5,7 @@ export const getMagicLinkKey = (email: string) => {
 export const getSessionKey = (token: string) => {
   return `session:${token}`;
 };
+
+export const getWSTokenKey = (token: string) => {
+  return `ws:${token}`;
+};

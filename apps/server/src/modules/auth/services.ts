@@ -6,10 +6,11 @@ import {
   delKey,
   getUserByEmail,
   createUser,
+  setKeyValue,
 } from "./repository.js";
 import { getEmailQueue } from "@repo/email/queue";
 import { serverConfig } from "@/config.js";
-import { getMagicLinkKey } from "@/utils/redis/redis.js";
+import { getMagicLinkKey, getWSTokenKey } from "@/utils/redis/redis.js";
 import { generateMagicLink, getLinkEmailBody } from "@/utils/auth/auth.js";
 import { EmailJobData } from "@repo/shared/contracts/jobs/email";
 import { MagicLinkPayload } from "@app-types/redis.js";
@@ -105,4 +106,12 @@ export const verifyMagicLinkService = async (rawToken: string) => {
   await delKey(key);
 
   return sessionData;
+};
+
+export const generateWSTokenService = async (userId: string) => {
+  const rawToken = generateRandomToken();
+  const hashedToken = hashToken(rawToken);
+  const WS_KEY = getWSTokenKey(hashedToken);
+  await setKeyValue(WS_KEY, userId, serverConfig.WS_TOKEN_EXPIRY_TIME);
+  return rawToken;
 };

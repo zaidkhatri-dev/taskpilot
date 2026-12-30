@@ -7,8 +7,12 @@ import {
 import {
   generateMagicLinkService,
   verifyMagicLinkService,
+  generateWSTokenService,
 } from "./services.js";
-import type { SessionResponse } from "@repo/shared/contracts/response/auth";
+import type {
+  SessionResponse,
+  GetWSTokenResponse,
+} from "@repo/shared/contracts/response/auth";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 import { regenerateSession, saveSession } from "@/utils/session/session.js";
 import { sessionCookieOptions } from "@/middlewares/session/session.js";
@@ -111,4 +115,28 @@ export const logoutController = (
     };
     res.status(200).json(response);
   });
+};
+
+export const generateWSTokenController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const userId = req.session.userId;
+    if (!userId) {
+      throw new Error("User not found");
+    }
+    const token = await generateWSTokenService(userId);
+    const response: GetWSTokenResponse = {
+      success: true,
+      message: "WebSocket token generated successfully",
+      data: {
+        token,
+      },
+    };
+    res.status(200).json(response);
+  } catch (error) {
+    next(error);
+  }
 };

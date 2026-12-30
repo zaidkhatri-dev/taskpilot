@@ -9,6 +9,7 @@ import {
   sessionController,
   verifyMagicLinkController,
   logoutController,
+  generateWSTokenController,
 } from "./controller.js";
 import { emailRateLimiter } from "@/middlewares/email-rate-limiter/email-rate-limiter.js";
 import {
@@ -41,6 +42,10 @@ router.use(requireAuth);
 
 router.get("/session", sessionController);
 
-router.post("/logout", requireOnboarding, logoutController);
+router.use(requireOnboarding);
+
+router.post("/logout", logoutController);
+
+router.post("/ws/token", generateWSTokenController);
 
 export default router;
