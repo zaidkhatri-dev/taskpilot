@@ -1,6 +1,6 @@
 import { describe, test, expect, mock, beforeEach } from "bun:test";
 import { hashToken } from "@/utils/crypto/crypto.js";
-import { getMagicLinkKey } from "@/utils/redis/redis.js";
+import { getMagicLinkKey, getWSTokenKey } from "@/utils/redis/redis.js";
 import { serverConfig } from "@/config.js";
 import {
   createMockEmailQueue,
@@ -13,6 +13,7 @@ import {
 const mockGetHValue = mock();
 const mockGetHValueByToken = mock();
 const mockSetHValue = mock();
+const mockSetKeyValue = mock();
 const mockDelKey = mock();
 const mockGetUserByEmail = mock();
 const mockCreateUser = mock();
@@ -22,6 +23,7 @@ const allMocks = [
   mockGetHValue,
   mockGetHValueByToken,
   mockSetHValue,
+  mockSetKeyValue,
   mockDelKey,
   mockGetUserByEmail,
   mockCreateUser,
@@ -31,6 +33,7 @@ void mock.module("./repository.js", () => ({
   getHValue: mockGetHValue,
   getHValueByToken: mockGetHValueByToken,
   setHValue: mockSetHValue,
+  setKeyValue: mockSetKeyValue,
   delKey: mockDelKey,
   getUserByEmail: mockGetUserByEmail,
   createUser: mockCreateUser,
@@ -40,8 +43,11 @@ void mock.module("@repo/email/queue", () => ({
   getEmailQueue: emailQueue.mockGetEmailQueue,
 }));
 
-const { generateMagicLinkService, verifyMagicLinkService } =
-  await import("./services.js");
+const {
+  generateMagicLinkService,
+  verifyMagicLinkService,
+  generateWSTokenService,
+} = await import("./services.js");
 
 // ---------- helpers & fixtures ----------
 
@@ -199,6 +205,32 @@ describe("auth services", () => {
         email,
         isOnboarded: true,
       });
+    });
+  });
+
+  describe("generateWSTokenService", () => {
+    test("stores hashed token with userId and expiry in Redis and returns raw token", async () => {
+      resolves(mockSetKeyValue, undefined);
+
+      const token = await generateWSTokenService("user-1");
+
+      expect(typeof token).toBe("string");
+      expect(token.length).toBeGreaterThan(0);
+
+      const expectedKey = getWSTokenKey(hashToken(token));
+      expect(mockSetKeyValue).toHaveBeenCalledWith(
+        expectedKey,
+        "user-1",
+        serverConfig.WS_TOKEN_EXPIRY_TIME,
+      );
+    });
+
+    test("propagates error when setKeyValue fails", async () => {
+      mockSetKeyValue.mockRejectedValueOnce(new Error("Redis unavailable"));
+
+      await expect(generateWSTokenService("user-1")).rejects.toThrow(
+        "Redis unavailable",
+      );
     });
   });
 });

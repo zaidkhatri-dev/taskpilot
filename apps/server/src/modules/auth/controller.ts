@@ -123,7 +123,7 @@ export const generateWSTokenController = async (
   next: NextFunction,
 ) => {
   try {
-    const userId = req.session.userId;
+    const { userId } = req.session;
     if (!userId) {
       throw new Error("User not found");
     }

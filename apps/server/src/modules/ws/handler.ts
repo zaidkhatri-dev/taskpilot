@@ -7,8 +7,9 @@ import { activeUsersPathSchema } from "@repo/validation/ws";
 import { getUserWorkspaceMembershipFromIds } from "@/modules/membership/repository.js";
 import { getBoardInWorkspace } from "./repository.js";
 import { checkPermission } from "@repo/shared/utility/workspace";
-import { getDelKeyAndValue } from "../auth/repository.js";
+import { getDelKeyAndValue } from "@/modules/auth/repository.js";
 import { getWSTokenKey } from "@/utils/redis/redis.js";
+import { hashToken } from "@/utils/crypto/crypto.js";
 
 const ACTIVE_USERS_PATH =
   /^\/ws\/v1\/workspaces\/(?<workspaceId>[^/]+)\/boards\/(?<boardId>[^/]+)\/active-users$/;
@@ -18,7 +19,8 @@ const checkAuth = async (
   workspaceId: string,
   boardId: string,
 ) => {
-  const WS_KEY = getWSTokenKey(token);
+  const hashedToken = hashToken(token);
+  const WS_KEY = getWSTokenKey(hashedToken);
   const userId = await getDelKeyAndValue(WS_KEY);
 
   if (!userId) {

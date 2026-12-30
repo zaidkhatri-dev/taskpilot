@@ -1,5 +1,5 @@
 import { describe, test, expect } from "bun:test";
-import { getMagicLinkKey, getSessionKey } from "./redis.js";
+import { getMagicLinkKey, getSessionKey, getWSTokenKey } from "./redis.js";
 
 describe("redis", () => {
   test("getMagicLinkKey", () => {
@@ -10,5 +10,10 @@ describe("redis", () => {
   test("getSessionKey", () => {
     const key = getSessionKey("test-token");
     expect(key).toBe("session:test-token");
+  });
+
+  test("getWSTokenKey", () => {
+    const key = getWSTokenKey("test-token");
+    expect(key).toBe("ws:test-token");
   });
 });
