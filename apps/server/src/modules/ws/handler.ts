@@ -69,18 +69,17 @@ export const wsUpgradeHandler = async (
 
     const token = searchParams.get("token");
 
-    if (!token) {
-      throw new AppError("Unauthorized access", 401);
-    }
-
-    const params = activeUsersPathSchema.safeParse(match.groups);
+    const params = activeUsersPathSchema.safeParse({
+      ...match.groups,
+      token,
+    });
     if (!params.success) {
-      throw new AppError("Invalid workspace ID or board ID", 400);
+      throw new AppError("Invalid request parameters", 400);
     }
 
-    const { workspaceId, boardId } = params.data;
+    const { workspaceId, boardId, token: wsToken } = params.data;
 
-    const { userId } = await checkAuth(token, workspaceId, boardId);
+    const { userId } = await checkAuth(wsToken, workspaceId, boardId);
 
     boardWss.handleUpgrade(request, socket, head, (ws) => {
       boardWss.emit("connection", ws, userId, boardId);

@@ -69,3 +69,7 @@ export const paginationSchema = z.object({
   page: z.coerce.number().int().positive().default(1),
   limit: z.coerce.number().int().positive().max(100).default(20),
 });
+
+export const tokenSchema = z
+  .string("Invalid token format")
+  .length(64, "The provided URL is invalid");

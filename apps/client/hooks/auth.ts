@@ -1,8 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
-import { logout } from "@/lib/services/auth";
-import { getSession } from "@/lib/services/auth";
+import { getSession, logout } from "@/lib/services/auth";
 import { queryKeys } from "@/hooks/keys";
 import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast";
