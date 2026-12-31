@@ -34,7 +34,7 @@ export function ActiveUsersAvatarGroup({ users }: ActiveUsersAvatarGroupProps) {
         const displayName = getUserDisplayName(user);
         const avatarSrc = user.avatarId
           ? `/avatars/${user.avatarId}.svg`
-          : "/avatars/avatar_01.svg";
+          : "/avatars/fallback_avatar.svg";
 
         return (
           <Avatar

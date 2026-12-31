@@ -35,7 +35,7 @@ export function UserIdentityCell({
   const fallbackText = (displayName || email || "?").charAt(0).toUpperCase();
   const avatarSrc = avatarId
     ? `/avatars/${avatarId}.svg`
-    : "/avatars/avatar_01.svg";
+    : "/avatars/fallback_avatar.svg";
   const isSmall = size === "sm";
 
   return (

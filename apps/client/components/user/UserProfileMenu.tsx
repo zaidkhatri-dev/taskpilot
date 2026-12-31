@@ -36,7 +36,7 @@ export function UserProfileMenu() {
 
   const avatarSrc = user?.avatarId
     ? `/avatars/${user.avatarId}.svg`
-    : "/avatars/avatar_01.svg";
+    : "/avatars/fallback_avatar.svg";
 
   const fullName = formatName(
     `${user?.firstName ?? ""} ${user?.lastName ?? ""}`,
