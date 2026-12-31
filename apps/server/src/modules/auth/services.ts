@@ -40,7 +40,7 @@ export const generateMagicLinkService = async (email: string) => {
   const emailBody = getLinkEmailBody(email, link);
 
   const jobData: EmailJobData = {
-    from: serverConfig.SIGNIN_EMAIL,
+    from: `${serverConfig.APP_NAME} <${serverConfig.SIGNIN_EMAIL}>`,
     to: email,
     subject: `Your sign-in link for ${serverConfig.APP_NAME}`,
     html: emailBody,

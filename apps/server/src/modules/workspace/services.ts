@@ -184,7 +184,7 @@ export const inviteUserService = async (
   const invitation = await inviteUser(workspaceId, user.id, role);
 
   const jobData: EmailJobData = {
-    from: serverConfig.INVITATION_EMAIL,
+    from: `${serverConfig.APP_NAME} <${serverConfig.INVITATION_EMAIL}>`,
     to: email,
     subject: `Your invitation to join ${workspace.name}`,
     html: emailBody,
