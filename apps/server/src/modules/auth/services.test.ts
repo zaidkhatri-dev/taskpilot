@@ -98,10 +98,16 @@ describe("auth services", () => {
         { token: expect.any(String), count: 1 },
         serverConfig.AUTH_TOKEN_EXPIRY_TIME,
       );
-      expectEmailQueued(emailQueue.mockGetEmailQueue, emailQueue.mockEmailAdd, {
-        to: EMAIL,
-        subject: `Your sign-in link for ${serverConfig.APP_NAME}`,
-      });
+      expectEmailQueued(emailQueue.mockGetEmailQueue);
+      expect(emailQueue.mockEmailAdd).toHaveBeenCalledWith(
+        "send-email",
+        expect.objectContaining({
+          from: serverConfig.SIGNIN_EMAIL,
+          to: EMAIL,
+          subject: `Your sign-in link for ${serverConfig.APP_NAME}`,
+          html: expect.any(String),
+        }),
+      );
     });
 
     test("increments count when an existing magic link payload is found", async () => {

@@ -7,6 +7,7 @@ import {
   resetMocks,
   resolves,
 } from "@/utils/test/services-test-utils.js";
+import { serverConfig } from "@/config.js";
 
 const mockCreateWorkspace = mock();
 const mockGetMyWorkspaces = mock();
@@ -368,10 +369,16 @@ describe("workspace services", () => {
       );
 
       expect(mockInviteUser).toHaveBeenCalledWith(WS, TARGET_USER_ID, "member");
-      expectEmailQueued(emailQueue.mockGetEmailQueue, emailQueue.mockEmailAdd, {
-        to: "invitee@example.com",
-        subject: "Your invitation to join Acme",
-      });
+      expectEmailQueued(emailQueue.mockGetEmailQueue);
+      expect(emailQueue.mockEmailAdd).toHaveBeenCalledWith(
+        "send-email",
+        expect.objectContaining({
+          from: serverConfig.INVITATION_EMAIL,
+          to: "invitee@example.com",
+          subject: "Your invitation to join Acme",
+          html: expect.any(String),
+        }),
+      );
       expect(result).toEqual(invitation);
     });
   });

@@ -2,7 +2,9 @@
 
 import { Geist } from "next/font/google";
 import "./globals.css";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import Link from "next/link";
+import { House, RotateCcw } from "lucide-react";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -27,10 +29,19 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
               Something went wrong
             </h2>
             <p className="text-base text-muted-foreground">{errorMessage}</p>
-            <div>
-              <Button variant="default" size="lg" onClick={reset}>
+            <div className="flex items-center justify-center gap-3">
+              <Button size="lg" onClick={reset}>
+                <RotateCcw data-icon="inline-start" />
                 Try again
               </Button>
+
+              <a
+                href="/w"
+                className={buttonVariants({ variant: "secondary", size: "lg" })}
+              >
+                <House data-icon="inline-start" />
+                Home
+              </a>
             </div>
           </div>
         </div>

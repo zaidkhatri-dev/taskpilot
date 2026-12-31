@@ -1,6 +1,7 @@
 {
   "CORS_ORIGIN": "http://localhost:3000",
   "EMAIL_VERIFICATION_CLIENT_BASE_URL": "http://localhost:3000/verify",
-  "SENDER_EMAIL": "login@task-pilot.work.gd",
+  "SIGNIN_EMAIL": "signin@task-pilot.work.gd",
+  "INVITATION_EMAIL": "invitation@task-pilot.work.gd",
   "DB_SSL": false
 }

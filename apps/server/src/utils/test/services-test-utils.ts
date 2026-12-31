@@ -47,23 +47,10 @@ export const createMockEmailQueue = () => {
   return { mockEmailAdd, mockGetEmailQueue, reset };
 };
 
-export const expectEmailQueued = (
-  mockGetEmailQueue: AnyMock,
-  mockEmailAdd: AnyMock,
-  expected: { to: string; subject: string },
-) => {
+export const expectEmailQueued = (mockGetEmailQueue: AnyMock) => {
   expect(mockGetEmailQueue).toHaveBeenCalledWith({
     redisUrl: serverConfig.REDIS_URL,
     maxRetries: serverConfig.EMAIL_WORKER_MAX_RETRY,
     attemptDelay: serverConfig.EMAIL_WORKER_ATTEMPT_DELAY,
   });
-  expect(mockEmailAdd).toHaveBeenCalledWith(
-    "send-email",
-    expect.objectContaining({
-      from: serverConfig.SENDER_EMAIL,
-      to: expected.to,
-      subject: expected.subject,
-      html: expect.any(String),
-    }),
-  );
 };
