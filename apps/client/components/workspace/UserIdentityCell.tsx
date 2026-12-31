@@ -1,6 +1,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "cn";
 import { formatName } from "@/lib/utils/formatting";
+import { UserIdentityCellSkeleton } from "./skeletons/UserIdentityCellSkeleton";
+
+export { UserIdentityCellSkeleton };
 
 export interface UserIdentityCellProps {
   firstName?: string | null;
@@ -9,6 +12,7 @@ export interface UserIdentityCellProps {
   avatarId?: string | null;
   size?: "default" | "sm";
   suffix?: string;
+  isLoading?: boolean;
   className?: string;
 }
 
@@ -19,8 +23,12 @@ export function UserIdentityCell({
   avatarId,
   size = "default",
   suffix,
+  isLoading = false,
   className,
 }: UserIdentityCellProps) {
+  if (isLoading) {
+    return <UserIdentityCellSkeleton size={size} className={className} />;
+  }
   const fullName = formatName(`${firstName ?? ""} ${lastName ?? ""}`);
   const displayName = fullName || (email ? "" : "Unnamed User");
   const label = displayName ? `${displayName}${suffix ?? ""}` : "";
