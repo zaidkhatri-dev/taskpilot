@@ -373,7 +373,7 @@ describe("workspace services", () => {
       expect(emailQueue.mockEmailAdd).toHaveBeenCalledWith(
         "send-email",
         expect.objectContaining({
-          from: serverConfig.INVITATION_EMAIL,
+          from: `${serverConfig.APP_NAME} <${serverConfig.INVITATION_EMAIL}>`,
           to: "invitee@example.com",
           subject: "Your invitation to join Acme",
           html: expect.any(String),

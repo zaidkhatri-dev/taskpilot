@@ -2,7 +2,10 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { useQueryClient, useQueryErrorResetBoundary } from "@tanstack/react-query";
+import {
+  useQueryClient,
+  useQueryErrorResetBoundary,
+} from "@tanstack/react-query";
 import { House, RotateCcw } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
@@ -79,4 +82,4 @@ export function RouteErrorFallback({
       </div>
     </div>
   );
-};
+}

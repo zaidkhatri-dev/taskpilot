@@ -7,9 +7,7 @@ export default function WorkspaceNotFound() {
   return (
     <div className="flex min-h-[60vh] w-full flex-1 flex-col items-center justify-center p-6 text-center">
       <div className="max-w-md space-y-4">
-        <h2 className="text-xl font-bold tracking-tight">
-          Resource not found
-        </h2>
+        <h2 className="text-xl font-bold tracking-tight">Resource not found</h2>
         <p className="text-base text-muted-foreground">
           The workspace, board, or issue you requested could not be found.
         </p>

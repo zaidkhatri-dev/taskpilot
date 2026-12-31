@@ -102,7 +102,7 @@ describe("auth services", () => {
       expect(emailQueue.mockEmailAdd).toHaveBeenCalledWith(
         "send-email",
         expect.objectContaining({
-          from: serverConfig.SIGNIN_EMAIL,
+          from: `${serverConfig.APP_NAME} <${serverConfig.SIGNIN_EMAIL}>`,
           to: EMAIL,
           subject: `Your sign-in link for ${serverConfig.APP_NAME}`,
           html: expect.any(String),
