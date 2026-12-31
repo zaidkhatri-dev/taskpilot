@@ -15,7 +15,7 @@
     "lint": {},
     "check-types": {
       "dependsOn": ["^check-types"],
-      "env": ["NEXT_API_URL", "NEXT_WS_URL"]
+      "env": ["NEXT_API_URL", "NEXT_PUBLIC_WS_URL"]
     },
     "dev": {
       "cache": false,

@@ -1,7 +1,5 @@
 import type { IncomingMessage } from "node:http";
 import type { Socket } from "node:net";
-import type { Request, Response } from "express";
-import { sessionHandler } from "@/middlewares/session/session.js";
 import { requireOrigin, getWsError } from "@/utils/ws/ws.js";
 import { AppError } from "@/errors/app-error/app-error.js";
 import { boardWss } from "./ws.js";
@@ -9,33 +7,28 @@ import { activeUsersPathSchema } from "@repo/validation/ws";
 import { getUserWorkspaceMembershipFromIds } from "@/modules/membership/repository.js";
 import { getBoardInWorkspace } from "./repository.js";
 import { checkPermission } from "@repo/shared/utility/workspace";
+import { getDelKeyAndValue } from "@/modules/auth/repository.js";
+import { getWSTokenKey } from "@/utils/redis/redis.js";
+import { hashToken } from "@/utils/crypto/crypto.js";
 
 const ACTIVE_USERS_PATH =
   /^\/ws\/v1\/workspaces\/(?<workspaceId>[^/]+)\/boards\/(?<boardId>[^/]+)\/active-users$/;
 
-const loadSession = (request: IncomingMessage) =>
-  new Promise<Request["session"]>((resolve, reject) => {
-    const req = request as Request;
-
-    // there's no real response during an upgrade, so pass an empty object
-    sessionHandler(req, {} as Response, (error?: unknown) => {
-      if (error) reject(error);
-      else resolve(req.session);
-    });
-  });
-
 const checkAuth = async (
-  request: IncomingMessage,
+  token: string,
   workspaceId: string,
   boardId: string,
 ) => {
-  const session = await loadSession(request);
-  if (!session.userId || !session.email || !session.isOnboarded) {
+  const hashedToken = hashToken(token);
+  const WS_KEY = getWSTokenKey(hashedToken);
+  const userId = await getDelKeyAndValue(WS_KEY);
+
+  if (!userId) {
     throw new AppError("Unauthorized access", 401);
   }
 
   const [membership, board] = await Promise.all([
-    getUserWorkspaceMembershipFromIds(workspaceId, session.userId),
+    getUserWorkspaceMembershipFromIds(workspaceId, userId),
     getBoardInWorkspace(workspaceId, boardId),
   ]);
 
@@ -51,7 +44,7 @@ const checkAuth = async (
     throw new AppError("Board not found", 404);
   }
 
-  return { userId: session.userId };
+  return { userId };
 };
 
 export const wsUpgradeHandler = async (
@@ -67,20 +60,28 @@ export const wsUpgradeHandler = async (
       throw new AppError("Origin not allowed", 403);
     }
 
-    const { pathname } = new URL(request.url ?? "/", "http://localhost");
+    const { pathname, searchParams } = new URL(
+      request.url ?? "/",
+      "http://localhost",
+    );
     const match = pathname.match(ACTIVE_USERS_PATH);
     if (!match) {
       throw new AppError("Not found", 404);
     }
 
-    const params = activeUsersPathSchema.safeParse(match.groups);
+    const token = searchParams.get("token");
+
+    const params = activeUsersPathSchema.safeParse({
+      ...match.groups,
+      token,
+    });
     if (!params.success) {
-      throw new AppError("Invalid workspace ID or board ID", 400);
+      throw new AppError("Invalid request parameters", 400);
     }
 
-    const { workspaceId, boardId } = params.data;
+    const { workspaceId, boardId, token: wsToken } = params.data;
 
-    const { userId } = await checkAuth(request, workspaceId, boardId);
+    const { userId } = await checkAuth(wsToken, workspaceId, boardId);
 
     boardWss.handleUpgrade(request, socket, head, (ws) => {
       boardWss.emit("connection", ws, userId, boardId);

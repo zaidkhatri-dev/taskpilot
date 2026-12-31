@@ -9,6 +9,7 @@ import type {
 export interface SubscribeBoardActiveUsersOptions {
   workspaceId: string;
   boardId: string;
+  token: string;
   onUsers: (users: ActiveUserData[]) => void;
   onOpen?: () => void;
   onError?: () => void;
@@ -22,12 +23,13 @@ export interface SubscribeBoardActiveUsersOptions {
 export function subscribeBoardActiveUsers({
   workspaceId,
   boardId,
+  token,
   onUsers,
   onOpen,
   onError,
   onClose,
 }: SubscribeBoardActiveUsersOptions): () => void {
-  const url = `${clientConfig.WS_PROXY_URL}/workspaces/${workspaceId}/boards/${boardId}/active-users`;
+  const url = `${clientConfig.WS_URL}/workspaces/${workspaceId}/boards/${boardId}/active-users?token=${encodeURIComponent(token)}`;
   const ws = new WebSocket(url);
 
   ws.addEventListener("open", () => {

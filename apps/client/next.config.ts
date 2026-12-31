@@ -30,17 +30,10 @@ const nextConfig: NextConfig = {
     const apiUrl = serverConfig.NEXT_API_URL;
     if (!apiUrl) return [];
 
-    const wsUrl = serverConfig.NEXT_WS_URL;
-    if (!wsUrl) return [];
-
     return [
       {
         source: `${clientConfig.API_PROXY_URL}/:path*`,
         destination: `${apiUrl}/:path*`,
-      },
-      {
-        source: `${clientConfig.WS_PROXY_URL}/:path*`,
-        destination: `${wsUrl}/:path*`,
       },
     ];
   },

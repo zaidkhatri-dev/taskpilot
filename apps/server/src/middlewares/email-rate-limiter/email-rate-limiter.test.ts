@@ -10,6 +10,8 @@ void mock.module("@modules/auth/repository.js", () => ({
   getHValue,
   getHValueByToken: mock(),
   setHValue: mock(),
+  setKeyValue: mock(),
+  getDelKeyAndValue: mock(),
   delKey: mock(),
   getUserByEmail: mock(),
   createUser: mock(),

@@ -41,7 +41,11 @@ export const getMyWorkspacesController = async (
   next: NextFunction,
 ) => {
   try {
-    const userId = req.session.userId!;
+    const { userId } = req.session;
+
+    if (!userId) {
+      throw new Error("User not found");
+    }
 
     const data = await getMyWorkspacesService(userId);
 
@@ -63,7 +67,12 @@ export const createWorkspaceController = async (
   next: NextFunction,
 ) => {
   try {
-    const userId = req.session.userId!;
+    const { userId } = req.session;
+
+    if (!userId) {
+      throw new Error("User not found");
+    }
+
     const { name } = req.body as GetTypeFromSchema<
       typeof createWorkspaceSchema
     >;
@@ -118,7 +127,11 @@ export const leaveWorkspaceController = async (
     const { workspaceId } = req.params as GetTypeFromSchema<
       typeof workspaceParamsSchema
     >;
-    const userId = req.session.userId!;
+    const { userId } = req.session;
+
+    if (!userId) {
+      throw new Error("User not found");
+    }
 
     await leaveWorkspaceService(userId, workspaceId);
 

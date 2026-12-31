@@ -27,6 +27,7 @@ const settings = z.object({
   DB_IDLE_TIMEOUT: num.default(30_000),
   DB_CONNECTION_TIMEOUT: num.default(5_000),
   WS_PING_INTERVAL: num.default(30_000),
+  WS_TOKEN_EXPIRY_TIME: num.default(30),
 });
 
 const secrets = z.object({
