@@ -1,9 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { Button, buttonVariants } from "@/components/ui/button";
-import Link from "next/link";
 import { House, RotateCcw } from "lucide-react";
 
 const geist = Geist({
@@ -12,13 +12,28 @@ const geist = Geist({
 });
 
 interface GlobalErrorProps {
-  error: Error & { digest?: string };
-  reset: () => void;
+  error: unknown;
+  retry: () => void;
 }
 
-export default function GlobalError({ error, reset }: GlobalErrorProps) {
-  const errorMessage =
-    error.message?.trim() || "An unexpected error occurred. Please try again.";
+function getErrorDigest(error: unknown): string | undefined {
+  if (
+    error instanceof Error &&
+    "digest" in error &&
+    typeof error.digest === "string" &&
+    error.digest.trim().length > 0
+  ) {
+    return error.digest;
+  }
+  return undefined;
+}
+
+export default function GlobalError({ error, retry }: GlobalErrorProps) {
+  const digest = getErrorDigest(error);
+
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
 
   return (
     <html lang="en" className={`h-dvh ${geist.variable} dark`}>
@@ -28,13 +43,21 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             <h2 className="text-xl font-bold tracking-tight">
               Something went wrong
             </h2>
-            <p className="text-base text-muted-foreground">{errorMessage}</p>
+            <p className="text-base text-muted-foreground">
+              An unexpected error occurred. Please try again.
+            </p>
+            {digest && (
+              <p className="text-sm text-muted-foreground">
+                Error ID: {digest}
+              </p>
+            )}
             <div className="flex items-center justify-center gap-3">
-              <Button size="lg" onClick={reset}>
+              <Button size="lg" onClick={() => retry()}>
                 <RotateCcw data-icon="inline-start" />
                 Try again
               </Button>
 
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a
                 href="/w"
                 className={buttonVariants({ variant: "secondary", size: "lg" })}

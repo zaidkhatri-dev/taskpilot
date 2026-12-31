@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Plus } from "lucide-react";
+import { ApiError } from "@/lib/utils/network";
 import { useWorkspaceBoards } from "@/hooks/board";
 import { useWorkspacePermission } from "@/hooks/workspace";
 import { BoardCard } from "@/components/board/cards/BoardCard";
@@ -23,7 +25,12 @@ export function BoardsList({ workspaceId }: BoardsListProps) {
     error,
   } = useWorkspaceBoards(workspaceId);
 
-  if (isError && !boards) throw error;
+  if (isError && !boards) {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
+    throw error;
+  }
 
   if (isPending) {
     return (

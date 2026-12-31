@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { notFound } from "next/navigation";
 import { CommentListSkeleton } from "@/components/comment/skeletons/CommentListSkeleton";
+import { ApiError } from "@/lib/utils/network";
 import { Spinner } from "@/components/ui/spinner";
 import { useIssueComments } from "@/hooks/comment";
 import { CommentItem } from "./CommentItem";
@@ -24,7 +26,12 @@ export function CommentList({ workspaceId, issueId }: CommentListProps) {
     fetchNextPage,
   } = useIssueComments(workspaceId, issueId);
 
-  if (isError && !data) throw error;
+  if (isError && !data) {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
+    throw error;
+  }
 
   useEffect(() => {
     const sentinel = sentinelRef.current;

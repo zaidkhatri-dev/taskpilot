@@ -1,6 +1,7 @@
 "use client";
 
 import { clientConfig } from "@/client-config";
+import { ApiError, parseClientApiResponse } from "@/lib/utils/network";
 import type {
   CheckUsernameAvailabilityResponse,
   GetMeResponse,
@@ -15,10 +16,10 @@ export async function getMe() {
       cache: "no-store",
     });
 
-    const result: GetMeResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<GetMeResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -33,10 +34,12 @@ export async function getWorkspaceInvitations() {
       },
     );
 
-    const result: GetWorkspaceInvitationsResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<GetWorkspaceInvitationsResponse>(
+      response,
+    );
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -54,9 +57,11 @@ export async function checkUsernameAvailability(username: string) {
       cache: "no-store",
     });
 
-    const result: CheckUsernameAvailabilityResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<CheckUsernameAvailabilityResponse>(
+      response,
+    );
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { clientConfig } from "@/client-config";
+import { ApiError, parseClientApiResponse } from "@/lib/utils/network";
 import type {
   AssignIssueResponse,
   GetIssueResponse,
@@ -23,9 +24,9 @@ export async function getIssue(workspaceId: string, issueId: string) {
       },
     );
 
-    const result: GetIssueResponse = await response.json();
-    return result;
+    return await parseClientApiResponse<GetIssueResponse>(response);
   } catch (error) {
+    if (error instanceof ApiError) throw error;
     throw new Error("Network error, please try again later.", { cause: error });
   }
 }
@@ -41,9 +42,9 @@ export async function deleteIssue(workspaceId: string, issueId: string) {
       },
     );
 
-    const result: EmptyResponse = await response.json();
-    return result;
+    return await parseClientApiResponse<EmptyResponse>(response);
   } catch (error) {
+    if (error instanceof ApiError) throw error;
     throw new Error("Network error, please try again later.", { cause: error });
   }
 }
@@ -67,9 +68,9 @@ export async function assignIssue(
       },
     );
 
-    const result: AssignIssueResponse = await response.json();
-    return result;
+    return await parseClientApiResponse<AssignIssueResponse>(response);
   } catch (error) {
+    if (error instanceof ApiError) throw error;
     throw new Error("Network error, please try again later.", { cause: error });
   }
 }
@@ -99,9 +100,9 @@ export async function moveIssue(
       },
     );
 
-    const result: MoveIssueResponse = await response.json();
-    return result;
+    return await parseClientApiResponse<MoveIssueResponse>(response);
   } catch (error) {
+    if (error instanceof ApiError) throw error;
     throw new Error("Network error, please try again later.", { cause: error });
   }
 }

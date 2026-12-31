@@ -24,6 +24,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { UserIdentityCellWithoutEmail } from "@/components/workspace/UserIdentityCell";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useMe } from "@/hooks/user";
+import { notFound } from "next/navigation";
+import { ApiError } from "@/lib/utils/network";
 import { useWorkspaceAllUsers } from "@/hooks/workspace";
 import type { WorkspaceAllUsers } from "@repo/shared/contracts/response/workspace";
 import { ChevronsUpDown, X } from "lucide-react";
@@ -64,7 +66,12 @@ export function AssigneeField({
     open && canAssignOther,
   );
 
-  if (isError && usersError) throw usersError;
+  if (isError && usersError) {
+    if (usersError instanceof ApiError && usersError.status === 404) {
+      notFound();
+    }
+    throw usersError;
+  }
 
   const selfOption: WorkspaceAllUsers | null = currentUser
     ? {

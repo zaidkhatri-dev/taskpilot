@@ -1,6 +1,7 @@
 "use client";
 
 import { clientConfig } from "@/client-config";
+import { ApiError, parseClientApiResponse } from "@/lib/utils/network";
 import type {
   GetMyWorkspacesResponse,
   GetWorkspaceAllUsersResponse,
@@ -17,10 +18,10 @@ export async function getMyWorkspaces() {
       cache: "no-store",
     });
 
-    const result: GetMyWorkspacesResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<GetMyWorkspacesResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -35,10 +36,10 @@ export async function leaveWorkspace(workspaceId: string) {
       },
     );
 
-    const result: EmptyResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<EmptyResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -62,10 +63,10 @@ export async function getWorkspaceUsers(
       cache: "no-store",
     });
 
-    const result: GetWorkspaceUsersResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<GetWorkspaceUsersResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -83,10 +84,10 @@ export async function getWorkspaceAllUsers(workspaceId: string, name?: string) {
       cache: "no-store",
     });
 
-    const result: GetWorkspaceAllUsersResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<GetWorkspaceAllUsersResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -110,10 +111,10 @@ export async function processWorkspaceInvitation(
       },
     );
 
-    const result: EmptyResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<EmptyResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -128,10 +129,10 @@ export async function deleteWorkspace(workspaceId: string) {
       },
     );
 
-    const result: EmptyResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<EmptyResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -147,9 +148,10 @@ export async function removeWorkspaceUser(workspaceId: string, userId: string) {
         cache: "no-store",
       },
     );
-    return (await response.json()) as EmptyResponse;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<EmptyResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -169,9 +171,10 @@ export async function changeWorkspaceUserRole(
         cache: "no-store",
       },
     );
-    return (await response.json()) as EmptyResponse;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<EmptyResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -190,8 +193,9 @@ export async function transferWorkspaceOwnership(
         cache: "no-store",
       },
     );
-    return (await response.json()) as EmptyResponse;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<EmptyResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }

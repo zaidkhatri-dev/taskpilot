@@ -159,9 +159,9 @@ export async function getMyWorkspacesServer() {
     });
 
     const result: GetMyWorkspacesResponse = await response.json();
-    return result;
+    return { ...result, status: response.status };
   } catch (error) {
-    return handleServerNetworkError(error);
+    return { ...handleServerNetworkError(error), status: 500 };
   }
 }
 

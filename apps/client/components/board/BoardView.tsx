@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { ApiError } from "@/lib/utils/network";
 import { Button } from "@/components/ui/button";
 import { useBoard } from "@/hooks/board";
 import { useWorkspacePermission } from "@/hooks/workspace";
@@ -31,7 +33,12 @@ export function BoardView({ workspaceId, boardId }: BoardViewProps) {
     error,
   } = useBoard(workspaceId, boardId);
 
-  if (isError && !board) throw error;
+  if (isError && !board) {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
+    throw error;
+  }
 
   return (
     <div className="relative flex h-[calc(100dvh-3rem)] flex-col overflow-hidden md:h-dvh">

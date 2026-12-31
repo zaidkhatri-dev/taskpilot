@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { notFound } from "next/navigation";
 import { Search, ChevronLeft, ChevronRight } from "lucide-react";
+import { ApiError } from "@/lib/utils/network";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -31,7 +33,12 @@ export function UsersList({ workspaceId }: UsersListProps) {
     name: debouncedName || undefined,
   });
 
-  if (isError && !data) throw error;
+  if (isError && !data) {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
+    throw error;
+  }
 
   const totalPages = data?.totalPages ?? 1;
   const users = data?.users ?? [];

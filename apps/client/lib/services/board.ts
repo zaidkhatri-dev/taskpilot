@@ -1,6 +1,7 @@
 "use client";
 
 import { clientConfig } from "@/client-config";
+import { ApiError, parseClientApiResponse } from "@/lib/utils/network";
 import type {
   GetBoardsResponse,
   GetBoardResponse,
@@ -18,10 +19,10 @@ export async function getBoard(workspaceId: string, boardId: string) {
       },
     );
 
-    const result: GetBoardResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<GetBoardResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -36,10 +37,10 @@ export async function getBoards(workspaceId: string) {
       },
     );
 
-    const result: GetBoardsResponse = await response.json();
-    return result;
-  } catch {
-    throw new Error("Network error, please try again later");
+    return await parseClientApiResponse<GetBoardsResponse>(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error("Network error, please try again later", { cause: error });
   }
 }
 
@@ -54,9 +55,9 @@ export async function deleteBoard(workspaceId: string, boardId: string) {
       },
     );
 
-    const result: EmptyResponse = await response.json();
-    return result;
+    return await parseClientApiResponse<EmptyResponse>(response);
   } catch (error) {
+    if (error instanceof ApiError) throw error;
     throw new Error("Network error, please try again later.", { cause: error });
   }
 }

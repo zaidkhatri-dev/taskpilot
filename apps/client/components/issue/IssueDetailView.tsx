@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { ApiError } from "@/lib/utils/network";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
@@ -29,7 +31,12 @@ export function IssueDetailView({
     error,
   } = useIssue(workspaceId, issueId);
 
-  if (isError && !issue) throw error;
+  if (isError && !issue) {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
+    throw error;
+  }
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">

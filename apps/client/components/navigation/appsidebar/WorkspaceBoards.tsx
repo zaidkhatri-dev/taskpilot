@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { notFound, usePathname } from "next/navigation";
 import { KanbanIcon, Plus } from "lucide-react";
+import { ApiError } from "@/lib/utils/network";
 
 import {
   SidebarGroup,
@@ -35,6 +36,9 @@ export function WorkspaceBoards({ workspaceId }: WorkspaceBoardsProps) {
   } = useWorkspaceBoards(workspaceId);
 
   if (isError && !boards) {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
     throw error;
   }
 

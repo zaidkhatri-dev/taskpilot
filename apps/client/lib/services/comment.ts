@@ -1,6 +1,7 @@
 "use client";
 
 import { clientConfig } from "@/client-config";
+import { ApiError, parseClientApiResponse } from "@/lib/utils/network";
 import type { GetIssueCommentsResponse } from "@repo/shared/contracts/response/issue";
 import type { EmptyResponse } from "@repo/shared/contracts/response/common";
 
@@ -25,9 +26,9 @@ export async function getIssueComments(
       },
     );
 
-    const result: GetIssueCommentsResponse = await response.json();
-    return result;
+    return await parseClientApiResponse<GetIssueCommentsResponse>(response);
   } catch (error) {
+    if (error instanceof ApiError) throw error;
     throw new Error("Network error, please try again later.", { cause: error });
   }
 }
@@ -43,9 +44,9 @@ export async function deleteComment(workspaceId: string, commentId: string) {
       },
     );
 
-    const result: EmptyResponse = await response.json();
-    return result;
+    return await parseClientApiResponse<EmptyResponse>(response);
   } catch (error) {
+    if (error instanceof ApiError) throw error;
     throw new Error("Network error, please try again later.", { cause: error });
   }
 }
